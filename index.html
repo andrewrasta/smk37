@@ -531,12 +531,19 @@ function makeCard(fw) {
     ? `<div class="card-screen"><img src="${fw.image}" alt="${fw.name} screen preview" loading="lazy" width="196" height="196"></div>`
     : "";
 
+  const upSlug = (fw.upstream || "").replace(/^https?:\/\/github\.com\//i, "");
+  const upAuthor = upSlug.split("/")[0];
+  const authorHtml = fw.upstream && upAuthor
+    ? `<div style="font-size:12.5px;color:var(--muted);margin-top:2px">by <a href="${fw.upstream}" target="_blank" rel="noopener">@${upAuthor}</a> · <a href="${fw.upstream}" target="_blank" rel="noopener">Original FM-1</a></div>`
+    : "";
+
   el.innerHTML = `
     ${screenHtml}
     <div class="card-body">
       <div class="card-top">
         <div>
           <h3>${fw.name} <span class="badge">${fw.version}</span></h3>
+          ${authorHtml}
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${badges}</div>
       </div>
