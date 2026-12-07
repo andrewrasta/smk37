@@ -1,0 +1,206 @@
+{
+  "hub": {
+    "title": "SMK-37 Firmware Hub",
+    "author": "Andrew Rasta (andrewrasta)",
+    "repo": "https://github.com/andrewrasta/smk37",
+    "updated": "2026-12-08"
+  },
+  "firmwares": [
+    {
+      "id": "jiant",
+      "name": "JIANT FM",
+      "version": "v0.9.18",
+      "releaseTag": "v0.9.18-smk37.1",
+      "category": "groovebox",
+      "ready": true,
+      "testedOnHardware": true,
+      "accent": "#ec6e50",
+      "upstream": "https://github.com/juanjiant-bit/JIANT",
+      "fork": "https://github.com/andrewrasta/JIANT",
+      "docs": "https://github.com/andrewrasta/JIANT/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/JIANT/releases/tag/v0.9.18-smk37.1",
+      "summary": "Bio-synthetic 6-track groovebox: living thermal-color creatures, 8 synth/drum engines (DRUM-X, VOICE, ANIMAL, LOFI, ANALOG, FM6, WHEEL, PHASE), 64-step piano roll, RATCH x1-x8, Tape Stop & punch-in FX, MIDI Learn.",
+      "controls": {
+        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range / DRUM-X)",
+        "pads": "16 velocity RGB pads in screen-palette colors (step grid, layers & play)",
+        "faders": "4 faders x 4 banks w/ soft takeover (Track levels, Macros/Filter, Reverb, Delay)",
+        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+      },
+      "packages": {
+        "pro": "firmware/jiant-smk37.fwsc",
+        "elite": "firmware/jiant-smk37-elite.fwsc",
+        "mke": "firmware/jiant-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "clipper",
+      "name": "Clipper",
+      "version": "1.1",
+      "category": "groovebox",
+      "ready": false,
+      "accent": "#f59e0b",
+      "upstream": "https://github.com/isod89/clipper-fm1",
+      "summary": "4-track clip-launching groovebox built on SLOOP with scenes, live performance remixing, and outer-key drums."
+    },
+    {
+      "id": "loom",
+      "name": "LOOM-8",
+      "version": "0.14",
+      "category": "groovebox",
+      "ready": false,
+      "accent": "#a855f7",
+      "upstream": "https://github.com/charlesvestal/fm1-loom",
+      "summary": "8-track polymetric groovebox and synthesizer workstation with scenes and expressive pad control."
+    },
+    {
+      "id": "grimm",
+      "name": "GR!MM",
+      "version": "2.0",
+      "category": "synth",
+      "ready": false,
+      "accent": "#ef4444",
+      "upstream": "https://github.com/GRiMMBIENT/grimm",
+      "summary": "Dark ambient, drone, and experimental multi-engine synth with rich FX and visual themes."
+    },
+    {
+      "id": "hortator",
+      "name": "Hortator",
+      "version": "0.26",
+      "category": "drums",
+      "ready": false,
+      "accent": "#22c55e",
+      "upstream": "https://github.com/DeadActive/hortator",
+      "summary": "8-track drum machine and step sequencer with per-track fader mixing and 16-pad triggers."
+    },
+    {
+      "id": "sloopdx",
+      "name": "sloopDX",
+      "version": "4.0",
+      "category": "groovebox",
+      "ready": false,
+      "accent": "#38bdf8",
+      "upstream": "https://github.com/zvenson/dxsloop",
+      "summary": "SLOOP fork supercharged with expanded DX7 FM6 banks, live mixer, and performance FX."
+    },
+    {
+      "id": "hyp1",
+      "name": "HYP-1",
+      "version": "1.5",
+      "category": "synth",
+      "ready": false,
+      "accent": "#ec4899",
+      "upstream": "https://github.com/RustyPawz/fm1-HYP1",
+      "summary": "Hyper-expressive polysynth and sound-design workstation with deep modulation."
+    },
+    {
+      "id": "fm106",
+      "name": "FM-106",
+      "version": "beta",
+      "category": "synth",
+      "ready": false,
+      "accent": "#06b6d4",
+      "upstream": "https://github.com/patttf/fm-106",
+      "summary": "Juno-106 inspired analog-style polysynth with lush chorus, sub-oscillator, and fader control."
+    },
+    {
+      "id": "golana",
+      "name": "Golana",
+      "version": "1.2",
+      "category": "synth",
+      "ready": false,
+      "accent": "#eab308",
+      "upstream": "https://github.com/Gadlele/Golana",
+      "summary": "Polysynth and arpeggiator built on Felucca with 24 factory programs and hands-on filter controls."
+    },
+    {
+      "id": "fimba",
+      "name": "FiMba-1",
+      "version": "0.6",
+      "category": "synth",
+      "ready": false,
+      "accent": "#10b981",
+      "upstream": "https://github.com/jadamsowers/fm1-fimba",
+      "summary": "Physical-modeled kalimba and acoustic percussion synthesizer with plate reverb."
+    },
+    {
+      "id": "cs1",
+      "name": "CS-1",
+      "version": "0.3.4",
+      "category": "synth",
+      "ready": false,
+      "accent": "#f97316",
+      "upstream": "https://github.com/twochannels/CS-1",
+      "summary": "Yamaha CS-series inspired dual-layer analog-style polysynth with smart sound randomizer."
+    },
+    {
+      "id": "jangada",
+      "name": "Jangada",
+      "version": "1.0.1",
+      "category": "groovebox",
+      "ready": false,
+      "accent": "#14b8a6",
+      "upstream": "https://github.com/zednaked/jangada",
+      "summary": "Felucca-based multi-track groovebox with streamlined workflow and Brazilian-inspired studio tools."
+    },
+    {
+      "id": "tribe",
+      "name": "TRIBE",
+      "version": "0.3-beta",
+      "category": "drums",
+      "ready": false,
+      "accent": "#e11d48",
+      "upstream": "https://github.com/apiel/fm1-tribe",
+      "summary": "Electribe-style groovebox and drum synthesizer with 16-step pad sequencing."
+    },
+    {
+      "id": "x0x-rmx",
+      "name": "X0X-RMX",
+      "version": "1.1.0",
+      "category": "drums",
+      "ready": false,
+      "accent": "#fb7185",
+      "upstream": "https://github.com/Mr-Roboto/fm1-x0x-rmx",
+      "summary": "Remixed X0X classic drum & bassline machine with expanded patterns and pad triggers."
+    },
+    {
+      "id": "lcd4",
+      "name": "LCD-4",
+      "version": "0.1.2",
+      "category": "looper",
+      "ready": false,
+      "accent": "#60a5fa",
+      "upstream": "https://github.com/devrvega/LCD-4",
+      "summary": "4-track cassette-style looper and experimental tape machine."
+    },
+    {
+      "id": "pigeon",
+      "name": "PIGEON",
+      "version": "0.5.0",
+      "category": "groovebox",
+      "ready": false,
+      "accent": "#94a3b8",
+      "upstream": "https://github.com/TheShrimpBlimp/pigeon",
+      "summary": "Compact multi-engine groovebox with custom sequencing and effects."
+    },
+    {
+      "id": "opn1",
+      "name": "OPN-1",
+      "version": "2.0.0",
+      "category": "chiptune",
+      "ready": false,
+      "accent": "#3b82f6",
+      "upstream": "https://github.com/putchdev/opn-1",
+      "summary": "Sega Genesis / Mega Drive YM2612 (OPN2) 4-operator FM chiptune synthesizer."
+    },
+    {
+      "id": "sid1",
+      "name": "SID-1",
+      "version": "1.0.0",
+      "category": "chiptune",
+      "ready": false,
+      "accent": "#8b5cf6",
+      "upstream": "https://github.com/putchdev/sid-1",
+      "summary": "Commodore 64 MOS 6581/8580 SID chip synthesizer with ring mod, hard sync, and wavetable arps."
+    }
+  ]
+}

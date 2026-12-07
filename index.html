@@ -1,0 +1,581 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     SMK-37 Firmware Hub by Andrew Rasta (andrewrasta)
+     Uses WebMIDI updater (fm1pkg.js, fm1ota.js) from Felucca / fm1-to-smk37 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMK-37 Firmware Hub — One-Click Custom Firmwares for M-Vave SMK-37</title>
+<meta name="description" content="Install open-source M-Vave FM-1 custom firmwares ported to the M-Vave SMK-37 Pro, SMK-37 Elite, and MKE-P37 directly from Chrome or Edge over WebMIDI.">
+<meta name="theme-color" content="#121014">
+<style>
+  :root {
+    --bg: #121014;
+    --surface: #1b181f;
+    --surface2: #24202a;
+    --line: #322c3a;
+    --fg: #f3ede6;
+    --muted: #a197ad;
+    --cyan: #42f5f5;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --err: #f87171;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(120% 70% at 50% -10%, #241c30 0%, var(--bg) 55%);
+    color: var(--fg);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  header.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 38px);
+    letter-spacing: -0.02em;
+  }
+  .brand h1 span { color: var(--cyan); }
+  .brand p { margin: 6px 0 0; color: var(--muted); max-width: 660px; font-size: 15px; }
+  .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill-link {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pill-link:hover { border-color: var(--cyan); text-decoration: none; }
+
+  /* Connection Bar */
+  .conn-bar {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: rgba(27, 24, 31, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    margin-bottom: 22px;
+  }
+  .conn-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--muted);
+    box-shadow: 0 0 0 3px rgba(161,151,173,0.18);
+  }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 10px rgba(74,222,128,0.65); }
+  .dot.warn { background: var(--warn); box-shadow: 0 0 10px rgba(251,191,36,0.6); }
+  .dot.err { background: var(--err); }
+  .conn-status { font-weight: 650; font-size: 14px; }
+  .conn-sub { font-size: 12.5px; color: var(--muted); }
+  .conn-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  select.model-pick {
+    background: var(--surface2);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  button.btn {
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    color: var(--fg);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .08s ease, border-color .15s ease, background .15s ease;
+  }
+  button.btn:hover:not(:disabled) { border-color: var(--cyan); }
+  button.btn:active:not(:disabled) { transform: translateY(1px); }
+  button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.btn.primary {
+    background: linear-gradient(135deg, #2ee6e6, #38bdf8);
+    color: #0b1015;
+    border-color: transparent;
+  }
+  button.btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+  /* Safety Banner */
+  .safety {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    font-size: 13.5px;
+    color: #f3e4c3;
+    margin-bottom: 24px;
+  }
+  .safety strong { color: var(--warn); }
+
+  /* Progress panel */
+  .progress-box {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--cyan);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .progress-box.active { display: block; }
+  .prog-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .prog-title { font-weight: 750; font-size: 15px; }
+  .prog-track {
+    height: 10px; background: var(--surface2); border-radius: 999px; overflow: hidden; margin-bottom: 10px;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--ok));
+    transition: width .15s linear;
+  }
+  .prog-log {
+    margin: 0;
+    max-height: 140px;
+    overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: #0d0b10;
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+
+  /* Section headings & filters */
+  .section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 28px 0 14px;
+  }
+  .section-bar h2 { margin: 0; font-size: 19px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.on { background: var(--cyan); color: #0b1015; border-color: var(--cyan); }
+
+  /* Cards Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent, var(--cyan));
+    border-radius: var(--radius);
+    padding: 18px;
+    gap: 12px;
+  }
+  .card.soon { opacity: 0.78; border-style: solid; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card h3 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge.live { color: var(--ok); border-color: rgba(74,222,128,0.45); background: rgba(74,222,128,0.1); }
+  .badge.hw { color: var(--cyan); border-color: rgba(66,245,245,0.45); background: rgba(66,245,245,0.08); }
+  .card p.desc { margin: 0; font-size: 13.5px; color: #d9d1e0; }
+  .ctrl-list {
+    margin: 0; padding: 10px 12px;
+    list-style: none;
+    background: var(--surface2);
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: grid;
+    gap: 5px;
+  }
+  .ctrl-list b { color: var(--fg); }
+  .card-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-top: 4px;
+  }
+  .card-links {
+    display: flex; gap: 12px; font-size: 12.5px; margin-left: auto;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <h1>SMK-37 <span>Firmware Hub</span></h1>
+      <p>Open-source M-Vave FM-1 custom firmwares ported to the <strong>M-Vave SMK-37 Pro, SMK-37 Elite, and MKE-P37</strong> — one-click install directly from Chrome or Edge over WebMIDI.</p>
+    </div>
+    <div class="hero-links">
+      <a class="pill-link" href="https://github.com/andrewrasta/smk37" target="_blank" rel="noopener">Hub Source</a>
+      <a class="pill-link" href="https://github.com/andrewrasta" target="_blank" rel="noopener">GitHub @andrewrasta</a>
+      <a class="pill-link" href="https://github.com/genkigenki/fm1-to-smk37" target="_blank" rel="noopener">fm1-to-smk37 Kit</a>
+    </div>
+  </header>
+
+  <div class="conn-bar">
+    <div class="conn-left">
+      <span id="connDot" class="dot"></span>
+      <div>
+        <div id="connStatus" class="conn-status">Not connected</div>
+        <div id="connSub" class="conn-sub">Connect your SMK-37 via USB and click Connect (Chrome / Edge required)</div>
+      </div>
+    </div>
+    <div class="conn-right">
+      <select id="modelSelect" class="model-pick" title="Target hardware model">
+        <option value="pro">SMK-37 Pro</option>
+        <option value="elite">SMK-37 Elite</option>
+        <option value="mke">MKE-P37</option>
+      </select>
+      <button id="btnConnect" class="btn primary" type="button">Connect SMK-37</button>
+    </div>
+  </div>
+
+  <div class="safety">
+    <strong>Safety first:</strong> Every port here protects your keyboard's unique factory sectors (<code>0x00000–0x03FFF</code> bootloader, <code>0xC0000–0xC1FFF</code> BTIF &amp; <code>trimdat</code> velocity calibration, <code>0xF4000–0xFDFFF</code> stock resources, and <code>0xFF000–0xFFFFF</code> key_mac) and refuses cross-model flashing. Still, always make a full 1 MiB flash backup first using <a href="https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md" target="_blank" rel="noopener">the backup guide</a>.
+  </div>
+
+  <div id="progBox" class="progress-box">
+    <div class="prog-head">
+      <span id="progTitle" class="prog-title">Installing...</span>
+      <span id="progPct" class="badge live">0%</span>
+    </div>
+    <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+    <pre id="progLog" class="prog-log"></pre>
+  </div>
+
+  <div class="section-bar">
+    <h2>Ready to Install</h2>
+    <span id="readyCount" class="badge live">Loading...</span>
+  </div>
+  <div id="readyGrid" class="grid"></div>
+
+  <div class="section-bar">
+    <h2>Ported &amp; Queued (Coming Next)</h2>
+    <div id="catFilters" class="filters"></div>
+  </div>
+  <div id="soonGrid" class="grid"></div>
+
+  <footer>
+    <span>Maintained by <strong>Andrew Rasta (<a href="https://github.com/andrewrasta">@andrewrasta</a>)</strong> · GPL-3.0-only</span>
+    <span>Built on <a href="https://github.com/hugelton/Felucca">Felucca</a> &amp; <a href="https://github.com/genkigenki/fm1-to-smk37">fm1-to-smk37</a> WebMIDI protocol</span>
+  </footer>
+</div>
+
+<script type="module">
+import { logicalImage, productOf } from "./js/fm1pkg.js";
+import { Updater } from "./js/fm1ota.js";
+
+const MODEL_NAMES = { pro: "SMK-37 Pro", elite: "SMK-37 Elite", mke: "MKE-P37" };
+
+const $dot = document.getElementById("connDot");
+const $status = document.getElementById("connStatus");
+const $sub = document.getElementById("connSub");
+const $model = document.getElementById("modelSelect");
+const $btnConnect = document.getElementById("btnConnect");
+const $progBox = document.getElementById("progBox");
+const $progTitle = document.getElementById("progTitle");
+const $progPct = document.getElementById("progPct");
+const $progFill = document.getElementById("progFill");
+const $progLog = document.getElementById("progLog");
+const $readyGrid = document.getElementById("readyGrid");
+const $readyCount = document.getElementById("readyCount");
+const $soonGrid = document.getElementById("soonGrid");
+const $catFilters = document.getElementById("catFilters");
+
+let catalog = null;
+let midiAccess = null;
+let connectedDev = null;
+let busy = false;
+let activeCat = "all";
+
+function logLine(msg) {
+  const ts = new Date().toLocaleTimeString([], { hour12: false });
+  $progLog.textContent += `[${ts}] ${msg}\n`;
+  $progLog.scrollTop = $progLog.scrollHeight;
+}
+
+function setProgress(title, pct) {
+  $progBox.classList.add("active");
+  if (title) $progTitle.textContent = title;
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  $progFill.style.width = clamped + "%";
+  $progPct.textContent = clamped + "%";
+}
+
+function detectModelKey(modelStr) {
+  const m = String(modelStr || "").replace(/^ota-/i, "").toLowerCase();
+  if (m.includes("elite")) return "elite";
+  if (m.includes("mke")) return "mke";
+  if (m.includes("smk-37") || m.includes("smk37")) return "pro";
+  return null;
+}
+
+async function getMidi() {
+  if (!navigator.requestMIDIAccess) {
+    throw new Error("WebMIDI is not supported in this browser. Please use Chrome, Edge, or Brave.");
+  }
+  midiAccess = await navigator.requestMIDIAccess({ sysex: true });
+  return midiAccess;
+}
+
+async function connectDevice() {
+  if (busy) return;
+  $btnConnect.disabled = true;
+  $dot.className = "dot warn";
+  $status.textContent = "Scanning USB MIDI ports...";
+  $sub.textContent = "Close DAWs or M-Vave software if the port is busy.";
+  try {
+    const access = await getMidi();
+    const updater = new Updater(access, () => {}, { refresh: getMidi });
+    const dev = await updater.find(() => true, { tries: 2 });
+    if (!dev) {
+      connectedDev = null;
+      $dot.className = "dot err";
+      $status.textContent = "No SMK-37 found";
+      $sub.textContent = "Make sure the keyboard is powered on, connected over USB, and not held by another app.";
+      return;
+    }
+    dev.link.close();
+    connectedDev = dev.id;
+    const isOta = /^ota-/i.test(dev.id.model);
+    const key = detectModelKey(dev.id.model);
+    if (key) $model.value = key;
+    $dot.className = isOta ? "dot warn" : "dot ok";
+    $status.textContent = isOta
+      ? `Connected in Update Mode (${dev.id.text})`
+      : `Connected: ${key ? MODEL_NAMES[key] : dev.id.model} (${dev.id.text})`;
+    $sub.textContent = isOta
+      ? "Device is waiting in update loader — pick a firmware below and click Install to resume."
+      : `Port: ${dev.name} · Target model locked to ${MODEL_NAMES[$model.value]}`;
+  } catch (e) {
+    $dot.className = "dot err";
+    $status.textContent = "Connection error";
+    $sub.textContent = e.message || String(e);
+  } finally {
+    $btnConnect.disabled = false;
+  }
+}
+
+async function installFirmware(fw) {
+  if (busy) return;
+  const modelKey = $model.value;
+  const pkgPath = fw.packages && fw.packages[modelKey];
+  if (!pkgPath) {
+    alert(`No package available for ${MODEL_NAMES[modelKey]} yet.`);
+    return;
+  }
+  busy = true;
+  renderAll();
+  $progLog.textContent = "";
+  setProgress(`Downloading ${fw.name} ${fw.version} (${MODEL_NAMES[modelKey]})...`, 5);
+  logLine(`Fetching ${pkgPath}...`);
+
+  try {
+    const res = await fetch(pkgPath);
+    if (!res.ok) throw new Error(`Failed to fetch ${pkgPath} (HTTP ${res.status})`);
+    const raw = new Uint8Array(await res.arrayBuffer());
+    const prod = productOf(raw);
+    const img = logicalImage(raw);
+    logLine(`Package verified: ${prod} (${(raw.length / 1024).toFixed(1)} KiB)`);
+
+    const access = await getMidi();
+    const updater = new Updater(access, (m) => logLine(m), { refresh: getMidi });
+
+    const onStep = (phase, val) => {
+      if (phase === "start") {
+        setProgress(`Starting update on ${val}...`, 12);
+        logLine(`Device ${val} accepted update handshake.`);
+      } else if (phase === "verify") {
+        setProgress(`Staging update loader (${val} blocks)...`, Math.min(28, 12 + val));
+      } else if (phase === "loader") {
+        setProgress("Rebooting into SMK-37 update loader...", 32);
+        logLine("Waiting for update loader USB port...");
+      } else if (phase === "write") {
+        const est = Math.min(94, 34 + (val / 1350) * 60);
+        setProgress(`Writing ${fw.name} to flash (${val} blocks)...`, est);
+      } else if (phase === "reboot") {
+        setProgress("Flash write complete! Rebooting keyboard...", 96);
+        logLine("Waiting for new firmware to boot...");
+      } else if (phase === "done") {
+        setProgress(`${fw.name} ${fw.version} installed successfully! (${val})`, 100);
+        logLine(`SUCCESS: Device booted as ${val}`);
+      }
+    };
+
+    // Check if device is already in OTA loader mode
+    const resumed = await updater.resume(img, onStep, prod);
+    if (!resumed) {
+      await updater.install(img, prod, onStep);
+    }
+    $dot.className = "dot ok";
+    $status.textContent = `Installed ${fw.name} ${fw.version} (${prod})`;
+    $sub.textContent = "Ready to play!";
+  } catch (e) {
+    setProgress(`Install failed: ${e.message || e}`, 0);
+    logLine(`ERROR (${e.code || "err"}): ${e.message || e}`);
+    $dot.className = "dot err";
+  } finally {
+    busy = false;
+    renderAll();
+  }
+}
+
+function makeCard(fw) {
+  const el = document.createElement("article");
+  el.className = "card" + (fw.ready ? "" : " soon");
+  el.style.setProperty("--accent", fw.accent || "#42f5f5");
+
+  const badges = [
+    `<span class="badge">${fw.category}</span>`,
+    fw.ready ? `<span class="badge live">Ready</span>` : `<span class="badge">Queued</span>`,
+    fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : ""
+  ].join("");
+
+  let controlsHtml = "";
+  if (fw.controls) {
+    controlsHtml = `
+      <ul class="ctrl-list">
+        <li><b>Keys:</b> ${fw.controls.keys}</li>
+        <li><b>Pads:</b> ${fw.controls.pads}</li>
+        <li><b>Faders:</b> ${fw.controls.faders}</li>
+        <li><b>Wheels:</b> ${fw.controls.wheels}</li>
+      </ul>`;
+  }
+
+  el.innerHTML = `
+    <div class="card-top">
+      <div>
+        <h3>${fw.name} <span class="badge">${fw.version}</span></h3>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${badges}</div>
+    </div>
+    <p class="desc">${fw.summary}</p>
+    ${controlsHtml}
+    <div class="card-actions"></div>
+  `;
+
+  const act = el.querySelector(".card-actions");
+  if (fw.ready) {
+    const btn = document.createElement("button");
+    btn.className = "btn primary";
+    btn.type = "button";
+    btn.disabled = busy;
+    btn.textContent = `Install (${MODEL_NAMES[$model.value]})`;
+    btn.onclick = () => installFirmware(fw);
+    act.appendChild(btn);
+
+    const dl = document.createElement("a");
+    dl.className = "pill-link";
+    dl.href = fw.packages[$model.value];
+    dl.download = "";
+    dl.textContent = "Download .fwsc";
+    act.appendChild(dl);
+  }
+
+  const links = document.createElement("div");
+  links.className = "card-links";
+  if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
+  if (fw.fork) links.innerHTML += `<a href="${fw.fork}" target="_blank" rel="noopener">Port Repo</a>`;
+  if (fw.releaseUrl) links.innerHTML += `<a href="${fw.releaseUrl}" target="_blank" rel="noopener">Release</a>`;
+  if (!fw.fork && fw.upstream) links.innerHTML += `<a href="${fw.upstream}" target="_blank" rel="noopener">Upstream FM-1</a>`;
+  act.appendChild(links);
+
+  return el;
+}
+
+function renderAll() {
+  if (!catalog) return;
+  const ready = catalog.firmwares.filter((f) => f.ready);
+  const soon = catalog.firmwares.filter((f) => !f.ready);
+
+  $readyCount.textContent = `${ready.length} live`;
+  $readyGrid.innerHTML = "";
+  ready.forEach((fw) => $readyGrid.appendChild(makeCard(fw)));
+
+  const cats = ["all", ...new Set(soon.map((f) => f.category))];
+  $catFilters.innerHTML = "";
+  cats.forEach((c) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (activeCat === c ? " on" : "");
+    b.textContent = c === "all" ? `All (${soon.length})` : c;
+    b.onclick = () => { activeCat = c; renderAll(); };
+    $catFilters.appendChild(b);
+  });
+
+  $soonGrid.innerHTML = "";
+  soon
+    .filter((f) => activeCat === "all" || f.category === activeCat)
+    .forEach((fw) => $soonGrid.appendChild(makeCard(fw)));
+}
+
+$btnConnect.addEventListener("click", connectDevice);
+$model.addEventListener("change", renderAll);
+
+fetch("./catalog.json")
+  .then((r) => r.json())
+  .then((data) => { catalog = data; renderAll(); })
+  .catch((e) => { $readyCount.textContent = "Error loading catalog"; console.error(e); });
+</script>
+</body>
+</html>
