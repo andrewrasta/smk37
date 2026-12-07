@@ -304,16 +304,17 @@
   </div>
 
   <div class="section-bar">
-    <h2>Ready to Install</h2>
-    <span id="readyCount" class="badge live">Loading...</span>
+    <h2>Ready to Install <span id="readyCount" class="badge live" style="vertical-align:middle;margin-left:6px">Loading...</span></h2>
+    <div id="catFilters" class="filters"></div>
   </div>
   <div id="readyGrid" class="grid"></div>
 
-  <div class="section-bar">
-    <h2>Ported &amp; Queued (Coming Next)</h2>
-    <div id="catFilters" class="filters"></div>
+  <div id="soonSection" style="display:none">
+    <div class="section-bar">
+      <h2>Ported &amp; Queued (Coming Next)</h2>
+    </div>
+    <div id="soonGrid" class="grid"></div>
   </div>
-  <div id="soonGrid" class="grid"></div>
 
   <footer>
     <span>Maintained by <strong>Andrew Rasta (<a href="https://github.com/andrewrasta">@andrewrasta</a>)</strong> · GPL-3.0-only</span>
@@ -339,6 +340,7 @@ const $progFill = document.getElementById("progFill");
 const $progLog = document.getElementById("progLog");
 const $readyGrid = document.getElementById("readyGrid");
 const $readyCount = document.getElementById("readyCount");
+const $soonSection = document.getElementById("soonSection");
 const $soonGrid = document.getElementById("soonGrid");
 const $catFilters = document.getElementById("catFilters");
 
@@ -549,24 +551,30 @@ function renderAll() {
   const soon = catalog.firmwares.filter((f) => !f.ready);
 
   $readyCount.textContent = `${ready.length} live`;
-  $readyGrid.innerHTML = "";
-  ready.forEach((fw) => $readyGrid.appendChild(makeCard(fw)));
 
-  const cats = ["all", ...new Set(soon.map((f) => f.category))];
+  const cats = ["all", ...new Set(ready.map((f) => f.category))];
   $catFilters.innerHTML = "";
   cats.forEach((c) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (activeCat === c ? " on" : "");
-    b.textContent = c === "all" ? `All (${soon.length})` : c;
+    b.textContent = c === "all" ? `All (${ready.length})` : c;
     b.onclick = () => { activeCat = c; renderAll(); };
     $catFilters.appendChild(b);
   });
 
-  $soonGrid.innerHTML = "";
-  soon
+  $readyGrid.innerHTML = "";
+  ready
     .filter((f) => activeCat === "all" || f.category === activeCat)
-    .forEach((fw) => $soonGrid.appendChild(makeCard(fw)));
+    .forEach((fw) => $readyGrid.appendChild(makeCard(fw)));
+
+  if (soon.length > 0) {
+    $soonSection.style.display = "block";
+    $soonGrid.innerHTML = "";
+    soon.forEach((fw) => $soonGrid.appendChild(makeCard(fw)));
+  } else {
+    $soonSection.style.display = "none";
+  }
 }
 
 $btnConnect.addEventListener("click", connectDevice);
