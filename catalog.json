@@ -106,7 +106,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/grimm.png"
+      "image": "img/grimm.png",
+      "fork": "https://github.com/andrewrasta/grimm",
+      "docs": "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v2.0-smk37.1"
     },
     {
       "id": "hortator",
@@ -181,7 +184,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/hyp1.png"
+      "image": "img/hyp1.png",
+      "fork": "https://github.com/andrewrasta/fm1-HYP1",
+      "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1"
     },
     {
       "id": "fm106",
@@ -204,7 +210,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/fm106.png"
+      "image": "img/fm106.png",
+      "fork": "https://github.com/andrewrasta/fm-106",
+      "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v0.7-smk37.1"
     },
     {
       "id": "golana",
@@ -227,7 +236,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/golana.png"
+      "image": "img/golana.png",
+      "fork": "https://github.com/andrewrasta/Golana",
+      "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.2-smk37.1"
     },
     {
       "id": "fimba",
@@ -250,7 +262,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/fimba.png"
+      "image": "img/fimba.png",
+      "fork": "https://github.com/andrewrasta/fm1-fimba",
+      "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1"
     },
     {
       "id": "cs1",
@@ -273,7 +288,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/cs1.png"
+      "image": "img/cs1.png",
+      "fork": "https://github.com/andrewrasta/CS-1",
+      "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1"
     },
     {
       "id": "jangada",
@@ -400,7 +418,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/pigeon.png"
+      "image": "img/pigeon.png",
+      "fork": "https://github.com/andrewrasta/pigeon",
+      "docs": "https://github.com/andrewrasta/pigeon/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1"
     },
     {
       "id": "opn1",
@@ -423,7 +444,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/opn1.png"
+      "image": "img/opn1.png",
+      "fork": "https://github.com/andrewrasta/opn-1",
+      "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1"
     },
     {
       "id": "sid1",
@@ -446,7 +470,10 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/sid1.png"
+      "image": "img/sid1.png",
+      "fork": "https://github.com/andrewrasta/sid-1",
+      "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1"
     }
   ]
 }
