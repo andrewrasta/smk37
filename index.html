@@ -203,7 +203,30 @@
     border: 1px solid var(--line);
     border-top: 3px solid var(--accent, var(--cyan));
     border-radius: var(--radius);
-    padding: 18px;
+    overflow: hidden;
+  }
+  .card-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 16px;
+    background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent, var(--cyan)) 22%, #0e0c11), #0d0b10 72%);
+    border-bottom: 1px solid var(--line);
+  }
+  .card-screen img {
+    width: 196px;
+    height: 196px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    border-radius: 10px;
+    background: #000;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
     gap: 12px;
   }
   .card.soon { opacity: 0.78; border-style: solid; }
@@ -504,16 +527,23 @@ function makeCard(fw) {
       </ul>`;
   }
 
+  const screenHtml = fw.image
+    ? `<div class="card-screen"><img src="${fw.image}" alt="${fw.name} screen preview" loading="lazy" width="196" height="196"></div>`
+    : "";
+
   el.innerHTML = `
-    <div class="card-top">
-      <div>
-        <h3>${fw.name} <span class="badge">${fw.version}</span></h3>
+    ${screenHtml}
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <h3>${fw.name} <span class="badge">${fw.version}</span></h3>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${badges}</div>
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${badges}</div>
+      <p class="desc">${fw.summary}</p>
+      ${controlsHtml}
+      <div class="card-actions"></div>
     </div>
-    <p class="desc">${fw.summary}</p>
-    ${controlsHtml}
-    <div class="card-actions"></div>
   `;
 
   const act = el.querySelector(".card-actions");

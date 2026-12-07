@@ -30,7 +30,8 @@
         "pro": "firmware/jiant-smk37.fwsc",
         "elite": "firmware/jiant-smk37-elite.fwsc",
         "mke": "firmware/jiant-smk37-mke.fwsc"
-      }
+      },
+      "image": "img/jiant.png"
     },
     {
       "id": "clipper",
@@ -55,7 +56,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/clipper.png"
     },
     {
       "id": "loom",
@@ -80,7 +82,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/loom.png"
     },
     {
       "id": "grimm",
@@ -102,7 +105,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/grimm.png"
     },
     {
       "id": "hortator",
@@ -127,7 +131,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/hortator.png"
     },
     {
       "id": "sloopdx",
@@ -152,7 +157,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/sloopdx.png"
     },
     {
       "id": "hyp1",
@@ -174,7 +180,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/hyp1.png"
     },
     {
       "id": "fm106",
@@ -196,7 +203,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/fm106.png"
     },
     {
       "id": "golana",
@@ -218,7 +226,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/golana.png"
     },
     {
       "id": "fimba",
@@ -240,7 +249,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/fimba.png"
     },
     {
       "id": "cs1",
@@ -262,7 +272,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/cs1.png"
     },
     {
       "id": "jangada",
@@ -287,7 +298,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/jangada.png"
     },
     {
       "id": "tribe",
@@ -312,7 +324,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/tribe.png"
     },
     {
       "id": "x0x-rmx",
@@ -337,7 +350,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/x0x-rmx.png"
     },
     {
       "id": "lcd4",
@@ -362,7 +376,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/lcd4.png"
     },
     {
       "id": "pigeon",
@@ -384,7 +399,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/pigeon.png"
     },
     {
       "id": "opn1",
@@ -406,7 +422,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/opn1.png"
     },
     {
       "id": "sid1",
@@ -428,7 +445,8 @@
         "pads": "16 velocity RGB pads in screen-palette colors",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      }
+      },
+      "image": "img/sid1.png"
     }
   ]
 }
