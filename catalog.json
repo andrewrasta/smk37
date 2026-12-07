@@ -31,7 +31,9 @@
         "elite": "firmware/jiant-smk37-elite.fwsc",
         "mke": "firmware/jiant-smk37-mke.fwsc"
       },
-      "image": "img/jiant.png"
+      "image": "img/jiant.png",
+      "simulator": "https://play.thefirmwarehub.com/?fw=jiant",
+      "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/"
     },
     {
       "id": "clipper",
@@ -57,7 +59,9 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/clipper.png"
+      "image": "img/clipper.png",
+      "simulator": "https://play.thefirmwarehub.com/?fw=clipper",
+      "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/"
     },
     {
       "id": "loom",
@@ -83,7 +87,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/loom.png"
+      "image": "img/loom.png",
+      "simulator": "https://charlesvestal.github.io/fm1-loom/emu/"
     },
     {
       "id": "grimm",
@@ -109,7 +114,9 @@
       "image": "img/grimm.png",
       "fork": "https://github.com/andrewrasta/grimm",
       "docs": "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v2.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v2.0-smk37.1",
+      "simulator": "https://grimmbient.github.io/grimm/",
+      "editor": "https://grimmbient.github.io/grimm/editor.html"
     },
     {
       "id": "hortator",
@@ -135,7 +142,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/hortator.png"
+      "image": "img/hortator.png",
+      "simulator": "https://deadactive.github.io/hortator/"
     },
     {
       "id": "sloopdx",
@@ -161,7 +169,9 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/sloopdx.png"
+      "image": "img/sloopdx.png",
+      "simulator": "https://play.thefirmwarehub.com/?fw=dxsloop",
+      "editor": "https://dx7.designburgapps.com/webapp/editor/"
     },
     {
       "id": "hyp1",
@@ -187,7 +197,8 @@
       "image": "img/hyp1.png",
       "fork": "https://github.com/andrewrasta/fm1-HYP1",
       "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1",
+      "simulator": "https://rustypawz.github.io/fm1-HYP1/emu/"
     },
     {
       "id": "fm106",
@@ -213,7 +224,8 @@
       "image": "img/fm106.png",
       "fork": "https://github.com/andrewrasta/fm-106",
       "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v0.7-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v0.7-smk37.1",
+      "simulator": "https://patttf.github.io/fm-106/emu/"
     },
     {
       "id": "golana",
@@ -239,7 +251,8 @@
       "image": "img/golana.png",
       "fork": "https://github.com/andrewrasta/Golana",
       "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.2-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.2-smk37.1",
+      "simulator": "https://gadlele.github.io/Golana/try/"
     },
     {
       "id": "fimba",
@@ -265,7 +278,8 @@
       "image": "img/fimba.png",
       "fork": "https://github.com/andrewrasta/fm1-fimba",
       "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1",
+      "simulator": "https://jadamsowers.github.io/fm1-fimba/"
     },
     {
       "id": "cs1",
@@ -291,7 +305,8 @@
       "image": "img/cs1.png",
       "fork": "https://github.com/andrewrasta/CS-1",
       "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1",
+      "simulator": "https://twochannels.github.io/CS-1/emu/"
     },
     {
       "id": "jangada",
@@ -317,7 +332,9 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/jangada.png"
+      "image": "img/jangada.png",
+      "simulator": "https://zednaked.github.io/jangada/webapp/studio/",
+      "editor": "https://zednaked.github.io/jangada/webapp/editor/"
     },
     {
       "id": "tribe",
@@ -343,7 +360,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/tribe.png"
+      "image": "img/tribe.png",
+      "simulator": "https://apiel.github.io/fm1-tribe/#emulator"
     },
     {
       "id": "x0x-rmx",
@@ -369,7 +387,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/x0x-rmx.png"
+      "image": "img/x0x-rmx.png",
+      "simulator": "https://mr-roboto.github.io/fm1-x0x-rmx/emu/"
     },
     {
       "id": "lcd4",
@@ -395,7 +414,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/lcd4.png"
+      "image": "img/lcd4.png",
+      "simulator": "https://devrvega.github.io/LCD-4/emu/"
     },
     {
       "id": "pigeon",
@@ -421,7 +441,8 @@
       "image": "img/pigeon.png",
       "fork": "https://github.com/andrewrasta/pigeon",
       "docs": "https://github.com/andrewrasta/pigeon/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1",
+      "simulator": "https://theshrimpblimp.com/pigeon/webapp/emu/"
     },
     {
       "id": "opn1",
@@ -447,7 +468,8 @@
       "image": "img/opn1.png",
       "fork": "https://github.com/andrewrasta/opn-1",
       "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1",
+      "simulator": "https://play.thefirmwarehub.com/?fw=opn1"
     },
     {
       "id": "sid1",
@@ -473,7 +495,8 @@
       "image": "img/sid1.png",
       "fork": "https://github.com/andrewrasta/sid-1",
       "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
+      "simulator": "https://play.thefirmwarehub.com/?fw=sid1"
     }
   ]
 }

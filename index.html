@@ -564,8 +564,20 @@ function makeCard(fw) {
     act.appendChild(dl);
   }
 
+  if (fw.simulator) {
+    const sim = document.createElement("a");
+    sim.className = "btn";
+    sim.href = fw.simulator;
+    sim.target = "_blank";
+    sim.rel = "noopener";
+    sim.style.textDecoration = "none";
+    sim.textContent = "▶ Simulator";
+    act.appendChild(sim);
+  }
+
   const links = document.createElement("div");
   links.className = "card-links";
+  if (fw.editor) links.innerHTML += `<a href="${fw.editor}" target="_blank" rel="noopener">Web Editor</a>`;
   if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
   if (fw.fork) links.innerHTML += `<a href="${fw.fork}" target="_blank" rel="noopener">Port Repo</a>`;
   if (fw.releaseUrl) links.innerHTML += `<a href="${fw.releaseUrl}" target="_blank" rel="noopener">Release</a>`;
