@@ -569,21 +569,21 @@ function makeCard(fw) {
     dl.download = "";
     dl.textContent = "Download .fwsc";
     act.appendChild(dl);
-  }
 
-  if (fw.simulator) {
-    const sim = document.createElement("a");
-    sim.className = "btn";
-    sim.href = fw.simulator;
-    sim.target = "_blank";
-    sim.rel = "noopener";
-    sim.style.textDecoration = "none";
-    sim.textContent = "▶ Simulator";
-    act.appendChild(sim);
+    const proUrl = new URL(fw.packages.pro, location.href).href;
+    const smkSim = document.createElement("a");
+    smkSim.className = "btn";
+    smkSim.href = `https://joakimeriksson.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
+    smkSim.target = "_blank";
+    smkSim.rel = "noopener";
+    smkSim.style.textDecoration = "none";
+    smkSim.textContent = "▶ SMK-37 Sim";
+    act.appendChild(smkSim);
   }
 
   const links = document.createElement("div");
   links.className = "card-links";
+  if (fw.simulator) links.innerHTML += `<a href="${fw.simulator}" target="_blank" rel="noopener">FM-1 Sim</a>`;
   if (fw.editor) links.innerHTML += `<a href="${fw.editor}" target="_blank" rel="noopener">Web Editor</a>`;
   if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
   if (fw.fork) links.innerHTML += `<a href="${fw.fork}" target="_blank" rel="noopener">Port Repo</a>`;
