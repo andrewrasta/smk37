@@ -104,7 +104,7 @@
     gap: 16px;
     margin-bottom: 20px;
   }
-  .brand-row { display: flex; align-items: center; gap: 14px; }
+  .brand-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .brand-smk-wrap {
     position: relative;
     display: inline-flex;
@@ -145,14 +145,14 @@
   }
   .smk-toast.show { opacity: 1; transform: translate(-50%, 0); }
   .brand-smk37 {
-    width: 124px;
-    height: 54px;
+    width: 248px;
+    height: 108px;
     display: block;
     overflow: visible;
   }
   @media (max-width: 520px) {
-    .brand-smk37 { width: 102px; height: 45px; }
-    .brand-row { gap: 10px; }
+    .brand-smk37 { width: min(220px, 82vw); height: auto; }
+    .brand-row { gap: 12px; }
   }
   /* Interactive playable controls inside mini SMK-37 */
   .smk-lcd-hit { cursor: pointer; }
