@@ -42,6 +42,7 @@
       "releaseTag": "V10.8.96-smk37.1",
       "category": "groovebox",
       "ready": true,
+      "testedOnHardware": true,
       "ramOnly": true,
       "accent": "#f43f5e",
       "upstream": "https://github.com/juanjiant-bit/JIANT",
