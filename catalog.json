@@ -593,7 +593,7 @@
       "category": "synth",
       "accent": "#f97316",
       "ready": true,
-      "testedOnHardware": false,
+      "testedOnHardware": true,
       "image": "./img/analogbeast.png",
       "upstream": "https://github.com/dzwerg/analogBEAST",
       "fork": "https://github.com/andrewrasta/analogBEAST",
