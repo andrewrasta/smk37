@@ -1048,6 +1048,84 @@
         "elite": "./firmware/community/esper-smk37-elite.fwsc",
         "mke": "./firmware/community/esper-smk37-mke.fwsc"
       }
+    },
+    {
+      "id": "fmel1",
+      "name": "FMel-1 (Mellotron)",
+      "version": "1.0",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#d97706",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/fmel1.png",
+      "upstream": "https://github.com/genkigenki/fmel-1",
+      "releaseUrl": "https://github.com/genkigenki/fmel-1/tree/smk37",
+      "summary": "Vintage Mellotron-style tape synthesizer for M-Vave SMK-37 by @genkigenki — classic tape flutes, strings, choirs, and warm tape saturation/wow/flutter across all 37 keys.",
+      "controls": {
+        "keys": "37 velocity keys with authentic tape-head playback",
+        "pads": "16 RGB pads switch tape banks & presets",
+        "faders": "Tone, Tape Wow/Flutter, Reverb & Master Volume",
+        "wheels": "Pitch Bend & Tape Speed / Mod"
+      },
+      "packages": {
+        "pro": "./firmware/community/fmel1-smk37.fwsc",
+        "elite": "./firmware/community/fmel1-smk37-elite.fwsc",
+        "mke": "./firmware/community/fmel1-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "melodee",
+      "name": "Melodee",
+      "version": "1.3.6",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#ec4899",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/melodee.png",
+      "upstream": "https://github.com/genkigenki/melodee",
+      "releaseUrl": "https://github.com/genkigenki/melodee/tree/smk37",
+      "summary": "Dual-core melodic groovebox & polyphonic sequencer ported to M-Vave SMK-37 by @genkigenki — white-key scale modes, 909 drums, chord helpers, and custom DSP arena.",
+      "controls": {
+        "keys": "37 velocity keys with white-key scale & chord modes",
+        "pads": "16 RGB pads mirror steps, scenes & triggers",
+        "faders": "4 faders x 4 banks w/ soft takeover",
+        "wheels": "Self-calibrating Pitch Bend + Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/melodee-smk37.fwsc",
+        "elite": "./firmware/community/melodee-smk37-elite.fwsc",
+        "mke": "./firmware/community/melodee-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "fm1dock-digital",
+      "name": "fm1-dock Digital",
+      "version": "1.1.1",
+      "origin": "community",
+      "author": "joakimeriksson",
+      "category": "synth",
+      "accent": "#818cf8",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/fm1dock-digital.png",
+      "upstream": "https://github.com/joakimeriksson/fm1-dock",
+      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.1",
+      "summary": "Pre-loaded Digital Synth pack for fm1-dock by @joakimeriksson — classic digital & wavetable synth modules (ESQ-1, FM6, SID, Scintilla) switchable live by holding HOME.",
+      "controls": {
+        "keys": "37 keys + hold HOME 1.5s to switch digital synth modules",
+        "pads": "16 RGB pads mirror active module LEDs",
+        "faders": "Master volume & module controls",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/fm1dock-digital-smk37.fwsc",
+        "elite": "./firmware/community/fm1dock-digital-smk37-elite.fwsc",
+        "mke": "./firmware/community/fm1dock-digital-smk37-mke.fwsc"
+      }
     }
   ]
 }

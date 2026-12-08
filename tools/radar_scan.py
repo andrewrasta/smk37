@@ -51,10 +51,10 @@ def main():
     lines = [
         f"# Weekly SMK-37 Radar Report ({now.strftime('%Y-%m-%d')})",
         "",
-        "## 1. Upstream Release Check for Hub Ports",
+        "## 1. Upstream Release Check (Rasta Ports & Community Picks)",
         "",
-        "| Port | Hub Version | Upstream Latest | Repo |",
-        "|---|---|---|---|",
+        "| Firmware | Origin | Hub Version | Upstream Latest | Repo |",
+        "|---|---|---|---|---|",
     ]
 
     updates_found = 0
@@ -64,18 +64,25 @@ def main():
         if not up or up in seen_up:
             continue
         seen_up.add(up)
+        tag = ""
         try:
             rel = gh_get(f"https://api.github.com/repos/{up}/releases/latest")
-            tag = rel.get("tag_name") or "-"
-            cur = str(fw.get("version") or "").lstrip("vV")
-            lat = tag.lstrip("vV")
-            if lat and lat != "-" and cur not in lat and lat not in cur:
-                updates_found += 1
-                lines.append(f"| **{fw['name']}** | `{fw['version']}` | **{tag}** | [{up}](https://github.com/{up}/releases/latest) |")
+            tag = rel.get("tag_name") or ""
         except Exception:
-            pass
+            try:
+                rels = gh_get(f"https://api.github.com/repos/{up}/releases?per_page=1")
+                if rels:
+                    tag = rels[0].get("tag_name") or ""
+            except Exception:
+                pass
+        cur = str(fw.get("version") or "").lstrip("vV")
+        lat = tag.lstrip("vV")
+        if lat and cur not in lat and lat not in cur:
+            updates_found += 1
+            origin_lbl = "🌐 Community" if fw.get("origin") == "community" else "⚡ Rasta Port"
+            lines.append(f"| **{fw['name']}** | {origin_lbl} | `{fw['version']}` | **{tag}** | [{up}](https://github.com/{up}/releases) |")
     if updates_found == 0:
-        lines.append("| *(all checked ports up to date)* | — | — | — |")
+        lines.append("| *(all checked ports & community picks up to date)* | — | — | — | — |")
 
     lines.extend([
         "",

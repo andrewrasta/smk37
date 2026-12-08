@@ -735,6 +735,20 @@
     background: var(--surface2); border: 1px solid var(--line); color: var(--fg-soft); cursor: pointer;
   }
   .pm-pill.active, .pm-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+  /* Pick-a-Vibe Quick-Finder */
+  .vibe-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 0 0 14px; padding: 9px 12px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .vibe-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+  .vibe-chip {
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: var(--surface2); border: 1px solid var(--line); color: var(--fg-soft);
+    cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .vibe-chip:hover { border-color: var(--cyan); color: var(--fg); }
+  .vibe-chip.on { background: rgba(66, 245, 245, 0.15); border-color: var(--cyan); color: var(--cyan); }
 </style>
 </head>
 <body>
@@ -858,6 +872,7 @@
     </div>
     <div id="originFilters" class="origin-tabs" role="tablist" aria-label="Firmware origin"></div>
     <div id="catFilters" class="filters filter-row"></div>
+    <div id="vibeBar" class="vibe-bar" aria-label="Pick a vibe quick finder"></div>
     <div id="readyGrid" class="grid"></div>
 
     <!-- INTERACTIVE SMK-37 PANEL & CONTROLS MAP -->
@@ -1160,6 +1175,7 @@ const $readyGrid = document.getElementById("readyGrid");
 const $readyCount = document.getElementById("readyCount");
 const $originFilters = document.getElementById("originFilters");
 const $catFilters = document.getElementById("catFilters");
+const $vibeBar = document.getElementById("vibeBar");
 const $fwSearch = document.getElementById("fwSearch");
 const $fwSort = document.getElementById("fwSort");
 const $viewGrid = document.getElementById("viewGrid");
@@ -1189,6 +1205,16 @@ let midiAccess = null;
 let busy = false;
 let activeOrigin = "all";
 let activeCat = "all";
+let activeVibe = "";
+const VIBES = [
+  ["piano", "🎹 Piano & Keys", ["erik37", "fmel1", "jangada", "cs1", "h1", "fm106"]],
+  ["techno", "🎛 Techno & Acid", ["tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang"]],
+  ["retro", "🕹 Chiptune & Retro", ["sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
+  ["ambient", "🌫 Ambient & Drone", ["grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
+  ["chords", "🎼 Instant Chords", ["fm1chord", "polly", "min1", "bop1", "melodee"]],
+  ["groove", "🥁 Grooveboxes", ["loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
+  ["voice", "🎙 Vocals & Speech", ["speak37", "klingklang", "pigeon", "jamesos"]]
+];
 let searchQuery = "";
 let sortBy = "default";
 let viewMode = "grid";
@@ -1587,8 +1613,23 @@ function renderFirmwares() {
     $catFilters.appendChild(b);
   });
 
+  if ($vibeBar) {
+    $vibeBar.innerHTML = `<span class="vibe-label">Pick a vibe:</span>`;
+    VIBES.forEach(([key, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "vibe-chip" + (activeVibe === key ? " on" : "");
+      b.textContent = label;
+      b.onclick = () => { activeVibe = activeVibe === key ? "" : key; renderFirmwares(); };
+      $vibeBar.appendChild(b);
+    });
+  }
+
+  const vibeEntry = activeVibe ? VIBES.find((v) => v[0] === activeVibe) : null;
+  const vibeSet = vibeEntry ? new Set(vibeEntry[2]) : null;
   const q = searchQuery.trim().toLowerCase();
   let filtered = byOrigin.filter((f) => {
+    if (vibeSet && !vibeSet.has(f.id)) return false;
     if (activeCat === "__fav__" && !favorites.has(f.id)) return false;
     if (activeCat !== "all" && activeCat !== "__fav__" && f.category !== activeCat) return false;
     if (!q) return true;
