@@ -820,7 +820,10 @@
         </select>
         <button id="chkRunPreset" class="btn" type="button">Audit Selected</button>
       </div>
-      <button id="chkRunEmu" class="btn primary" type="button" disabled>▶ Run Live WASM CPU Boot Test</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="chkRunEmu" class="btn primary" type="button" disabled>▶ Run Live WASM CPU Boot Test</button>
+        <button id="chkFlashBtn" class="btn warn-btn" type="button" disabled title="Verify a safe SMK-37 .fwsc first">⚡ Flash Checked .fwsc</button>
+      </div>
     </div>
 
     <div id="chkResults" class="chk-grid" style="display:none">
@@ -1359,6 +1362,7 @@ const $chkFile = document.getElementById("chkFile");
 const $chkPreset = document.getElementById("chkPreset");
 const $chkRunPreset = document.getElementById("chkRunPreset");
 const $chkRunEmu = document.getElementById("chkRunEmu");
+const $chkFlashBtn = document.getElementById("chkFlashBtn");
 const $chkResults = document.getElementById("chkResults");
 const $chkTitle = document.getElementById("chkTitle");
 const $chkBadge = document.getElementById("chkBadge");
@@ -1370,6 +1374,8 @@ const $chkEmuMsg = document.getElementById("chkEmuMsg");
 
 let currentCheckFwsc = null;
 let currentCheckName = "";
+let currentCheckSafe = false;
+let currentCheckProd = "";
 
 function setStatusBadge(el, status) {
   el.textContent = status;
@@ -1398,7 +1404,10 @@ async function handleCheckBuffer(u8, fileName) {
 
   if (fileName.toLowerCase().endsWith(".elf")) {
     currentCheckFwsc = null;
+    currentCheckSafe = false;
+    currentCheckProd = "";
     $chkRunEmu.disabled = true;
+    $chkFlashBtn.disabled = true;
     $chkEmuMsg.textContent = "Live CPU boot test applies to .fwsc packages (ELF alignment & SRAM checked on the left).";
     const res = auditElfBytes(u8, fileName);
     setStatusBadge($chkBadge, res.status);
@@ -1417,10 +1426,59 @@ async function handleCheckBuffer(u8, fileName) {
   $chkRunEmu.disabled = false;
   $chkEmuMsg.textContent = "Ready — click ▶ Run Live WASM CPU Boot Test to boot this firmware on the emulated SMK-37.";
   const res = await auditFwscBytes(u8, fileName);
+  currentCheckSafe = res.status !== "FAIL";
+  currentCheckProd = res.meta.product || "";
+  $chkFlashBtn.disabled = !currentCheckSafe || busy;
+  $chkFlashBtn.title = currentCheckSafe
+    ? `Flash verified ${res.meta.boardGuess} package over WebMIDI`
+    : "Blocked: package failed SMK-37 safety checks";
   setStatusBadge($chkBadge, res.status);
   renderCheckItems(res.checks);
   $chkMeta.innerHTML = `<strong>Product:</strong> ${res.meta.product} · <strong>Target:</strong> ${res.meta.boardGuess}<br><strong>SHA-256:</strong> <code>${res.meta.sha256}</code>`;
 }
+
+async function flashRawFwsc(raw, label) {
+  if (busy) return;
+  busy = true;
+  $chkFlashBtn.disabled = true;
+  renderFirmwares();
+  $progLog.textContent = "";
+  setProgress(`Preparing ${label}...`, 5);
+  try {
+    const prod = productOf(raw);
+    const img = logicalImage(raw);
+    logLine(`Local package verified: ${prod} (${(raw.length / 1024).toFixed(1)} KiB)`);
+    const access = await getMidi();
+    const updater = new Updater(access, (m) => logLine(m), { refresh: getMidi });
+    const onStep = (phase, val) => {
+      if (phase === "start") { setProgress(`Starting update on ${val}...`, 12); logLine(`Device ${val} accepted update handshake.`); }
+      else if (phase === "verify") { setProgress(`Staging update loader (${val} blocks)...`, Math.min(28, 12 + val)); }
+      else if (phase === "loader") { setProgress("Rebooting into SMK-37 update loader...", 32); logLine("Waiting for update loader USB port..."); }
+      else if (phase === "write") { setProgress(`Writing ${label} to flash (${val} blocks)...`, Math.min(94, 34 + (val / 1350) * 60)); }
+      else if (phase === "reboot") { setProgress("Flash write complete! Rebooting keyboard...", 96); logLine("Waiting for new firmware to boot..."); }
+      else if (phase === "done") { setProgress(`${label} installed successfully! (${val})`, 100); logLine(`SUCCESS: Device booted as ${val}`); }
+    };
+    const resumed = await updater.resume(img, onStep, prod);
+    if (!resumed) await updater.install(img, prod, onStep);
+    $dot.className = "dot ok";
+    $status.textContent = `Installed ${label} (${prod})`;
+    $sub.textContent = "Ready to play!";
+  } catch (e) {
+    setProgress(`Install failed: ${e.message || e}`, 0);
+    logLine(`ERROR (${e.code || "err"}): ${e.message || e}`);
+    $dot.className = "dot err";
+  } finally {
+    busy = false;
+    $chkFlashBtn.disabled = !currentCheckSafe;
+    renderFirmwares();
+  }
+}
+
+$chkFlashBtn.addEventListener("click", () => {
+  if (!currentCheckFwsc || !currentCheckSafe) return;
+  if (!confirm(`Flash verified package "${currentCheckName}" (${currentCheckProd}) to your connected SMK-37 over WebMIDI?`)) return;
+  flashRawFwsc(currentCheckFwsc, currentCheckName);
+});
 
 $chkDrop.addEventListener("click", () => $chkFile.click());
 $chkDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $chkFile.click(); } });
