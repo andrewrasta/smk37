@@ -546,6 +546,68 @@
   dialog.warn-dlg ol { padding-left: 20px; margin: 10px 0 14px; display: grid; gap: 8px; }
   dialog.warn-dlg .dlg-acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 
+  /* Hardware Checker Tab */
+  .chk-drop {
+    border: 2px dashed var(--line);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+    margin-bottom: 16px;
+  }
+  .chk-drop:hover, .chk-drop.over { border-color: var(--cyan); background: var(--surface2); }
+  .chk-drop h3 { margin: 0 0 6px; font-size: 17px; }
+  .chk-drop p { margin: 0; font-size: 13px; color: var(--muted); }
+  .chk-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .chk-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .chk-grid { grid-template-columns: 1fr; } }
+  .chk-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .chk-panel h3 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .chk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .chk-row {
+    padding: 9px 12px; border-radius: 10px; background: var(--surface2);
+    border-left: 3px solid var(--muted); font-size: 13px;
+  }
+  .chk-row.ok { border-left-color: var(--ok); }
+  .chk-row.warn { border-left-color: var(--warn); }
+  .chk-row.err { border-left-color: var(--err); background: rgba(248, 113, 113, 0.12); }
+  .chk-row strong { display: block; margin-bottom: 2px; color: var(--fg); }
+  .chk-row span { color: var(--fg-soft); }
+  .chk-canvas-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  }
+  canvas#chkLcd {
+    width: 240px; height: 240px; background: #09080c; border-radius: 10px;
+    border: 1px solid var(--line); image-rendering: pixelated;
+  }
+  .chk-meta {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); word-break: break-all;
+  }
+  .chk-cli {
+    margin-top: 18px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 18px; font-size: 13px; color: var(--fg-soft);
+  }
+  .chk-cli pre {
+    margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: #0d0b10; color: #d7f6f6;
+    font-size: 12px; overflow-x: auto;
+  }
+
   footer {
     margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -596,7 +658,10 @@
       📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">New</span>
     </button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false" type="button">
-      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">16</span>
+      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">17</span>
+    </button>
+    <button class="tab" data-tab="checker" role="tab" aria-selected="false" type="button">
+      🛡 Hardware Checker <span class="tcount">Local</span>
     </button>
   </nav>
 
@@ -734,6 +799,54 @@
     <div id="toolsRoot"></div>
   </section>
 
+  <!-- TAB 4: HARDWARE CHECKER -->
+  <section id="panel-checker" class="tab-panel">
+    <div class="section-bar">
+      <h2>SMK-37 Hardware-Crash &amp; Flash-Safety Checker <span class="badge live">100% In-Browser</span></h2>
+    </div>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:13.5px">Verify any <code>.fwsc</code> package (or compiled <code>.elf</code>) <strong>before flashing real hardware</strong>. Runs locally in your browser — nothing is uploaded. Checks UFW/JLFS CRCs, SMK-37 vs FM-1 calibration safety, live pi32v2 WASM CPU boot + crash-screen detection, and 4-byte SRAM alignment (catches <code>EMU 00000001</code> bugs).</p>
+
+    <div id="chkDrop" class="chk-drop" tabindex="0" role="button" aria-label="Drop a .fwsc or .elf file to audit">
+      <h3>Drop a <code>.fwsc</code> or <code>.elf</code> file here (or click to browse)</h3>
+      <p>Supports M-Vave SMK-37 Pro, Elite, MKE-P37 packages &amp; compiled pi32v2 ELF binaries</p>
+      <input id="chkFile" type="file" accept=".fwsc,.elf" hidden>
+    </div>
+
+    <div class="chk-bar">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label for="chkPreset" style="font-size:13px;color:var(--muted);font-weight:600">Or audit a hub firmware:</label>
+        <select id="chkPreset" class="model-pick">
+          <option value="">-- Select from catalog --</option>
+        </select>
+        <button id="chkRunPreset" class="btn" type="button">Audit Selected</button>
+      </div>
+      <button id="chkRunEmu" class="btn primary" type="button" disabled>▶ Run Live WASM CPU Boot Test</button>
+    </div>
+
+    <div id="chkResults" class="chk-grid" style="display:none">
+      <div class="chk-panel">
+        <h3>
+          <span id="chkTitle">Audit Report</span>
+          <span id="chkBadge" class="badge">—</span>
+        </h3>
+        <ul id="chkList" class="chk-list"></ul>
+        <div id="chkMeta" class="chk-meta"></div>
+      </div>
+      <div class="chk-panel chk-canvas-wrap">
+        <h3 style="width:100%;margin-bottom:4px"><span>Live CPU LCD</span><span id="chkEmuBadge" class="badge">Idle</span></h3>
+        <canvas id="chkLcd" width="240" height="240"></canvas>
+        <div id="chkEmuMsg" style="font-size:12.5px;color:var(--muted)">Click <strong>▶ Run Live WASM CPU Boot Test</strong> to boot this .fwsc on the emulated SMK-37 AC791N CPU.</div>
+      </div>
+    </div>
+
+    <div class="chk-cli">
+      <strong>Developer CLI versions (for local builds &amp; CI):</strong>
+      Also available in <a href="https://github.com/andrewrasta/smk37/tree/main/tools" target="_blank" rel="noopener">andrewrasta/smk37/tools</a> — scans C sources for unaligned pointer casts, checks ELF SRAM headroom, and batch-boots every <code>.fwsc</code> in Node:
+      <pre>python tools/smk37_hw_audit.py       # Static C + ELF alignment/SRAM + .fwsc CRC &amp; model check
+node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash stress test</pre>
+    </div>
+  </section>
+
   <footer>
     <span>Maintained by <strong>Andrew Rasta (<a href="https://github.com/andrewrasta">@andrewrasta</a>)</strong> · GPL-3.0-only</span>
     <span>Built on <a href="https://github.com/hugelton/Felucca">Felucca</a>, <a href="https://github.com/genkigenki/fm1-to-smk37">fm1-to-smk37</a> &amp; <a href="https://github.com/joakimeriksson/fm1-emu">fm1-emu</a></span>
@@ -762,6 +875,7 @@
 <script type="module">
 import { logicalImage, productOf } from "./js/fm1pkg.js";
 import { Updater } from "./js/fm1ota.js";
+import { auditFwscBytes, auditElfBytes, runLiveEmuTest } from "./js/hwcheck.js";
 
 const MODEL_NAMES = { pro: "SMK-37 Pro", elite: "SMK-37 Elite", mke: "MKE-P37" };
 const TAG_CLASS = { Firmware: "tag-fw", Feature: "tag-feat", Hardware: "tag-hw", Bootloader: "tag-boot", Tool: "tag-tool" };
@@ -863,7 +977,7 @@ $faqJump.addEventListener("click", (e) => {
 
 // --- Tabs ---
 function switchTab(name, pushHash = true) {
-  const valid = ["firmwares", "feed", "tools"];
+  const valid = ["firmwares", "feed", "tools", "checker"];
   const target = valid.includes(name) ? name : "firmwares";
   document.querySelectorAll("nav.tabs button.tab").forEach((b) => {
     const on = b.dataset.tab === target;
@@ -1239,8 +1353,140 @@ $btnConnect.addEventListener("click", connectDevice);
 $model.addEventListener("change", renderFirmwares);
 $fwSearch.addEventListener("input", (e) => { searchQuery = e.target.value; renderFirmwares(); });
 
+// --- Hardware Checker Tab ---
+const $chkDrop = document.getElementById("chkDrop");
+const $chkFile = document.getElementById("chkFile");
+const $chkPreset = document.getElementById("chkPreset");
+const $chkRunPreset = document.getElementById("chkRunPreset");
+const $chkRunEmu = document.getElementById("chkRunEmu");
+const $chkResults = document.getElementById("chkResults");
+const $chkTitle = document.getElementById("chkTitle");
+const $chkBadge = document.getElementById("chkBadge");
+const $chkList = document.getElementById("chkList");
+const $chkMeta = document.getElementById("chkMeta");
+const $chkLcd = document.getElementById("chkLcd");
+const $chkEmuBadge = document.getElementById("chkEmuBadge");
+const $chkEmuMsg = document.getElementById("chkEmuMsg");
+
+let currentCheckFwsc = null;
+let currentCheckName = "";
+
+function setStatusBadge(el, status) {
+  el.textContent = status;
+  el.className = "badge " + (status === "PASS" ? "live" : status === "WARN" ? "ram" : status === "FAIL" ? "tag-hw" : "");
+}
+
+function renderCheckItems(items, append = false) {
+  if (!append) $chkList.innerHTML = "";
+  items.forEach((c) => {
+    const li = document.createElement("li");
+    li.className = `chk-row ${c.sev}`;
+    const icon = c.sev === "ok" ? "✅" : c.sev === "warn" ? "⚠" : "❌";
+    li.innerHTML = `<strong>${icon} ${c.title}</strong><span>${c.detail}</span>`;
+    $chkList.appendChild(li);
+  });
+}
+
+async function handleCheckBuffer(u8, fileName) {
+  $chkResults.style.display = "grid";
+  $chkTitle.textContent = fileName;
+  const ctx = $chkLcd.getContext("2d");
+  ctx.fillStyle = "#09080c";
+  ctx.fillRect(0, 0, 240, 240);
+  $chkEmuBadge.textContent = "Idle";
+  $chkEmuBadge.className = "badge";
+
+  if (fileName.toLowerCase().endsWith(".elf")) {
+    currentCheckFwsc = null;
+    $chkRunEmu.disabled = true;
+    $chkEmuMsg.textContent = "Live CPU boot test applies to .fwsc packages (ELF alignment & SRAM checked on the left).";
+    const res = auditElfBytes(u8, fileName);
+    setStatusBadge($chkBadge, res.status);
+    renderCheckItems(res.checks);
+    if (res.unaligned.length) {
+      const top = res.unaligned.slice(0, 12).map((u) => `${u.name} @ 0x${u.addr.toString(16).toUpperCase()} (${u.size} B, %4=${u.mod})`).join(" · ");
+      $chkMeta.textContent = `Unaligned SRAM symbols: ${top}${res.unaligned.length > 12 ? " ..." : ""}`;
+    } else {
+      $chkMeta.textContent = "All large SRAM symbols are 4-byte aligned.";
+    }
+    return;
+  }
+
+  currentCheckFwsc = u8;
+  currentCheckName = fileName;
+  $chkRunEmu.disabled = false;
+  $chkEmuMsg.textContent = "Ready — click ▶ Run Live WASM CPU Boot Test to boot this firmware on the emulated SMK-37.";
+  const res = await auditFwscBytes(u8, fileName);
+  setStatusBadge($chkBadge, res.status);
+  renderCheckItems(res.checks);
+  $chkMeta.innerHTML = `<strong>Product:</strong> ${res.meta.product} · <strong>Target:</strong> ${res.meta.boardGuess}<br><strong>SHA-256:</strong> <code>${res.meta.sha256}</code>`;
+}
+
+$chkDrop.addEventListener("click", () => $chkFile.click());
+$chkDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $chkFile.click(); } });
+$chkDrop.addEventListener("dragover", (e) => { e.preventDefault(); $chkDrop.classList.add("over"); });
+$chkDrop.addEventListener("dragleave", () => $chkDrop.classList.remove("over"));
+$chkDrop.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  $chkDrop.classList.remove("over");
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) await handleCheckBuffer(new Uint8Array(await f.arrayBuffer()), f.name);
+});
+$chkFile.addEventListener("change", async () => {
+  const f = $chkFile.files && $chkFile.files[0];
+  if (f) await handleCheckBuffer(new Uint8Array(await f.arrayBuffer()), f.name);
+  $chkFile.value = "";
+});
+
+$chkRunPreset.addEventListener("click", async () => {
+  const url = $chkPreset.value;
+  if (!url) return;
+  const label = $chkPreset.options[$chkPreset.selectedIndex].textContent;
+  $chkRunPreset.disabled = true;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await handleCheckBuffer(new Uint8Array(await res.arrayBuffer()), label);
+  } catch (e) {
+    alert("Failed to load package: " + e.message);
+  } finally {
+    $chkRunPreset.disabled = false;
+  }
+});
+
+$chkRunEmu.addEventListener("click", async () => {
+  if (!currentCheckFwsc) return;
+  $chkRunEmu.disabled = true;
+  $chkEmuBadge.textContent = "Running";
+  $chkEmuBadge.className = "badge hw";
+  try {
+    const res = await runLiveEmuTest(currentCheckFwsc, $chkLcd, (msg) => { $chkEmuMsg.textContent = msg; });
+    setStatusBadge($chkEmuBadge, res.status);
+    renderCheckItems(res.checks, true);
+    $chkEmuMsg.textContent = res.status === "PASS"
+      ? `Live WASM CPU boot passed for ${currentCheckName}!`
+      : `Live WASM CPU boot reported ${res.status} — see checks on the left.`;
+  } catch (e) {
+    setStatusBadge($chkEmuBadge, "FAIL");
+    $chkEmuMsg.textContent = "Emulator error: " + (e.message || e);
+  } finally {
+    $chkRunEmu.disabled = false;
+  }
+});
+
+function populateCheckerPresets() {
+  if (!catalog) return;
+  $chkPreset.innerHTML = `<option value="">-- Select from catalog --</option>`;
+  catalog.firmwares.filter((f) => f.ready && f.packages && f.packages.pro).forEach((fw) => {
+    const opt = document.createElement("option");
+    opt.value = fw.packages.pro;
+    opt.textContent = `${fw.name} ${fw.version} (SMK-37 Pro)`;
+    $chkPreset.appendChild(opt);
+  });
+}
+
 Promise.all([
-  fetch("./catalog.json").then((r) => r.json()).then((d) => { catalog = d; renderFirmwares(); }),
+  fetch("./catalog.json").then((r) => r.json()).then((d) => { catalog = d; renderFirmwares(); populateCheckerPresets(); }),
   fetch("./feed.json").then((r) => r.json()).then((d) => { feedData = d; renderFeed(); }),
   fetch("./tools.json").then((r) => r.json()).then((d) => { toolsData = d; renderTools(); })
 ]).catch((e) => console.error(e));

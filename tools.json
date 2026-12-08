@@ -5,6 +5,13 @@
       "name": "Recovery, Bootloader & Flashing",
       "items": [
         {
+          "name": "SMK-37 Hardware-Crash & Flash-Safety Checker",
+          "author": "andrewrasta",
+          "url": "https://andrewrasta.github.io/smk37/#checker",
+          "badge": "Web + CLI",
+          "desc": "Verify any .fwsc package or .elf binary before flashing: UFW/JLFS CRCs, SMK-37 vs FM-1 calibration guard, live WASM pi32v2 CPU boot + red crash-screen detection, and 4-byte SRAM alignment checks."
+        },
+        {
           "name": "m-bootloader (v3.1)",
           "author": "jvitkauskas",
           "url": "https://github.com/jvitkauskas/m-bootloader",
