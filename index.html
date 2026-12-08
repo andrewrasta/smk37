@@ -9,33 +9,69 @@
 <title>SMK-37 Firmware Hub — Custom Firmwares, Radar &amp; Tools for M-Vave SMK-37</title>
 <meta name="description" content="Install open-source M-Vave FM-1 custom firmwares ported to the M-Vave SMK-37 Pro, SMK-37 Elite, and MKE-P37 over WebMIDI, try them in the browser simulator, and follow the latest SMK-37 tools & releases.">
 <meta name="theme-color" content="#121014">
+<link rel="icon" type="image/svg+xml" href="./img/logo-smk37.svg">
+<script>
+  try {
+    const t = localStorage.getItem("smk37_theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (_) {}
+</script>
 <style>
   :root {
     --bg: #121014;
+    --bg-grad: #241c30;
     --surface: #1b181f;
     --surface2: #24202a;
     --line: #322c3a;
     --fg: #f3ede6;
+    --fg-soft: #d9d1e0;
     --muted: #a197ad;
     --cyan: #42f5f5;
     --ok: #4ade80;
     --warn: #fbbf24;
     --err: #f87171;
     --purple: #a855f7;
+    --pink: #ec4899;
+    --conn-bg: rgba(27, 24, 31, 0.94);
+    --safety-fg: #f3e4c3;
+    --note-fg: #d7f6f6;
+    --note-warn-fg: #f6e4bc;
+    --code-bg: rgba(255,255,255,0.06);
     --radius: 14px;
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f3f9;
+    --bg-grad: #e5dcf5;
+    --surface: #ffffff;
+    --surface2: #eeeaf5;
+    --line: #d6cee4;
+    --fg: #181322;
+    --fg-soft: #3a314a;
+    --muted: #645878;
+    --cyan: #0891b2;
+    --ok: #15803d;
+    --warn: #b45309;
+    --err: #dc2626;
+    --purple: #7c3aed;
+    --pink: #db2777;
+    --conn-bg: rgba(255, 255, 255, 0.94);
+    --safety-fg: #5c3b09;
+    --note-fg: #0e4f5c;
+    --note-warn-fg: #6b4108;
+    --code-bg: rgba(24, 19, 34, 0.07);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: radial-gradient(120% 70% at 50% -10%, #241c30 0%, var(--bg) 55%);
+    background: radial-gradient(120% 70% at 50% -10%, var(--bg-grad) 0%, var(--bg) 55%);
     color: var(--fg);
     line-height: 1.5;
     min-height: 100vh;
   }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  code { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
   .wrap { max-width: 1140px; margin: 0 auto; padding: 26px 20px 64px; }
 
   /* Header */
@@ -47,15 +83,21 @@
     gap: 16px;
     margin-bottom: 20px;
   }
+  .brand-row { display: flex; align-items: center; gap: 14px; }
+  .brand-logo {
+    width: 68px; height: 42px; flex-shrink: 0;
+    filter: drop-shadow(0 6px 14px rgba(66, 245, 245, 0.22));
+  }
   .brand h1 {
     margin: 0;
-    font-size: clamp(26px, 4vw, 38px);
+    font-size: clamp(24px, 4vw, 36px);
     letter-spacing: -0.02em;
+    line-height: 1.1;
   }
   .brand h1 span { color: var(--cyan); }
-  .brand p { margin: 6px 0 0; color: var(--muted); max-width: 660px; font-size: 14.5px; }
-  .hero-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pill-link {
+  .brand p { margin: 8px 0 0; color: var(--muted); max-width: 660px; font-size: 14.5px; }
+  .hero-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill-link, button.theme-btn {
     padding: 7px 13px;
     border-radius: 999px;
     background: var(--surface);
@@ -63,8 +105,9 @@
     color: var(--fg);
     font-size: 13px;
     font-weight: 600;
+    cursor: pointer;
   }
-  .pill-link:hover { border-color: var(--cyan); text-decoration: none; }
+  .pill-link:hover, button.theme-btn:hover { border-color: var(--cyan); text-decoration: none; }
 
   /* Sticky Hardware Connection Bar */
   .conn-bar {
@@ -77,7 +120,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 13px 18px;
-    background: rgba(27, 24, 31, 0.94);
+    background: var(--conn-bg);
     backdrop-filter: blur(12px);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -190,10 +233,46 @@
     border-radius: var(--radius);
     padding: 13px 16px;
     font-size: 13px;
-    color: #f3e4c3;
+    color: var(--safety-fg);
     margin-bottom: 14px;
   }
   .safety strong { color: var(--warn); }
+
+  /* Latest on Radar Strip */
+  .radar-strip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 15px;
+    margin-bottom: 14px;
+  }
+  .radar-strip-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px; font-size: 13px; font-weight: 700;
+  }
+  .radar-strip-head button {
+    background: none; border: none; color: var(--cyan); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0;
+  }
+  .radar-strip-head button:hover { text-decoration: underline; }
+  .radar-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .radar-mini {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    font-size: 12.5px;
+    transition: border-color .15s ease;
+  }
+  .radar-mini:hover { border-color: var(--cyan); text-decoration: none; }
+  .radar-mini-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
+  .radar-mini strong { font-size: 13px; color: var(--fg); line-height: 1.3; }
+  .radar-mini span.rm-desc { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   details.jiant-cmp {
     background: var(--surface);
@@ -238,7 +317,7 @@
     margin: 6px 0 16px;
   }
   .section-bar h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
-  .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   input.search-box {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -246,9 +325,38 @@
     border-radius: 999px;
     padding: 6px 14px;
     font-size: 13px;
-    width: 210px;
+    width: 200px;
   }
   input.search-box:focus { outline: none; border-color: var(--cyan); }
+  select.sort-pick {
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .view-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .view-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .view-toggle button.on { background: var(--cyan); color: #0b1015; }
+  .filter-row { margin: 0 0 16px; }
   .filters { display: flex; gap: 7px; flex-wrap: wrap; }
   .chip {
     padding: 5px 12px;
@@ -262,6 +370,43 @@
     text-transform: capitalize;
   }
   .chip.on { background: var(--cyan); color: #0b1015; border-color: var(--cyan); }
+  .chip.fav-chip.on { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+  /* Favorite Heart Button */
+  button.fav-btn {
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    color: var(--muted);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .1s ease, border-color .15s ease, color .15s ease;
+  }
+  button.fav-btn:hover { border-color: var(--pink); color: var(--pink); transform: scale(1.06); }
+  button.fav-btn.on { color: var(--pink); border-color: rgba(236, 72, 153, 0.55); background: rgba(236, 72, 153, 0.14); }
+
+  /* Compact List View */
+  .grid.compact { grid-template-columns: 1fr; gap: 10px; }
+  .grid.compact .card { flex-direction: row; align-items: center; border-top: 1px solid var(--line); border-left: 3px solid var(--accent, var(--cyan)); }
+  .grid.compact .card-screen {
+    padding: 10px 12px; border-bottom: none; border-right: 1px solid var(--line); flex-shrink: 0; background: var(--surface2);
+  }
+  .grid.compact .card-screen img { width: 62px; height: 62px; border-radius: 7px; box-shadow: none; }
+  .grid.compact .card-body { padding: 11px 14px; gap: 6px; min-width: 0; }
+  .grid.compact .ctrl-list, .grid.compact .card-note { display: none; }
+  .grid.compact .card p.desc {
+    font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .grid.compact .card-actions { padding-top: 2px; }
+  @media (max-width: 640px) {
+    .grid.compact .card { flex-direction: column; align-items: stretch; }
+    .grid.compact .card-screen { border-right: none; border-bottom: 1px solid var(--line); }
+    .grid.compact .card p.desc { white-space: normal; }
+  }
 
   /* Firmware Cards Grid */
   .grid {
@@ -307,13 +452,13 @@
   .badge.tag-boot { color: #4ade80; border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.1); }
   .badge.tag-tool { color: #f472b6; border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.1); }
 
-  .card p.desc { margin: 0; font-size: 13.5px; color: #d9d1e0; }
+  .card p.desc { margin: 0; font-size: 13.5px; color: var(--fg-soft); }
   .card-note {
     font-size: 12.5px; padding: 9px 11px; border-radius: 9px;
-    background: rgba(66, 245, 245, 0.07); border: 1px solid rgba(66, 245, 245, 0.22); color: #d7f6f6;
+    background: rgba(66, 245, 245, 0.07); border: 1px solid rgba(66, 245, 245, 0.22); color: var(--note-fg);
   }
   .card-note.warn {
-    background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.3); color: #f6e4bc;
+    background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.3); color: var(--note-warn-fg);
   }
   .ctrl-list {
     margin: 0; padding: 10px 12px; list-style: none; background: var(--surface2);
@@ -339,7 +484,7 @@
   .feed-item h3 { margin: 0; font-size: 16.5px; }
   .feed-item h3 a { color: var(--fg); }
   .feed-item h3 a:hover { color: var(--cyan); }
-  .feed-item p { margin: 0; font-size: 13.5px; color: #d9d1e0; }
+  .feed-item p { margin: 0; font-size: 13.5px; color: var(--fg-soft); }
 
   /* Tools Catalog Layout */
   .tool-cat { margin-bottom: 26px; }
@@ -362,8 +507,32 @@
   .tool-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .tool-head a { font-weight: 750; font-size: 15.5px; color: var(--fg); }
   .tool-head a:hover { color: var(--cyan); }
-  .tool-card p { margin: 0; font-size: 13px; color: #d1c8da; flex: 1; }
+  .tool-card p { margin: 0; font-size: 13px; color: var(--fg-soft); flex: 1; }
   .tool-foot { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+
+  /* FAQ & Quick Rescue */
+  .faq-section { margin-top: 34px; }
+  .faq-section h2 { margin: 0 0 12px; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  .faq-list { display: grid; gap: 9px; }
+  details.faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13.5px;
+  }
+  details.faq-item[open] { border-color: var(--cyan); }
+  details.faq-item summary {
+    cursor: pointer; font-weight: 700; color: var(--fg); list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after { content: "+"; color: var(--cyan); font-size: 18px; font-weight: 700; line-height: 1; }
+  details.faq-item[open] summary::after { content: "−"; }
+  details.faq-item .faq-body { margin-top: 10px; color: var(--fg-soft); line-height: 1.55; }
+  details.faq-item .faq-body p { margin: 0 0 8px; }
+  details.faq-item .faq-body p:last-child { margin-bottom: 0; }
+  details.faq-item .faq-body ul { margin: 6px 0; padding-left: 20px; }
 
   /* RAM-Only Modal */
   dialog.warn-dlg {
@@ -373,7 +542,7 @@
   }
   dialog.warn-dlg::backdrop { background: rgba(8, 6, 10, 0.78); backdrop-filter: blur(4px); }
   dialog.warn-dlg h3 { margin: 0 0 10px; color: var(--warn); font-size: 19px; }
-  dialog.warn-dlg p, dialog.warn-dlg li { font-size: 13.5px; color: #e2dae8; }
+  dialog.warn-dlg p, dialog.warn-dlg li { font-size: 13.5px; color: var(--fg-soft); }
   dialog.warn-dlg ol { padding-left: 20px; margin: 10px 0 14px; display: grid; gap: 8px; }
   dialog.warn-dlg .dlg-acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 
@@ -387,13 +556,17 @@
 <div class="wrap">
   <header class="hero">
     <div class="brand">
-      <h1>SMK-37 <span>Firmware Hub</span></h1>
+      <div class="brand-row">
+        <img class="brand-logo" src="./img/logo-smk37.svg" alt="Stylized M-Vave SMK-37 synthesizer logo" width="68" height="42">
+        <h1>SMK-37 <span>Firmware Hub</span></h1>
+      </div>
       <p>Open-source <strong>M-Vave SMK-37 Pro, Elite &amp; MKE-P37</strong> firmware ports, one-click WebMIDI flashing, live browser simulation, community radar, and tools.</p>
     </div>
     <div class="hero-links">
       <a class="pill-link" href="https://andrewrasta.github.io/fm1-emu/smk37/" target="_blank" rel="noopener">▶ SMK-37 Simulator</a>
+      <a class="pill-link" href="#faq" id="faqJump">❓ FAQ &amp; Rescue</a>
       <a class="pill-link" href="https://github.com/andrewrasta/smk37" target="_blank" rel="noopener">Hub Source</a>
-      <a class="pill-link" href="https://github.com/andrewrasta" target="_blank" rel="noopener">@andrewrasta</a>
+      <button id="btnTheme" class="theme-btn" type="button" title="Toggle light/dark theme">☀ Light</button>
     </div>
   </header>
 
@@ -438,6 +611,14 @@
 
   <!-- TAB 1: FIRMWARES -->
   <section id="panel-firmwares" class="tab-panel active">
+    <div id="radarStrip" class="radar-strip" style="display:none">
+      <div class="radar-strip-head">
+        <span>📡 Latest on SMK-37 Radar</span>
+        <button id="radarViewAll" type="button">View all updates →</button>
+      </div>
+      <div id="radarMiniGrid" class="radar-cards"></div>
+    </div>
+
     <div class="safety">
       <strong>Safety first:</strong> Every port here protects your keyboard's unique factory sectors (<code>0x00000–0x03FFF</code> bootloader, <code>0xC0000–0xC1FFF</code> BTIF &amp; <code>trimdat</code> calibration, <code>0xF4000–0xFDFFF</code> stock resources, <code>0xFF000–0xFFFFF</code> key_mac) and refuses cross-model flashing. Always save a full 1 MiB backup first (<a href="https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md" target="_blank" rel="noopener">backup guide</a>).<br>
       <strong>Unbrickable recovery tip:</strong> Install <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> (MIT, SMK-37 Pro/Elite) for a hardware recovery menu (<code>SEQ PLAY</code> at power-on), USB download mode (<code>SEQ REC</code>), firmware-independent WebMIDI flashing, and an automatic <code>trimdat</code> guard.
@@ -464,10 +645,74 @@
       <h2>Ready to Install <span id="readyCount" class="badge live">Loading...</span></h2>
       <div class="toolbar-right">
         <input id="fwSearch" class="search-box" type="search" placeholder="Search firmwares..." aria-label="Search firmwares">
-        <div id="catFilters" class="filters"></div>
+        <select id="fwSort" class="sort-pick" aria-label="Sort firmwares">
+          <option value="default">Sort: Featured</option>
+          <option value="fav">Sort: Favorites first</option>
+          <option value="hw">Sort: HW Tested first</option>
+          <option value="az">Sort: A → Z</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button id="viewGrid" type="button" class="on" title="Card grid view">▦ Grid</button>
+          <button id="viewCompact" type="button" title="Compact list view">☰ Compact</button>
+        </div>
       </div>
     </div>
+    <div id="catFilters" class="filters filter-row"></div>
     <div id="readyGrid" class="grid"></div>
+
+    <!-- FAQ & QUICK RESCUE -->
+    <div id="faq" class="faq-section">
+      <h2>❓ FAQ &amp; Quick Rescue</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Pro vs Elite vs MKE-P37 — which model should I pick?</summary>
+          <div class="faq-body">
+            <p>Select the exact model printed on your keyboard in the top bar (or click <strong>Connect SMK-37</strong> to auto-detect it). The three variants use different product IDs and pinouts, and every <code>.fwsc</code> package refuses cross-model flashing for safety.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Will flashing custom firmware brick my SMK-37 or wipe calibration?</summary>
+          <div class="faq-body">
+            <p>No — every port on this hub is built with the SMK-37 flash guard that protects your unique factory sectors: bootloader (<code>0x00000–0x03FFF</code>), BTIF &amp; <code>trimdat</code> keybed calibration (<code>0xC0000–0xC1FFF</code>), stock resources (<code>0xF4000–0xFDFFF</code>), and <code>key_mac</code> (<code>0xFF000–0xFFFFF</code>).</p>
+            <p>Still, <strong>always save a full 1 MiB backup</strong> once using <a href="https://github.com/jvitkauskas/m-flasher/releases" target="_blank" rel="noopener">M-Flasher</a> and keep a copy in the cloud (e.g. Google Drive) — your <code>trimdat</code> calibration is unique to your physical unit.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What is m-bootloader and should I install it?</summary>
+          <div class="faq-body">
+            <p><a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> (MIT, by <code>@jvitkauskas</code>) is an open-source replacement bootloader for SMK-37 Pro &amp; Elite. Once installed, you never need PC recovery tools to switch firmwares — even if a firmware crashes or is RAM-only:</p>
+            <ul>
+              <li>Hold <code>SEQ PLAY</code> while powering on → hardware <strong>Recovery Menu</strong> (pick <strong>MIDI mode</strong> to flash any firmware straight from Chrome).</li>
+              <li>Hold <code>SEQ REC</code> while powering on → USB <strong>Download / UBOOT mode</strong> for <code>M-Flasher</code> backups.</li>
+              <li>Built-in <code>trimdat</code> guard refuses to overwrite your calibration sector.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I get back to stock M-VAVE firmware or rescue a stuck unit?</summary>
+          <div class="faq-body">
+            <p><strong>If you have m-bootloader:</strong> power off, hold <code>SEQ PLAY</code> while powering on → choose <strong>MIDI mode</strong> → flash any firmware from this hub (or hold <code>SEQ REC</code> to restore your 1 MiB stock backup in M-Flasher).</p>
+            <p><strong>Without m-bootloader:</strong> while running a custom firmware, hold <code>OCTAVE-</code> + <code>OCTAVE+</code> for <strong>5 seconds</strong> to reboot into USB <code>UBOOT</code> download mode (<code>WL82 UBOOT1.00</code>), then restore your 1 MiB backup with <a href="https://github.com/jvitkauskas/m-flasher/releases" target="_blank" rel="noopener">M-Flasher</a> or <code>jl-uboot-tool</code>.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does JIANT V10.8.96 BIO say "RAM-Only" and fail WebMIDI switching?</summary>
+          <div class="faq-body">
+            <p>The SMK-37 has ~30 KB less free app flash than the FM-1 because it preserves factory calibration and stock resources. JIANT V10.8.96 BIO only fits with flash writes disabled (<code>FELUCCA_SMK_FLASH=0</code>), so projects aren't saved on power-off and in-firmware WebMIDI OTA is disabled. Use <code>m-bootloader</code> (<code>SEQ PLAY → MIDI mode</code>) to switch away anytime, or use <strong>JIANT FM v0.9.18</strong> for full flash saving.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Chrome says "No SMK-37 found" or WebMIDI isn't working — what do I check?</summary>
+          <div class="faq-body">
+            <ul>
+              <li>Use <strong>Chrome, Edge, or Brave</strong> on desktop (Safari &amp; Firefox don't support WebMIDI SysEx).</li>
+              <li>Close DAWs (Ableton, REAPER, FL Studio) and M-VAVE CubeSuite/Sincoota — Windows locks MIDI ports to one app at a time.</li>
+              <li>Try a direct USB data cable (not a charge-only cable) and power-cycle the SMK-37.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 2: SMK-37 RADAR / FEED -->
@@ -535,6 +780,14 @@ const $readyGrid = document.getElementById("readyGrid");
 const $readyCount = document.getElementById("readyCount");
 const $catFilters = document.getElementById("catFilters");
 const $fwSearch = document.getElementById("fwSearch");
+const $fwSort = document.getElementById("fwSort");
+const $viewGrid = document.getElementById("viewGrid");
+const $viewCompact = document.getElementById("viewCompact");
+const $btnTheme = document.getElementById("btnTheme");
+const $faqJump = document.getElementById("faqJump");
+const $radarStrip = document.getElementById("radarStrip");
+const $radarMiniGrid = document.getElementById("radarMiniGrid");
+const $radarViewAll = document.getElementById("radarViewAll");
 const $feedList = document.getElementById("feedList");
 const $feedFilters = document.getElementById("feedFilters");
 const $feedUpdated = document.getElementById("feedUpdated");
@@ -555,8 +808,58 @@ let midiAccess = null;
 let busy = false;
 let activeCat = "all";
 let searchQuery = "";
+let sortBy = "default";
+let viewMode = "grid";
+let favorites = new Set();
 let activeFeedTag = "all";
 let pendingRamFw = null;
+
+// --- Persist Favorites, View Mode & Theme ---
+try {
+  const savedFavs = JSON.parse(localStorage.getItem("smk37_favs") || "[]");
+  if (Array.isArray(savedFavs)) favorites = new Set(savedFavs);
+  const savedView = localStorage.getItem("smk37_view");
+  if (savedView === "compact" || savedView === "grid") viewMode = savedView;
+} catch (_) {}
+
+function saveFavs() {
+  try { localStorage.setItem("smk37_favs", JSON.stringify([...favorites])); } catch (_) {}
+}
+function toggleFav(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  saveFavs();
+  renderFirmwares();
+}
+function applyViewMode(mode) {
+  viewMode = mode === "compact" ? "compact" : "grid";
+  $readyGrid.classList.toggle("compact", viewMode === "compact");
+  $viewGrid.classList.toggle("on", viewMode === "grid");
+  $viewCompact.classList.toggle("on", viewMode === "compact");
+  try { localStorage.setItem("smk37_view", viewMode); } catch (_) {}
+}
+function updateThemeButton() {
+  const isLight = document.documentElement.dataset.theme === "light";
+  $btnTheme.textContent = isLight ? "☾ Dark" : "☀ Light";
+}
+$btnTheme.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("smk37_theme", next); } catch (_) {}
+  updateThemeButton();
+});
+updateThemeButton();
+applyViewMode(viewMode);
+$viewGrid.addEventListener("click", () => applyViewMode("grid"));
+$viewCompact.addEventListener("click", () => applyViewMode("compact"));
+$fwSort.addEventListener("change", (e) => { sortBy = e.target.value; renderFirmwares(); });
+$radarViewAll.addEventListener("click", () => switchTab("feed"));
+$faqJump.addEventListener("click", (e) => {
+  e.preventDefault();
+  switchTab("firmwares", false);
+  const faqEl = document.getElementById("faq");
+  if (faqEl) faqEl.scrollIntoView({ behavior: "smooth" });
+});
 
 // --- Tabs ---
 function switchTab(name, pushHash = true) {
@@ -729,6 +1032,7 @@ function makeCard(fw) {
     ? `<div style="font-size:12.5px;color:var(--muted);margin-top:2px">by <a href="${fw.upstream}" target="_blank" rel="noopener">@${upAuthor}</a></div>`
     : "";
 
+  const isFav = favorites.has(fw.id);
   el.innerHTML = `
     ${screenHtml}
     <div class="card-body">
@@ -737,7 +1041,10 @@ function makeCard(fw) {
           <h3>${fw.name} <span class="badge">${fw.version}</span></h3>
           ${authorHtml}
         </div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${badges}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
+          ${badges}
+          <button class="fav-btn${isFav ? " on" : ""}" type="button" title="${isFav ? "Remove from favorites" : "Add to favorites"}" aria-label="Toggle favorite">${isFav ? "♥" : "♡"}</button>
+        </div>
       </div>
       <p class="desc">${fw.summary}</p>
       ${noteHtml}
@@ -745,6 +1052,7 @@ function makeCard(fw) {
       <div class="card-actions"></div>
     </div>
   `;
+  el.querySelector(".fav-btn").addEventListener("click", () => toggleFav(fw.id));
 
   const act = el.querySelector(".card-actions");
   const btn = document.createElement("button");
@@ -794,32 +1102,73 @@ function renderFirmwares() {
   if (!catalog) return;
   const ready = catalog.firmwares.filter((f) => f.ready);
   $tabFwCount.textContent = String(ready.length);
-  const cats = ["all", ...new Set(ready.map((f) => f.category))];
+  const favCount = ready.filter((f) => favorites.has(f.id)).length;
+  const cats = ["all", "__fav__", ...new Set(ready.map((f) => f.category))];
   $catFilters.innerHTML = "";
   cats.forEach((c) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "chip" + (activeCat === c ? " on" : "");
-    b.textContent = c === "all" ? `All (${ready.length})` : c;
+    const isFavChip = c === "__fav__";
+    b.className = "chip" + (isFavChip ? " fav-chip" : "") + (activeCat === c ? " on" : "");
+    b.textContent = c === "all" ? `All (${ready.length})` : isFavChip ? `♥ Favorites (${favCount})` : c;
     b.onclick = () => { activeCat = c; renderFirmwares(); };
     $catFilters.appendChild(b);
   });
 
   const q = searchQuery.trim().toLowerCase();
-  const filtered = ready.filter((f) => {
-    if (activeCat !== "all" && f.category !== activeCat) return false;
+  let filtered = ready.filter((f) => {
+    if (activeCat === "__fav__" && !favorites.has(f.id)) return false;
+    if (activeCat !== "all" && activeCat !== "__fav__" && f.category !== activeCat) return false;
     if (!q) return true;
     return `${f.name} ${f.summary} ${f.upstream || ""} ${f.category}`.toLowerCase().includes(q);
   });
+
+  if (sortBy === "az") {
+    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sortBy === "hw") {
+    filtered = [...filtered].sort((a, b) => Number(!!b.testedOnHardware) - Number(!!a.testedOnHardware));
+  } else if (sortBy === "fav") {
+    filtered = [...filtered].sort((a, b) => Number(favorites.has(b.id)) - Number(favorites.has(a.id)));
+  }
+
   $readyCount.textContent = `${filtered.length} of ${ready.length} live`;
   $readyGrid.innerHTML = "";
+  if (filtered.length === 0) {
+    $readyGrid.innerHTML = `<p style="color:var(--muted);font-size:14px;grid-column:1/-1;margin:8px 0">${activeCat === "__fav__" ? "No favorites yet — click the ♡ icon on any firmware card to pin it here." : "No firmwares match your filter."}</p>`;
+    return;
+  }
   filtered.forEach((fw) => $readyGrid.appendChild(makeCard(fw)));
 }
 
-// --- Render Feed ---
+// --- Render Feed & Home Radar Strip ---
+function renderRadarStrip(items) {
+  const top = items.slice(0, 3);
+  if (!top.length) { $radarStrip.style.display = "none"; return; }
+  $radarStrip.style.display = "block";
+  $radarMiniGrid.innerHTML = "";
+  top.forEach((it) => {
+    const a = document.createElement("a");
+    a.className = "radar-mini";
+    a.href = it.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    const cls = TAG_CLASS[it.tag] || "";
+    a.innerHTML = `
+      <div class="radar-mini-top">
+        <span class="badge ${cls}">${it.tag}</span>
+        <span>${it.date}</span>
+      </div>
+      <strong>${it.title} ↗</strong>
+      <span class="rm-desc">${it.highlight}</span>
+    `;
+    $radarMiniGrid.appendChild(a);
+  });
+}
+
 function renderFeed() {
   if (!feedData) return;
   const items = feedData.items || [];
+  renderRadarStrip(items);
   $tabFeedCount.textContent = String(items.length);
   $feedUpdated.textContent = `Updated ${feedData.updated || ""}`;
   const tags = ["all", ...new Set(items.map((i) => i.tag))];

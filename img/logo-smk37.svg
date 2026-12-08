@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" fill="none">
+  <defs>
+    <linearGradient id="smkChassis" x1="0" y1="0" x2="88" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a2435"/>
+      <stop offset="100%" stop-color="#15121a"/>
+    </linearGradient>
+    <linearGradient id="smkGlow" x1="0" y1="0" x2="88" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#42f5f5"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="smkLcd" x1="7" y1="7" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1d26"/>
+      <stop offset="100%" stop-color="#1a102b"/>
+    </linearGradient>
+  </defs>
+  <!-- Chassis -->
+  <rect x="1.5" y="1.5" width="85" height="51" rx="7.5" fill="url(#smkChassis)" stroke="url(#smkGlow)" stroke-width="2"/>
+  <!-- 240x240 LCD Screen -->
+  <rect x="7" y="7" width="17" height="17" rx="3" fill="url(#smkLcd)" stroke="#42f5f5" stroke-width="1.3"/>
+  <!-- Waveform inside LCD -->
+  <path d="M9.5 16.5 C11.2 11.5, 13.3 11.5, 15.2 15.5 C17.1 19.5, 19.2 19.5, 21.5 14" stroke="#42f5f5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- 2x4 Performance Pads -->
+  <rect x="28" y="8" width="5.5" height="5.5" rx="1.2" fill="#42f5f5" opacity="0.9"/>
+  <rect x="35.5" y="8" width="5.5" height="5.5" rx="1.2" fill="#38bdf8" opacity="0.85"/>
+  <rect x="43" y="8" width="5.5" height="5.5" rx="1.2" fill="#a855f7" opacity="0.85"/>
+  <rect x="50.5" y="8" width="5.5" height="5.5" rx="1.2" fill="#ec4899" opacity="0.85"/>
+  <rect x="28" y="15.5" width="5.5" height="5.5" rx="1.2" fill="#a855f7" opacity="0.65"/>
+  <rect x="35.5" y="15.5" width="5.5" height="5.5" rx="1.2" fill="#42f5f5" opacity="0.65"/>
+  <rect x="43" y="15.5" width="5.5" height="5.5" rx="1.2" fill="#fbbf24" opacity="0.8"/>
+  <rect x="50.5" y="15.5" width="5.5" height="5.5" rx="1.2" fill="#4ade80" opacity="0.8"/>
+  <!-- 4 Rotary Encoders -->
+  <circle cx="63" cy="10.5" r="2.6" fill="#2d2638" stroke="#c4b8d6" stroke-width="1.1"/>
+  <circle cx="71" cy="10.5" r="2.6" fill="#2d2638" stroke="#c4b8d6" stroke-width="1.1"/>
+  <circle cx="79" cy="10.5" r="2.6" fill="#2d2638" stroke="#42f5f5" stroke-width="1.1"/>
+  <!-- Mini Faders -->
+  <rect x="61.5" y="16" width="3" height="7" rx="1.2" fill="#322c3a"/>
+  <rect x="61.5" y="18.5" width="3" height="2" rx="0.8" fill="#42f5f5"/>
+  <rect x="69.5" y="16" width="3" height="7" rx="1.2" fill="#322c3a"/>
+  <rect x="69.5" y="17" width="3" height="2" rx="0.8" fill="#a855f7"/>
+  <rect x="77.5" y="16" width="3" height="7" rx="1.2" fill="#322c3a"/>
+  <rect x="77.5" y="19.5" width="3" height="2" rx="0.8" fill="#ec4899"/>
+  <!-- 37-Key Mini Keyboard -->
+  <g transform="translate(7, 29)">
+    <rect x="0" y="0" width="74" height="19" rx="2.5" fill="#f3ede6"/>
+    <!-- Key dividers -->
+    <g stroke="#2a2435" stroke-width="0.9">
+      <line x1="7.4" y1="0" x2="7.4" y2="19"/>
+      <line x1="14.8" y1="0" x2="14.8" y2="19"/>
+      <line x1="22.2" y1="0" x2="22.2" y2="19"/>
+      <line x1="29.6" y1="0" x2="29.6" y2="19"/>
+      <line x1="37.0" y1="0" x2="37.0" y2="19"/>
+      <line x1="44.4" y1="0" x2="44.4" y2="19"/>
+      <line x1="51.8" y1="0" x2="51.8" y2="19"/>
+      <line x1="59.2" y1="0" x2="59.2" y2="19"/>
+      <line x1="66.6" y1="0" x2="66.6" y2="19"/>
+    </g>
+    <!-- Black keys (2-3-2 pattern) -->
+    <rect x="5" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+    <rect x="12.4" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+    <rect x="27.2" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+    <rect x="34.6" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+    <rect x="42.0" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+    <rect x="56.8" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+    <rect x="64.2" y="0" width="4.6" height="11.2" rx="1" fill="#18141f"/>
+  </g>
+</svg>
