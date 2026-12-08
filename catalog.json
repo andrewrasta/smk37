@@ -124,10 +124,11 @@
       "version": "3.0",
       "category": "synth",
       "ready": true,
+      "testedOnHardware": true,
       "accent": "#ef4444",
       "upstream": "https://github.com/GRiMMBIENT/grimm",
       "summary": "Dark ambient, drone, and experimental multi-engine synth with rich FX and visual themes.",
-      "releaseTag": "v2.0-smk37.1",
+      "releaseTag": "v3.0-smk37.1",
       "packages": {
         "pro": "firmware/grimm-smk37.fwsc",
         "elite": "firmware/grimm-smk37-elite.fwsc",
