@@ -51,7 +51,7 @@
       "releaseUrl": "https://github.com/andrewrasta/JIANT/releases/tag/V10.8.96-smk37.1",
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
       "summary": "Latest JIANT BIO Synthetic System: Mitosis boot, round UI (thermal-ball knobs, tube faders, wandering creatures), RADIO ONDA, LIFE FX, WAVE, PADS, GLOBAL ENVELOPE, DJ FILTER, and TRS MIDI OUT (Pro, Elite & MKE-P37).",
-      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA \u00e2\u20ac\u201d requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
+      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA â€” requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
       "controls": {
         "keys": "37 velocity keys (Rhythmer layout, full key path + sustain pedal)",
         "pads": "16 velocity RGB pads (KNOB BANK toggles PLAY <-> STEPS)",
@@ -528,7 +528,7 @@
         "keys": "27-key chord & melody play (EASY or CHROMATIC mode)",
         "pads": "16 RGB pads mirror active chord/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
       },
       "packages": {
         "pro": "./firmware/min1-smk37.fwsc",
@@ -553,12 +553,137 @@
         "keys": "27-key instant play, beats, loops & melody",
         "pads": "16 RGB pads mirror active & dim step/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
       },
       "packages": {
         "pro": "./firmware/bop1-smk37.fwsc",
         "elite": "./firmware/bop1-smk37-elite.fwsc",
         "mke": "./firmware/bop1-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "noizdemons",
+      "name": "NOIZ DEMONS",
+      "version": "1.0",
+      "category": "groovebox",
+      "accent": "#ef4444",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/noizdemons.png",
+      "upstream": "https://github.com/SPIKE-the-Percussionist/noiz_demons",
+      "fork": "https://github.com/andrewrasta/noiz_demons",
+      "releaseUrl": "https://github.com/andrewrasta/noiz_demons/releases/tag/v1.0-smk37.1",
+      "summary": "Industrial & noise percussion groovebox fork of Golana/Felucca by @SPIKE-the-Percussionist — tuned for aggressive rhythms, gritty FM/noise engines and live performance.",
+      "controls": {
+        "keys": "27-key synth, drum pads & step-sequencer input",
+        "pads": "16 RGB pads mirror active & dim step/key LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+      },
+      "packages": {
+        "pro": "./firmware/noizdemons-smk37.fwsc",
+        "elite": "./firmware/noizdemons-smk37-elite.fwsc",
+        "mke": "./firmware/noizdemons-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "analogbeast",
+      "name": "analogBEAST",
+      "version": "2.0.0-rc2",
+      "category": "synth",
+      "accent": "#f97316",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/analogbeast.png",
+      "upstream": "https://github.com/dzwerg/analogBEAST",
+      "fork": "https://github.com/andrewrasta/analogBEAST",
+      "releaseUrl": "https://github.com/andrewrasta/analogBEAST/releases/tag/v2.0.0-rc2-smk37.1",
+      "summary": "Multi-engine virtual analog & hybrid groovebox by @dzwerg with 48 kHz UAC audio, song-transpose, arpeggiator source routing and hands-on sound design.",
+      "controls": {
+        "keys": "27-key synth, arp & sequencer keyboard",
+        "pads": "16 RGB pads mirror active & dim step/key LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+      },
+      "packages": {
+        "pro": "./firmware/analogbeast-smk37.fwsc",
+        "elite": "./firmware/analogbeast-smk37-elite.fwsc",
+        "mke": "./firmware/analogbeast-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "gnomad",
+      "name": "Gnomad",
+      "version": "1.0.0-r12",
+      "category": "groovebox",
+      "accent": "#10b981",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/gnomad.png",
+      "upstream": "https://github.com/kpalaniuk/gnomad-firmware",
+      "fork": "https://github.com/andrewrasta/gnomad-firmware",
+      "releaseUrl": "https://github.com/andrewrasta/gnomad-firmware/releases/tag/v1.0.0-r12-smk37.1",
+      "summary": "Streamlined pocket groovebox fork of Felucca by @kpalaniuk with Easy/Pro modes, curated 10-picture workflow, custom sound bank and tactile live jamming.",
+      "controls": {
+        "keys": "27-key performance & pattern keyboard",
+        "pads": "16 RGB pads mirror active & dim step/key LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+      },
+      "packages": {
+        "pro": "./firmware/gnomad-smk37.fwsc",
+        "elite": "./firmware/gnomad-smk37-elite.fwsc",
+        "mke": "./firmware/gnomad-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "fm1chord",
+      "name": "FM1-CHORD",
+      "version": "1.0",
+      "category": "synth",
+      "accent": "#6366f1",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/fm1chord.png",
+      "upstream": "https://github.com/math0ne/fm1-chord",
+      "fork": "https://github.com/andrewrasta/fm1-chord",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-chord/releases/tag/v1.0-smk37.1",
+      "summary": "One-finger diatonic chord machine & multi-engine synthesizer by @math0ne — play rich voicings, inversions and progressions straight from the 27-key layout.",
+      "controls": {
+        "keys": "White keys trigger diatonic chords; black keys modifiers & hold",
+        "pads": "16 RGB pads mirror chord & step LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+      },
+      "packages": {
+        "pro": "./firmware/fm1chord-smk37.fwsc",
+        "elite": "./firmware/fm1chord-smk37-elite.fwsc",
+        "mke": "./firmware/fm1chord-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "spampy",
+      "name": "SPAMPY",
+      "version": "1.2-r080",
+      "category": "groovebox",
+      "accent": "#ec4899",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/spampy.png",
+      "upstream": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949",
+      "fork": "https://github.com/andrewrasta/SPAMPY-0.0-r949",
+      "releaseUrl": "https://github.com/andrewrasta/SPAMPY-0.0-r949/releases/tag/v1.2-r080-smk37.1",
+      "summary": "Dual-core 5-track SLOOP groovebox expansion by @Spampy-Droid featuring Synthwave Miami splash, 30 synthesized drum kits, arranger scenes, and built-in Neon arcade mini-games.",
+      "controls": {
+        "keys": "27-key multi-track synth, drums & arranger scenes",
+        "pads": "16 RGB pads mirror track & step LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+      },
+      "packages": {
+        "pro": "./firmware/spampy-smk37.fwsc",
+        "elite": "./firmware/spampy-smk37-elite.fwsc",
+        "mke": "./firmware/spampy-smk37-mke.fwsc"
       }
     }
   ]
