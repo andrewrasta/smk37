@@ -740,6 +740,110 @@
       "origin": "rasta"
     },
     {
+      "id": "mc-1",
+      "name": "MC-1",
+      "version": "1.2.0",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#f97316",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/mc-1.png",
+      "upstream": "https://github.com/dspaudio/mc-1",
+      "fork": "https://github.com/andrewrasta/mc-1",
+      "releaseUrl": "https://github.com/andrewrasta/mc-1/releases/tag/v1.2.0-smk37.1",
+      "summary": "Roland MC-303 / SH-101 inspired groovebox by @dspaudio with dual-core LA-PCM engine, 112 freshly rebuilt sounds, 8 melodic + 3 worker voices, step sequencer, and full SMK-37 wheels/pads.",
+      "controls": {
+        "keys": "37-key velocity keyboard with octave shift & pitch/mod wheels",
+        "pads": "16 RGB pads for drum triggers & step sequencer LEDs",
+        "faders": "4 faders x 4 banks (Levels, Pan, Reverb, Delay)",
+        "wheels": "Self-calibrating Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/mc-1-1.2.0-smk37.fwsc",
+        "elite": "./firmware/mc-1-1.2.0-smk37-elite.fwsc",
+        "mke": "./firmware/mc-1-1.2.0-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "fm1-quest",
+      "name": "FM1 Quest",
+      "version": "0.21",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#eab308",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/fm1-quest.png",
+      "upstream": "https://github.com/hericdk/fm1-quest",
+      "fork": "https://github.com/andrewrasta/fm1-quest",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-quest/releases/tag/v0.21-smk37.1",
+      "summary": "Playable dark-fantasy sidescrolling RPG adventure by @hericdk synced directly to a full SLOOP groovebox with 33 synthesized drum kits, 9 sample sets, and animated pixel-art quests.",
+      "controls": {
+        "keys": "37-key velocity keyboard + RPG navigation & battle controls",
+        "pads": "16 RGB pads mirror sequencer steps & drum triggers",
+        "faders": "4 faders x 4 banks (Track Levels, Pan, Reverb, Delay)",
+        "wheels": "Pitch Bend & Mod Wheel + < > page navigation"
+      },
+      "packages": {
+        "pro": "./firmware/fm1-quest-0.21-smk37.fwsc",
+        "elite": "./firmware/fm1-quest-0.21-smk37-elite.fwsc",
+        "mke": "./firmware/fm1-quest-0.21-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "purplemonkey",
+      "name": "PurpleMonkey",
+      "version": "0.11",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#c084fc",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/purplemonkey.png",
+      "upstream": "https://github.com/Quixotic7/PurpleMonkeyFM1",
+      "fork": "https://github.com/andrewrasta/PurpleMonkeyFM1",
+      "releaseUrl": "https://github.com/andrewrasta/PurpleMonkeyFM1/releases/tag/v0.11-smk37.1",
+      "summary": "Acid bassline & funk-mutation groovebox by @Quixotic7 (ChoralRoot's author) featuring 4 animated modular character rigs, 64 CZ-1 tones, 16 FM6 patches, and live beat mutations.",
+      "controls": {
+        "keys": "37-key velocity keyboard for acid bass, chords & synth leads",
+        "pads": "16 RGB pads for funk pattern steps & drum kit triggers",
+        "faders": "4 faders x 4 banks with soft takeover",
+        "wheels": "Pitch Bend & Mod Wheel + encoders K1-K8"
+      },
+      "packages": {
+        "pro": "./firmware/purplemonkey-0.11-smk37.fwsc",
+        "elite": "./firmware/purplemonkey-0.11-smk37-elite.fwsc",
+        "mke": "./firmware/purplemonkey-0.11-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "coralflower",
+      "name": "CoralFlower",
+      "version": "0.6.1",
+      "origin": "rasta",
+      "category": "ambient",
+      "accent": "#f472b6",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/coralflower.png",
+      "upstream": "https://github.com/FicusFicusov/CoralFlower",
+      "fork": "https://github.com/andrewrasta/CoralFlower",
+      "releaseUrl": "https://github.com/andrewrasta/CoralFlower/releases/tag/v0.6.1-smk37.1",
+      "summary": "Generative polyrhythmic ambient & organic floral visual synthesizer by @FicusFicusov — blooms reactive living botanical art on the 240x240 LCD while weaving lush harmonic chord layers.",
+      "controls": {
+        "keys": "37-key velocity keyboard for chords, bass & generative layers",
+        "pads": "16 RGB pads mirror chord & step sequencer LEDs",
+        "faders": "4 faders x 4 banks for mix, FX & organic modulation",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/coralflower-0.6.1-smk37.fwsc",
+        "elite": "./firmware/coralflower-0.6.1-smk37-elite.fwsc",
+        "mke": "./firmware/coralflower-0.6.1-smk37-mke.fwsc"
+      }
+    },
+    {
       "id": "erik37",
       "name": "Erik37",
       "version": "1.3",
@@ -1125,6 +1229,318 @@
         "pro": "./firmware/community/fm1dock-digital-smk37.fwsc",
         "elite": "./firmware/community/fm1dock-digital-smk37-elite.fwsc",
         "mke": "./firmware/community/fm1dock-digital-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "skiff",
+      "name": "Skiff",
+      "version": "2.7.2",
+      "origin": "community",
+      "author": "illuminus5",
+      "category": "synth",
+      "accent": "#22d3ee",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/skiff.png",
+      "upstream": "https://github.com/illuminus5/skiff",
+      "releaseUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.7.2",
+      "summary": "Flagship native SMK-37 Eurorack modular synthesizer & patchable rack by @illuminus5 (238★) — patch oscillators, filters, LFOs, sequencers, and effects right on the 240x240 screen.",
+      "controls": {
+        "keys": "37 velocity keys with native SMK-37 support",
+        "pads": "16 RGB pads for triggers, steps & module shortcuts",
+        "faders": "4 faders mapped to live modular CV macros",
+        "wheels": "Pitch Bend & Mod Wheel + encoders K1-K8"
+      },
+      "packages": {
+        "pro": "./firmware/community/skiff-2.7.2-smk37.fwsc",
+        "elite": "./firmware/community/skiff-2.7.2-smk37-elite.fwsc",
+        "mke": "./firmware/community/skiff-2.7.2-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "obervave",
+      "name": "OberVave",
+      "version": "3.8",
+      "origin": "community",
+      "author": "zvenson",
+      "category": "synth",
+      "accent": "#38bdf8",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/obervave.png",
+      "upstream": "https://github.com/zvenson/obervave",
+      "releaseUrl": "https://github.com/zvenson/obervave/releases/tag/v3.8",
+      "summary": "Classic Oberheim OB-Xa analog polysynth emulation by @zvenson (80★) with native SMK-37 support — huge brass pads, split/double voice layers, stereo pan spread, and rich chorus.",
+      "controls": {
+        "keys": "37 velocity keys (ideal for lush OB-Xa chords & splits)",
+        "pads": "16 RGB pads for patch & bank recall",
+        "faders": "4 faders for live filter/envelope shaping",
+        "wheels": "Pitch Bend & Mod Wheel + 8 rotary encoders"
+      },
+      "packages": {
+        "pro": "./firmware/community/obervave-3.8-smk37.fwsc",
+        "elite": "./firmware/community/obervave-3.8-smk37-elite.fwsc",
+        "mke": "./firmware/community/obervave-3.8-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "fmini-1",
+      "name": "FMini-1",
+      "version": "2.6.0",
+      "origin": "community",
+      "author": "ruppert",
+      "category": "synth",
+      "accent": "#f59e0b",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/fmini-1.png",
+      "upstream": "https://github.com/ruppert/fmini-1",
+      "releaseUrl": "https://github.com/ruppert/fmini-1/releases/tag/v2.6.0",
+      "summary": "Minimoog Model D 3-oscillator synthesizer by @ruppert (63★) with official SMK-37 builds — 24 dB transistor ladder filter, 100 factory presets, 4-voice poly/unison/mono, and 50+ MIDI CCs.",
+      "controls": {
+        "keys": "37 velocity keys with mono, unison & 4-voice poly modes",
+        "pads": "16 RGB pads for preset & performance recall",
+        "faders": "4 faders mapped to filter & amp envelopes",
+        "wheels": "Pitch Bend & Mod Wheel + encoders K1-K8"
+      },
+      "packages": {
+        "pro": "./firmware/community/fmini-1-2.6.0-smk37.fwsc",
+        "elite": "./firmware/community/fmini-1-2.6.0-smk37-elite.fwsc",
+        "mke": "./firmware/community/fmini-1-2.6.0-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "shineon",
+      "name": "ShineOn",
+      "version": "3.5.2",
+      "origin": "community",
+      "author": "zvenson",
+      "category": "synth",
+      "accent": "#a855f7",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/shineon.png",
+      "upstream": "https://github.com/zvenson/shineon",
+      "releaseUrl": "https://github.com/zvenson/shineon/releases/tag/v3.5.2",
+      "summary": "Pink Floyd & classic prog-rock synth workstation by @zvenson with native SMK-37 support — string ensemble, Minimoog leads, electric piano, lush phaser, and tape echo.",
+      "controls": {
+        "keys": "37 velocity keys for leads, pads & splits",
+        "pads": "16 RGB pads for scene & voice switching",
+        "faders": "4 faders for live mix & FX",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/shineon-3.5.2-smk37.fwsc",
+        "elite": "./firmware/community/shineon-3.5.2-smk37-elite.fwsc",
+        "mke": "./firmware/community/shineon-3.5.2-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "orbit",
+      "name": "ORBIT",
+      "version": "0.7.0",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#60a5fa",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/orbit.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Orbital polyrhythmic Euclidean groovebox (originally by @dspaudio, SMK-37 port by @genkigenki) — rotating planetary rings trigger evolving beats and melodic synth orbits.",
+      "controls": {
+        "keys": "37 keys for live melodic & scale transposition",
+        "pads": "16 RGB pads for track mute & orbital triggers",
+        "faders": "4 faders for track levels & FX",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/orbit-0.7.0.fwsc",
+        "elite": "./firmware/community/orbit-0.7.0-elite.fwsc",
+        "mke": "./firmware/community/orbit-0.7.0-mke.fwsc"
+      }
+    },
+    {
+      "id": "choralroot",
+      "name": "ChoralRoot",
+      "version": "0.24",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#ec4899",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/choralroot.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Expressive harmonic chord & choral accompaniment synth (originally by @Quixotic7, SMK-37 port by @genkigenki) — one-finger rich voicings, basslines, and shimmering pads.",
+      "controls": {
+        "keys": "37 keys for instant chord progressions & melody",
+        "pads": "16 RGB pads for chord voicings & rhythms",
+        "faders": "4 faders for chord/bass/FX balance",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/choralroot-0.24-beta3.fwsc",
+        "elite": "./firmware/community/choralroot-0.24-beta3-elite.fwsc",
+        "mke": "./firmware/community/choralroot-0.24-beta3-mke.fwsc"
+      }
+    },
+    {
+      "id": "frodhes",
+      "name": "Frodhes",
+      "version": "0.9.2",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#fbbf24",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/frodhes.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Warm vintage Fender Rhodes electric piano (SMK-37 port by @genkigenki) — bell-like tine bark, stereo tremolo, tube amp warmth, and expressive velocity response on 37 keys.",
+      "controls": {
+        "keys": "37 velocity keys — dynamic bark & warm tine sustain",
+        "pads": "16 RGB pads for preset & FX toggles",
+        "faders": "4 faders for tine, tremolo, reverb & volume",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/frodhes-0.9.2.fwsc",
+        "elite": "./firmware/community/frodhes-0.9.2-elite.fwsc",
+        "mke": "./firmware/community/frodhes-0.9.2-mke.fwsc"
+      }
+    },
+    {
+      "id": "amb-1",
+      "name": "AMB-1",
+      "version": "1.1",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "ambient",
+      "accent": "#2dd4bf",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/amb-1.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Lush ambient pad, drone & atmospheric texture synthesizer (SMK-37 port by @genkigenki) — deep evolving washes, shimmer reverb, and endless meditative soundscapes.",
+      "controls": {
+        "keys": "37 velocity keys for swelling ambient chords",
+        "pads": "16 RGB pads for texture & latch controls",
+        "faders": "4 faders for live ambient mix & space",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/amb-1.1.fwsc",
+        "elite": "./firmware/community/amb-1.1-elite.fwsc",
+        "mke": "./firmware/community/amb-1.1-mke.fwsc"
+      }
+    },
+    {
+      "id": "dub-1",
+      "name": "DUB-1",
+      "version": "1.0.0",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#4ade80",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/dub-1.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Hypnotic dub techno chord & tape-delay groovebox (SMK-37 port by @genkigenki) — deep sub bass, filtered minor stabs, dub sirens, and gritty feedback delay.",
+      "controls": {
+        "keys": "37 keys for dub chord stabs & sub basslines",
+        "pads": "16 RGB pads for step triggers & dub sends",
+        "faders": "4 faders for live dub-mixer style rides",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/dub-1.0.0.fwsc",
+        "elite": "./firmware/community/dub-1.0.0-elite.fwsc",
+        "mke": "./firmware/community/dub-1.0.0-mke.fwsc"
+      }
+    },
+    {
+      "id": "zen-1",
+      "name": "ZEN-1",
+      "version": "1.0.2",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "ambient",
+      "accent": "#86efac",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/zen-1.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Japanese generative ambient & FM pluck synthesizer (SMK-37 port by @genkigenki) — tranquil pentatonic chimes, koto/bell plucks, and slow generative wind textures.",
+      "controls": {
+        "keys": "37 velocity keys for delicate plucks & chords",
+        "pads": "16 RGB pads for generative scene triggers",
+        "faders": "4 faders for timbre, space & density",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/zen-1.0.2.fwsc",
+        "elite": "./firmware/community/zen-1.0.2-elite.fwsc",
+        "mke": "./firmware/community/zen-1.0.2-mke.fwsc"
+      }
+    },
+    {
+      "id": "x0x37",
+      "name": "X0X",
+      "version": "0.2",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#fb7185",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/x0x37.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Classic ReBirth-style TR-808, TR-909 & dual TB-303 acid techno groovebox (SMK-37 port by @genkigenki) — squelchy resonant acid basslines and punchy analog drum patterns.",
+      "controls": {
+        "keys": "37 keys for live 303 basslines & transposition",
+        "pads": "16 RGB pads for 16-step TR drum & acid programming",
+        "faders": "4 faders for 808/909/303 mix & accent",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/x0x37-0.2.fwsc",
+        "elite": "./firmware/community/x0x37-0.2-elite.fwsc",
+        "mke": "./firmware/community/x0x37-0.2-mke.fwsc"
+      }
+    },
+    {
+      "id": "fomni37",
+      "name": "FoMni-1",
+      "version": "0.2",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#f472b6",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/fomni37.png",
+      "upstream": "https://github.com/genkigenki/smk37",
+      "releaseUrl": "https://genkigenki.github.io/smk37/",
+      "summary": "Suzuki Omnichord-inspired strumplate & instant chord-harp synthesizer (SMK-37 port by @genkigenki) — hold a chord and strum sparkling analog harp arpeggios with built-in rhythm accompaniment.",
+      "controls": {
+        "keys": "37 keys for chord selection & harp strumming",
+        "pads": "16 RGB pads for chord buttons & rhythm beats",
+        "faders": "4 faders for harp, chord, rhythm & volume",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/fomni37-0.2.fwsc",
+        "elite": "./firmware/community/fomni37-0.2-elite.fwsc",
+        "mke": "./firmware/community/fomni37-0.2-mke.fwsc"
       }
     }
   ]
