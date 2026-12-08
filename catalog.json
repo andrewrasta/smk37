@@ -33,7 +33,8 @@
       },
       "image": "img/jiant.png",
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
-      "note": "Full Flash Saves + Song Generator (GEN) + WebMIDI OTA switching. Recommended for everyday hardware use."
+      "note": "Full Flash Saves + Song Generator (GEN) + WebMIDI OTA switching. Recommended for everyday hardware use.",
+      "origin": "rasta"
     },
     {
       "id": "jiant-v10",
@@ -63,7 +64,8 @@
         "elite": "firmware/jiant-v10-smk37-elite.fwsc",
         "mke": "firmware/jiant-v10-smk37-mke.fwsc"
       },
-      "image": "img/jiant-v10.png"
+      "image": "img/jiant-v10.png",
+      "origin": "rasta"
     },
     {
       "id": "clipper",
@@ -90,7 +92,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/clipper.png",
-      "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/"
+      "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/",
+      "origin": "rasta"
     },
     {
       "id": "loom",
@@ -116,7 +119,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/loom.png"
+      "image": "img/loom.png",
+      "origin": "rasta"
     },
     {
       "id": "grimm",
@@ -144,7 +148,8 @@
       "fork": "https://github.com/andrewrasta/grimm",
       "docs": "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v3.0-smk37.1",
-      "editor": "https://grimmbient.github.io/grimm/editor.html"
+      "editor": "https://grimmbient.github.io/grimm/editor.html",
+      "origin": "rasta"
     },
     {
       "id": "hortator",
@@ -170,7 +175,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/hortator.png"
+      "image": "img/hortator.png",
+      "origin": "rasta"
     },
     {
       "id": "sloopdx",
@@ -197,7 +203,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/sloopdx.png",
-      "editor": "https://dx7.designburgapps.com/webapp/editor/"
+      "editor": "https://dx7.designburgapps.com/webapp/editor/",
+      "origin": "rasta"
     },
     {
       "id": "hyp1",
@@ -223,7 +230,8 @@
       "image": "img/hyp1.png",
       "fork": "https://github.com/andrewrasta/fm1-HYP1",
       "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "fm106",
@@ -249,7 +257,8 @@
       "image": "img/fm106.png",
       "fork": "https://github.com/andrewrasta/fm-106",
       "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v1.02-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v1.02-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "golana",
@@ -275,7 +284,8 @@
       "image": "img/golana.png",
       "fork": "https://github.com/andrewrasta/Golana",
       "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.3-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.3-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "fimba",
@@ -301,7 +311,8 @@
       "image": "img/fimba.png",
       "fork": "https://github.com/andrewrasta/fm1-fimba",
       "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "cs1",
@@ -327,7 +338,8 @@
       "image": "img/cs1.png",
       "fork": "https://github.com/andrewrasta/CS-1",
       "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "jangada",
@@ -354,7 +366,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/jangada.png",
-      "editor": "https://zednaked.github.io/jangada/webapp/editor/"
+      "editor": "https://zednaked.github.io/jangada/webapp/editor/",
+      "origin": "rasta"
     },
     {
       "id": "tribe",
@@ -380,7 +393,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/tribe.png"
+      "image": "img/tribe.png",
+      "origin": "rasta"
     },
     {
       "id": "x0x-rmx",
@@ -406,7 +420,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/x0x-rmx.png"
+      "image": "img/x0x-rmx.png",
+      "origin": "rasta"
     },
     {
       "id": "lcd4",
@@ -432,7 +447,8 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/lcd4.png"
+      "image": "img/lcd4.png",
+      "origin": "rasta"
     },
     {
       "id": "pigeon",
@@ -458,7 +474,8 @@
       "image": "img/pigeon.png",
       "fork": "https://github.com/andrewrasta/pigeon",
       "docs": "https://github.com/andrewrasta/pigeon/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "opn1",
@@ -484,7 +501,8 @@
       "image": "img/opn1.png",
       "fork": "https://github.com/andrewrasta/opn-1",
       "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "sid1",
@@ -510,7 +528,8 @@
       "image": "img/sid1.png",
       "fork": "https://github.com/andrewrasta/sid-1",
       "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1"
+      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
+      "origin": "rasta"
     },
     {
       "id": "min1",
@@ -535,7 +554,8 @@
         "pro": "./firmware/min1-smk37.fwsc",
         "elite": "./firmware/min1-smk37-elite.fwsc",
         "mke": "./firmware/min1-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "bop1",
@@ -560,7 +580,8 @@
         "pro": "./firmware/bop1-smk37.fwsc",
         "elite": "./firmware/bop1-smk37-elite.fwsc",
         "mke": "./firmware/bop1-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "noizdemons",
@@ -585,7 +606,8 @@
         "pro": "./firmware/noizdemons-smk37.fwsc",
         "elite": "./firmware/noizdemons-smk37-elite.fwsc",
         "mke": "./firmware/noizdemons-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "analogbeast",
@@ -610,7 +632,8 @@
         "pro": "./firmware/analogbeast-smk37.fwsc",
         "elite": "./firmware/analogbeast-smk37-elite.fwsc",
         "mke": "./firmware/analogbeast-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "gnomad",
@@ -635,7 +658,8 @@
         "pro": "./firmware/gnomad-smk37.fwsc",
         "elite": "./firmware/gnomad-smk37-elite.fwsc",
         "mke": "./firmware/gnomad-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "fm1chord",
@@ -660,7 +684,8 @@
         "pro": "./firmware/fm1chord-smk37.fwsc",
         "elite": "./firmware/fm1chord-smk37-elite.fwsc",
         "mke": "./firmware/fm1chord-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "spampy",
@@ -685,7 +710,8 @@
         "pro": "./firmware/spampy-smk37.fwsc",
         "elite": "./firmware/spampy-smk37-elite.fwsc",
         "mke": "./firmware/spampy-smk37-mke.fwsc"
-      }
+      },
+      "origin": "rasta"
     },
     {
       "id": "h1",
@@ -710,6 +736,214 @@
         "pro": "./firmware/h1-smk37.fwsc",
         "elite": "./firmware/h1-smk37-elite.fwsc",
         "mke": "./firmware/h1-smk37-mke.fwsc"
+      },
+      "origin": "rasta"
+    },
+    {
+      "id": "erik37",
+      "name": "Erik37",
+      "version": "1.3",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#f59e0b",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/erik37.png",
+      "upstream": "https://github.com/genkigenki/erik37",
+      "releaseUrl": "https://github.com/genkigenki/erik37/releases/tag/v1.3",
+      "summary": "Sampled concert grand piano built specifically for the M-Vave SMK-37 by @genkigenki — full 37-key velocity response, damper resonance, sympathetic strings, and warm room reverb.",
+      "controls": {
+        "keys": "37 velocity-sensitive keys across full piano range",
+        "pads": "16 RGB pads mirror pedal / velocity / octave state",
+        "faders": "Master Volume, Reverb, Brightness & Resonance",
+        "wheels": "Pitch Bend & Modulation / Damper control"
+      },
+      "packages": {
+        "pro": "./firmware/community/erik37-smk37.fwsc",
+        "elite": "./firmware/community/erik37-smk37-elite.fwsc",
+        "mke": "./firmware/community/erik37-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "snoop37",
+      "name": "Snoop37 (SLOOP)",
+      "version": "2.8.5",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#22d3ee",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/snoop37.png",
+      "upstream": "https://github.com/genkigenki/sloop-fm1",
+      "releaseUrl": "https://github.com/genkigenki/sloop-fm1/releases/tag/v2.8.5",
+      "summary": "The flagship dual-core SLOOP 5-track groovebox ported to M-Vave SMK-37 by @genkigenki (upstream by @isod89) — synth + drum engines, live FX, arranger, and native SMK-37 fader/pad support.",
+      "controls": {
+        "keys": "37 velocity keys (F3-G5 main + extended range)",
+        "pads": "16 RGB pads for steps, scenes & triggers",
+        "faders": "4 faders x 4 banks (Levels, Macros, Reverb, Delay)",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/snoop37-smk37.fwsc",
+        "elite": "./firmware/community/snoop37-smk37-elite.fwsc",
+        "mke": "./firmware/community/snoop37-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "ghoulbox",
+      "name": "Ghoulbox (Felucca)",
+      "version": "2.1",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#a855f7",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/ghoulbox.png",
+      "upstream": "https://github.com/genkigenki/Felucca",
+      "releaseUrl": "https://github.com/genkigenki/Felucca/releases/tag/ghoulbox-smk37-v2.1",
+      "summary": "Reference Felucca / Ghoulbox multi-engine synthesizer & groovebox for M-Vave SMK-37 by @genkigenki (upstream Felucca by @kurogedelic) — the foundation of the entire SMK-37 ecosystem.",
+      "controls": {
+        "keys": "37 velocity keys with full octave shift",
+        "pads": "16 RGB pads in screen-palette colors",
+        "faders": "4 faders x 4 banks w/ soft takeover",
+        "wheels": "Self-calibrating Pitch Bend + Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/ghoulbox-smk37.fwsc",
+        "elite": "./firmware/community/ghoulbox-smk37-elite.fwsc",
+        "mke": "./firmware/community/ghoulbox-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "makkuro37",
+      "name": "Makkuro37",
+      "version": "0.3",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#64748b",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/makkuro37.png",
+      "upstream": "https://github.com/genkigenki/Makkuro37",
+      "releaseUrl": "https://github.com/genkigenki/Makkuro37/releases/tag/v0.3",
+      "summary": "Atmospheric microtonal drone synthesizer built natively for the M-Vave SMK-37 by @genkigenki — deep harmonic textures, custom tunings, and hands-on fader sculpting.",
+      "controls": {
+        "keys": "37-key microtonal drone & harmonic keyboard",
+        "pads": "16 RGB pads for drone latch & tuning presets",
+        "faders": "Continuous harmonic/filter/reverb fader shaping",
+        "wheels": "Fine detune & modulation depth"
+      },
+      "packages": {
+        "pro": "./firmware/community/makkuro37-smk37.fwsc",
+        "elite": "./firmware/community/makkuro37-smk37-elite.fwsc",
+        "mke": "./firmware/community/makkuro37-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "vector37",
+      "name": "Vector37",
+      "version": "0.3.2",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#38bdf8",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/vector37.png",
+      "upstream": "https://github.com/genkigenki/Vector37",
+      "releaseUrl": "https://github.com/genkigenki/Vector37/releases/tag/v0.3.2",
+      "summary": "Orbiting overtone & vector synthesizer built natively for the M-Vave SMK-37 by @genkigenki — real-time 2D orbital harmonic morphing with mesmerizing live visuals.",
+      "controls": {
+        "keys": "37 velocity keys with polyphonic vector synthesis",
+        "pads": "16 RGB pads for vector corners & orbit presets",
+        "faders": "Orbit speed, radius, timbre & FX mix",
+        "wheels": "Direct X/Y vector steering & pitch"
+      },
+      "packages": {
+        "pro": "./firmware/community/vector37-smk37.fwsc",
+        "elite": "./firmware/community/vector37-smk37-elite.fwsc",
+        "mke": "./firmware/community/vector37-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "speak37",
+      "name": "Speak37",
+      "version": "1.0",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "synth",
+      "accent": "#f43f5e",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/speak37.png",
+      "upstream": "https://github.com/genkigenki/Speak37",
+      "releaseUrl": "https://github.com/genkigenki/Speak37/releases/tag/v1.0",
+      "summary": "Retro LPC talking speech & formant synthesizer for M-Vave SMK-37 by @genkigenki — classic Speak & Spell-inspired vocal synthesis playable chromatically across the keys.",
+      "controls": {
+        "keys": "37 keys trigger pitched phonemes & words",
+        "pads": "16 RGB pads trigger vocal phrases & banks",
+        "faders": "Pitch, Formant, Speed & Bend faders",
+        "wheels": "Pitch Bend & Circuit-Bend glitch mod"
+      },
+      "packages": {
+        "pro": "./firmware/community/speak37-smk37.fwsc",
+        "elite": "./firmware/community/speak37-smk37-elite.fwsc",
+        "mke": "./firmware/community/speak37-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "polly",
+      "name": "Polly",
+      "version": "0.4.1",
+      "origin": "community",
+      "author": "genkigenki",
+      "category": "groovebox",
+      "accent": "#10b981",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/polly.png",
+      "upstream": "https://github.com/genkigenki/fm1-polly",
+      "releaseUrl": "https://github.com/genkigenki/fm1-polly/releases/tag/smk37-v0.4.1",
+      "summary": "Yamaha QY70-style pocket arranger & auto-accompaniment groovebox ported to M-Vave SMK-37 by @genkigenki — instant chord-following backing bands, styles, and multi-track sequencing.",
+      "controls": {
+        "keys": "Left-hand chord recognition + right-hand lead",
+        "pads": "16 RGB pads for song sections, fills & intros",
+        "faders": "Backing track & lead mix faders",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/polly-smk37.fwsc",
+        "elite": "./firmware/community/polly-smk37-elite.fwsc",
+        "mke": "./firmware/community/polly-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "aisling",
+      "name": "AISLING",
+      "version": "1.8.2",
+      "origin": "community",
+      "author": "stephencummins",
+      "category": "synth",
+      "accent": "#34d399",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/aisling.png",
+      "upstream": "https://github.com/stephencummins/smk37-aisling",
+      "releaseUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.8.2",
+      "summary": "Dreamlike ambient & generative synthesizer ported to M-Vave SMK-37 Elite by @stephencummins (Elite-only build).",
+      "note": "Community build currently available for SMK-37 Elite only.",
+      "controls": {
+        "keys": "37-key ambient synth & generative performance",
+        "pads": "16 RGB pads mirror state & triggers",
+        "faders": "Sound & ambience shaping",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "elite": "./firmware/community/aisling-smk37-elite.fwsc"
       }
     }
   ]

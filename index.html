@@ -675,6 +675,31 @@
     margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
   }
+  /* Origin segmented bar + badges */
+  .origin-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px;
+  }
+  .origin-btn {
+    padding: 8px 15px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--fg-soft); font-size: 13.5px; font-weight: 650;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .origin-btn:hover { border-color: var(--cyan); color: var(--fg); }
+  .origin-btn.on {
+    background: rgba(66, 245, 245, 0.13); border-color: var(--cyan); color: var(--cyan);
+  }
+  .origin-btn.community.on {
+    background: rgba(168, 85, 247, 0.16); border-color: #c084fc; color: #d8b4fe;
+  }
+  .badge.rasta {
+    background: rgba(66, 245, 245, 0.14); border-color: rgba(66, 245, 245, 0.42); color: var(--cyan);
+  }
+  .badge.community {
+    background: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.45); color: #d8b4fe;
+  }
+  :root[data-theme="light"] .origin-btn.community.on,
+  :root[data-theme="light"] .badge.community { color: #7e22ce; border-color: #a855f7; }
 </style>
 </head>
 <body>
@@ -795,6 +820,7 @@
         </div>
       </div>
     </div>
+    <div id="originFilters" class="origin-tabs" role="tablist" aria-label="Firmware origin"></div>
     <div id="catFilters" class="filters filter-row"></div>
     <div id="readyGrid" class="grid"></div>
 
@@ -968,6 +994,7 @@ const $progFill = document.getElementById("progFill");
 const $progLog = document.getElementById("progLog");
 const $readyGrid = document.getElementById("readyGrid");
 const $readyCount = document.getElementById("readyCount");
+const $originFilters = document.getElementById("originFilters");
 const $catFilters = document.getElementById("catFilters");
 const $fwSearch = document.getElementById("fwSearch");
 const $fwSort = document.getElementById("fwSort");
@@ -996,6 +1023,7 @@ let feedData = null;
 let toolsData = null;
 let midiAccess = null;
 let busy = false;
+let activeOrigin = "all";
 let activeCat = "all";
 let searchQuery = "";
 let sortBy = "default";
@@ -1218,9 +1246,10 @@ function makeCard(fw) {
   const el = document.createElement("article");
   el.className = "card";
   el.style.setProperty("--accent", fw.accent || "#42f5f5");
+  const isCommunity = fw.origin === "community";
   const badges = [
+    isCommunity ? `<span class="badge community">🌐 Community</span>` : `<span class="badge rasta">⚡ Rasta Port</span>`,
     `<span class="badge">${fw.category}</span>`,
-    `<span class="badge live">Ready</span>`,
     fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : "",
     fw.ramOnly ? `<span class="badge ram">RAM-Only</span>` : ""
   ].join("");
@@ -1264,12 +1293,22 @@ function makeCard(fw) {
   el.querySelector(".fav-btn").addEventListener("click", () => toggleFav(fw.id));
 
   const act = el.querySelector(".card-actions");
+  const curModel = $model.value;
+  const hasCurPkg = !!(fw.packages && fw.packages[curModel]);
+  const availModels = Object.keys(fw.packages || {});
+  const fallbackModel = availModels[0] || "pro";
   const btn = document.createElement("button");
   btn.className = "btn primary";
   btn.type = "button";
   btn.disabled = busy;
-  btn.textContent = `Install (${MODEL_NAMES[$model.value]})`;
-  btn.onclick = () => fw.ramOnly ? openRamWarn(fw, true) : installFirmware(fw);
+  if (hasCurPkg) {
+    btn.textContent = `Install (${MODEL_NAMES[curModel]})`;
+    btn.onclick = () => fw.ramOnly ? openRamWarn(fw, true) : installFirmware(fw);
+  } else {
+    btn.textContent = `${availModels.map((k) => MODEL_NAMES[k]).join(" / ")} Only`;
+    btn.title = `Switch target model to ${MODEL_NAMES[fallbackModel]} to install`;
+    btn.onclick = () => { $model.value = fallbackModel; renderFirmwares(); };
+  }
   act.appendChild(btn);
 
   if (fw.ramOnly) {
@@ -1281,27 +1320,34 @@ function makeCard(fw) {
     act.appendChild(warnBtn);
   }
 
-  const proUrl = new URL(fw.packages.pro, location.href).href;
-  const smkSim = document.createElement("a");
-  smkSim.className = "btn sim-btn";
-  smkSim.href = `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
-  smkSim.target = "_blank";
-  smkSim.rel = "noopener";
-  smkSim.textContent = "▶ Try in SMK-37 Sim";
-  act.appendChild(smkSim);
+  const simPkg = (fw.packages && (fw.packages.pro || fw.packages.elite || fw.packages.mke)) || "";
+  if (simPkg) {
+    const proUrl = new URL(simPkg, location.href).href;
+    const smkSim = document.createElement("a");
+    smkSim.className = "btn sim-btn";
+    smkSim.href = `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
+    smkSim.target = "_blank";
+    smkSim.rel = "noopener";
+    smkSim.textContent = "▶ Try in SMK-37 Sim";
+    act.appendChild(smkSim);
+  }
 
-  const dl = document.createElement("a");
-  dl.className = "pill-link";
-  dl.href = fw.packages[$model.value];
-  dl.download = "";
-  dl.textContent = "Download .fwsc";
-  act.appendChild(dl);
+  const dlPkg = (fw.packages && (fw.packages[curModel] || fw.packages[fallbackModel])) || "";
+  if (dlPkg) {
+    const dl = document.createElement("a");
+    dl.className = "pill-link";
+    dl.href = dlPkg;
+    dl.download = "";
+    dl.textContent = hasCurPkg ? "Download .fwsc" : `Download (${MODEL_NAMES[fallbackModel]})`;
+    act.appendChild(dl);
+  }
 
   const links = document.createElement("div");
   links.className = "card-links";
   if (fw.editor) links.innerHTML += `<a href="${fw.editor}" target="_blank" rel="noopener">Web Editor</a>`;
   if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
   if (fw.fork) links.innerHTML += `<a href="${fw.fork}" target="_blank" rel="noopener">Port Repo</a>`;
+  else if (fw.upstream) links.innerHTML += `<a href="${fw.upstream}" target="_blank" rel="noopener">Author Repo</a>`;
   if (fw.releaseUrl) links.innerHTML += `<a href="${fw.releaseUrl}" target="_blank" rel="noopener">Release</a>`;
   act.appendChild(links);
   return el;
@@ -1311,25 +1357,47 @@ function renderFirmwares() {
   if (!catalog) return;
   const ready = catalog.firmwares.filter((f) => f.ready);
   $tabFwCount.textContent = String(ready.length);
-  const favCount = ready.filter((f) => favorites.has(f.id)).length;
-  const cats = ["all", "__fav__", ...new Set(ready.map((f) => f.category))];
+  const rastaCount = ready.filter((f) => (f.origin || "rasta") === "rasta").length;
+  const commCount = ready.filter((f) => f.origin === "community").length;
+  if ($originFilters) {
+    $originFilters.innerHTML = "";
+    [
+      ["all", `All Firmwares (${ready.length})`, ""],
+      ["rasta", `⚡ Rasta Ports (${rastaCount})`, ""],
+      ["community", `🌐 Community Picks (${commCount})`, " community"]
+    ].forEach(([key, label, extra]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "origin-btn" + extra + (activeOrigin === key ? " on" : "");
+      b.textContent = label;
+      b.onclick = () => { activeOrigin = key; renderFirmwares(); };
+      $originFilters.appendChild(b);
+    });
+  }
+  const byOrigin = ready.filter((f) => {
+    if (activeOrigin === "rasta") return (f.origin || "rasta") === "rasta";
+    if (activeOrigin === "community") return f.origin === "community";
+    return true;
+  });
+  const favCount = byOrigin.filter((f) => favorites.has(f.id)).length;
+  const cats = ["all", "__fav__", ...new Set(byOrigin.map((f) => f.category))];
   $catFilters.innerHTML = "";
   cats.forEach((c) => {
     const b = document.createElement("button");
     b.type = "button";
     const isFavChip = c === "__fav__";
     b.className = "chip" + (isFavChip ? " fav-chip" : "") + (activeCat === c ? " on" : "");
-    b.textContent = c === "all" ? `All (${ready.length})` : isFavChip ? `♥ Favorites (${favCount})` : c;
+    b.textContent = c === "all" ? `All (${byOrigin.length})` : isFavChip ? `♥ Favorites (${favCount})` : c;
     b.onclick = () => { activeCat = c; renderFirmwares(); };
     $catFilters.appendChild(b);
   });
 
   const q = searchQuery.trim().toLowerCase();
-  let filtered = ready.filter((f) => {
+  let filtered = byOrigin.filter((f) => {
     if (activeCat === "__fav__" && !favorites.has(f.id)) return false;
     if (activeCat !== "all" && activeCat !== "__fav__" && f.category !== activeCat) return false;
     if (!q) return true;
-    return `${f.name} ${f.summary} ${f.upstream || ""} ${f.category}`.toLowerCase().includes(q);
+    return `${f.name} ${f.summary} ${f.upstream || ""} ${f.author || ""} ${f.category} ${f.origin || ""}`.toLowerCase().includes(q);
   });
 
   if (sortBy === "az") {

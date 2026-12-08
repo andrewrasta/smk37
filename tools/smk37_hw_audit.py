@@ -286,10 +286,12 @@ def main():
 
         fw_issues = []
         pkg_info = {}
+        is_community = fw.get("origin") == "community"
         for model_key in ("pro", "elite", "mke"):
             rel_pkg = (fw.get("packages") or {}).get(model_key)
             if not rel_pkg:
-                fw_issues.append(("ERROR", f"Missing {model_key} package entry in catalog.json"))
+                if not is_community:
+                    fw_issues.append(("ERROR", f"Missing {model_key} package entry in catalog.json"))
                 continue
             p_issues, p_info = check_fwsc(hub_dir / rel_pkg, model_key)
             fw_issues.extend(p_issues)
