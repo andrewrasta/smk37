@@ -335,7 +335,8 @@
   </div>
 
   <div class="safety">
-    <strong>Safety first:</strong> Every port here protects your keyboard's unique factory sectors (<code>0x00000–0x03FFF</code> bootloader, <code>0xC0000–0xC1FFF</code> BTIF &amp; <code>trimdat</code> velocity calibration, <code>0xF4000–0xFDFFF</code> stock resources, and <code>0xFF000–0xFFFFF</code> key_mac) and refuses cross-model flashing. Still, always make a full 1 MiB flash backup first using <a href="https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md" target="_blank" rel="noopener">the backup guide</a>.
+    <strong>Safety first:</strong> Every port here protects your keyboard's unique factory sectors (<code>0x00000–0x03FFF</code> bootloader, <code>0xC0000–0xC1FFF</code> BTIF &amp; <code>trimdat</code> velocity calibration, <code>0xF4000–0xFDFFF</code> stock resources, and <code>0xFF000–0xFFFFF</code> key_mac) and refuses cross-model flashing. Still, always make a full 1 MiB flash backup first using <a href="https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md" target="_blank" rel="noopener">the backup guide</a>.<br>
+    <strong>Tip — unbrickable recovery:</strong> Consider installing <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> (MIT, supports SMK-37 Pro / Elite): it adds a hardware recovery menu (hold <code>SEQ PLAY</code> at power-on), USB download mode (hold <code>SEQ REC</code>), firmware-independent WebMIDI flashing, and an automatic <code>trimdat</code> calibration guard.
   </div>
 
   <div id="progBox" class="progress-box">
