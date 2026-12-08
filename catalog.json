@@ -535,6 +535,31 @@
         "elite": "./firmware/min1-smk37-elite.fwsc",
         "mke": "./firmware/min1-smk37-mke.fwsc"
       }
+    },
+    {
+      "id": "bop1",
+      "name": "BOP-1",
+      "version": "1.0.0",
+      "category": "synth",
+      "accent": "#f472b6",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/bop1.png",
+      "upstream": "https://github.com/devrvega/BOP-1",
+      "fork": "https://github.com/andrewrasta/BOP-1",
+      "releaseUrl": "https://github.com/andrewrasta/BOP-1/releases/tag/v1.0.0-smk37.1",
+      "summary": "Playful visual synthesizer & music toy that scales from kid-friendly instant jamming and animated friends up to a full subtractive synth with 8 song slots.",
+      "controls": {
+        "keys": "27-key instant play, beats, loops & melody",
+        "pads": "16 RGB pads mirror active & dim step/key LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
+      },
+      "packages": {
+        "pro": "./firmware/bop1-smk37.fwsc",
+        "elite": "./firmware/bop1-smk37-elite.fwsc",
+        "mke": "./firmware/bop1-smk37-mke.fwsc"
+      }
     }
   ]
 }
