@@ -1,0 +1,137 @@
+{
+  "updated": "2026-12-08",
+  "categories": [
+    {
+      "name": "Recovery, Bootloader & Flashing",
+      "items": [
+        {
+          "name": "m-bootloader (v3.1)",
+          "author": "jvitkauskas",
+          "url": "https://github.com/jvitkauskas/m-bootloader",
+          "badge": "Essential",
+          "desc": "Open-source (MIT) replacement bootloader for SMK-37 Pro/Elite. Adds SEQ PLAY Recovery Menu, firmware-independent WebMIDI flashing (MIDI mode), SEQ REC Download mode, and automatic trimdat calibration guard."
+        },
+        {
+          "name": "M-Flasher",
+          "author": "jvitkauskas",
+          "url": "https://github.com/jvitkauskas/m-flasher",
+          "badge": "Backup / Restore",
+          "desc": "Fast cross-platform (Windows/macOS/Linux) GUI & CLI tool for full 1 MiB flash backups, restoring stock dumps, and installing m-bootloader in USB Download Mode."
+        },
+        {
+          "name": "SMK-37 Backup & Recovery Guide",
+          "author": "genkigenki",
+          "url": "https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md",
+          "badge": "Guide",
+          "desc": "Step-by-step hardware flash map, protected sectors reference, full backup verification (trimdat at 0xC1224), and rollback instructions."
+        },
+        {
+          "name": "M-VAVE Official Downloads (Stock V016)",
+          "author": "M-VAVE",
+          "url": "https://www.m-vave.com/download",
+          "badge": "Stock Rollback",
+          "desc": "Official M-VAVE firmware packages (SMK-37 Pro V016 / Elite V016) and M-UPGRADE utility if you ever want to roll back to factory firmware."
+        }
+      ]
+    },
+    {
+      "name": "Emulators & DAW Plugins",
+      "items": [
+        {
+          "name": "SMK-37 Browser Simulator (Self-Hosted)",
+          "author": "joakimeriksson / andrewrasta",
+          "url": "https://andrewrasta.github.io/fm1-emu/smk37/",
+          "badge": "WebAssembly",
+          "desc": "Run all 18+ real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
+        },
+        {
+          "name": "fm1-emu (AU / VST3 / CLAP Plugin)",
+          "author": "joakimeriksson",
+          "url": "https://github.com/joakimeriksson/fm1-emu/releases/latest",
+          "badge": "DAW Plugin",
+          "desc": "Load any SMK-37 or FM-1 .fwsc firmware directly inside Ableton, Logic, Reaper, FL Studio, or Bitwig as a native AU/VST3/CLAP instrument plugin."
+        },
+        {
+          "name": "fmini-smk37-vst3",
+          "author": "kederiku",
+          "url": "https://github.com/kederiku/fmini-smk37-vst3",
+          "badge": "Windows VST3",
+          "desc": "Dedicated Windows x64 VST3 instrument wrapping the FMini-1 SMK-37 emulator with its native front panel."
+        }
+      ]
+    },
+    {
+      "name": "Calibration, Librarians & Companions",
+      "items": [
+        {
+          "name": "smk37-calibration-inspector",
+          "author": "FartyPants",
+          "url": "https://github.com/FartyPants/smk37-calibration-inspector",
+          "badge": "Diagnostics",
+          "desc": "Browser-based WebMIDI & 1 MiB backup inspector to visualize your SMK-37's USRTRIM (0xC1000) key, pad, and wheel calibration curves."
+        },
+        {
+          "name": "fm1buddy (ESP32-S3 Touchscreen)",
+          "author": "konsumer",
+          "url": "https://github.com/konsumer/fm1buddy",
+          "badge": "Hardware",
+          "desc": "No-solder $15 ESP32-S3 2.8\" touchscreen box that controls, manages, and flashes your SMK-37 or FM-1 without a computer."
+        },
+        {
+          "name": "smk37-firmware-manager",
+          "author": "gybe808-dotcom",
+          "url": "https://github.com/gybe808-dotcom/smk37-firmware-manager",
+          "badge": "Android",
+          "desc": "Android companion app for managing and flashing SMK-37 firmwares from a phone."
+        },
+        {
+          "name": "fm1-dx7-patch-importer",
+          "author": "benny-sparra",
+          "url": "https://github.com/benny-sparra/fm1-dx7-patch-importer",
+          "badge": "DX7 Librarian",
+          "desc": "Browser editor and DX7 SysEx bank librarian for FM-1 / SMK-37 FM6-compatible firmwares."
+        }
+      ]
+    },
+    {
+      "name": "Community Hubs, SDKs & Developer Docs",
+      "items": [
+        {
+          "name": "The Firmware Hub (SMK-37)",
+          "author": "zvenson",
+          "url": "https://thefirmwarehub.com/smk37/",
+          "badge": "Community Hub",
+          "desc": "Large community directory tracking 36+ SMK-37 firmwares and 400+ FM-1 firmwares with nightly update checks."
+        },
+        {
+          "name": "genkigenki's SMK-37 Install Page",
+          "author": "genkigenki",
+          "url": "https://genkigenki.github.io/smk37/",
+          "badge": "Reference Ports",
+          "desc": "Home of the original reference SMK-37 ports (Snoop37/SLOOP, Felucca, X0X, FoMni, Makkuro37, Vector37, Speak37, Erik37)."
+        },
+        {
+          "name": "fm1-to-smk37 Porting Kit",
+          "author": "genkigenki",
+          "url": "https://github.com/genkigenki/fm1-to-smk37",
+          "badge": "Dev Kit",
+          "desc": "Hardware map, flash-safety allow-lists, input HAL, and porting playbook used to build every port on this hub."
+        },
+        {
+          "name": "SMK37 OPEN V01 (Official M-VAVE)",
+          "author": "m-vave",
+          "url": "https://github.com/m-vave/smk37_open",
+          "badge": "BT Audio + BLE",
+          "desc": "M-VAVE's official 8-track groovebox & workbench with Bluetooth Audio, BLE MIDI, and Pad Aftertouch."
+        },
+        {
+          "name": "fm1-dev Wiki",
+          "author": "fm1-dev",
+          "url": "https://github.com/fm1-dev/wiki",
+          "badge": "Wiki",
+          "desc": "Unofficial community technical reference for AC791N hardware registers, boot chain, and package formats."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "updated": "2026-12-08",
+  "items": [
+    {
+      "date": "2026-12-08",
+      "tag": "Firmware",
+      "title": "Classic Tabby — Linux-buildable fork of M-VAVE smk37_open (with BT Audio & BLE MIDI)",
+      "author": "SeattleUser0",
+      "url": "https://github.com/SeattleUser0/classic-tabby",
+      "highlight": "Performance-oriented fork of M-VAVE's official SMK37 OPEN V01 firmware (keeping Bluetooth Audio, BLE MIDI, and Pad Aftertouch) adapted to build cleanly on Linux."
+    },
+    {
+      "date": "2026-12-07",
+      "tag": "Feature",
+      "title": "fm1-dock & KLINGKLANG — Hot-swappable synth modules without reflashing",
+      "author": "joakimeriksson",
+      "url": "https://github.com/joakimeriksson/fm1-dock",
+      "highlight": "Install one host firmware once, then load and switch synths as flash-slot modules over MIDI (CS-1, OberVave, Scintilla, Prophet, B3 Organ, plus Kraftwerk-style Minimoog/Vocoder/Polymoog/Robodrums)."
+    },
+    {
+      "date": "2026-12-07",
+      "tag": "Firmware",
+      "title": "OpenVALive SMK-37 — Native live-first VA synth & drum machine",
+      "author": "Tom-Rfid",
+      "url": "https://github.com/Tom-Rfid/OpenVALive_SMK-37",
+      "highlight": "Open-source virtual analog synth and drum machine designed specifically for live performance on SMK-37 Pro and Elite."
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Firmware",
+      "title": "SMKSYNTH — OberVave analog polysynth + JIANT DRUM-X hybrid",
+      "author": "4t59m4f784-creator",
+      "url": "https://github.com/4t59m4f784-creator/SMKSYNTH",
+      "highlight": "Performance-focused SMK-37 Pro firmware combining OberVave's 8-voice analog polysynth with JIANT's DRUM-X percussion engine in one build."
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Feature",
+      "title": "FMini-1 v2.6.8 — Auto sustain-pedal polarity + open-source BLE MIDI branch",
+      "author": "ruppert",
+      "url": "https://github.com/ruppert/fmini-1",
+      "highlight": "Detects sustain pedal polarity automatically at power-on on SMK-37, plus an active pure open-source BLE MIDI branch (feat/ble-midi)."
+    },
+    {
+      "date": "2026-12-06",
+      "tag": "Firmware",
+      "title": "HV-303 & Telegram 101 — Acid basslines & SH-101/808 on SMK-37",
+      "author": "HanzVolt / TexasRADIO",
+      "url": "https://github.com/TexasRADIO/smk37-elite-firmware",
+      "highlight": "Two new dedicated analog/acid builds: HV-303 (circuit-modeled standalone TB-303) and Telegram 101 (SH-101 lead + Dillo acid bass + 808 for Pro, Elite & MKE-P37)."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "Bootloader",
+      "title": "m-bootloader v3.1 — Unbrickable recovery menu, MIDI mode & trimdat guard",
+      "author": "jvitkauskas",
+      "url": "https://github.com/jvitkauskas/m-bootloader",
+      "highlight": "MIT Rust replacement bootloader for SMK-37 Pro/Elite: hold SEQ PLAY for Recovery/MIDI mode, SEQ REC for Download mode, automatic factory trimdat calibration guard, and optional FAT32 SD card boot."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "Hardware",
+      "title": "fm1buddy — $15 no-solder ESP32-S3 touchscreen companion box",
+      "author": "konsumer",
+      "url": "https://github.com/konsumer/fm1buddy",
+      "highlight": "Turns a cheap Freenove 2.8\" ESP32-S3 touchscreen into a standalone pocket controller, patch manager, and flasher for your SMK-37 or FM-1 with zero soldering."
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "Firmware",
+      "title": "Sanfona & SMKTRON — Creative niche instruments built for 37 keys + 16 pads",
+      "author": "saulofilho / 4t59m4f784-creator",
+      "url": "https://github.com/saulofilho/sanfona-firmware",
+      "highlight": "Sanfona turns the SMK-37 Pro into a Brazilian Forró accordion (37 melody keys + 16 bass/chord pads), while SMKTRON brings lo-fi Mellotron tape sounds to the SMK-37."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "Tool",
+      "title": "smk37-firmware-manager — Android companion app for SMK-37",
+      "author": "gybe808-dotcom",
+      "url": "https://github.com/gybe808-dotcom/smk37-firmware-manager",
+      "highlight": "Manage and flash SMK-37 firmwares straight from an Android phone over USB OTG."
+    },
+    {
+      "date": "2026-12-04",
+      "tag": "Firmware",
+      "title": "TLBX-1 Engines (Animate, FMMI, Void-Seed) ported to SMK-37 Pro",
+      "author": "MMI-Studios",
+      "url": "https://github.com/MMI-Studios/tlbx1-animate-smk37",
+      "highlight": "Three standalone experimental synth engines ported directly from the TLBX-1 audio toolbox to SMK-37 Pro hardware."
+    },
+    {
+      "date": "2026-11-27",
+      "tag": "Tool",
+      "title": "smk37-calibration-inspector — Visualize your 0xC1000 trimdat curves in Chrome",
+      "author": "FartyPants",
+      "url": "https://github.com/FartyPants/smk37-calibration-inspector",
+      "highlight": "Browser WebMIDI & 1 MiB backup inspector that reads and plots your physical SMK-37's factory key, pad, and wheel calibration curves."
+    }
+  ]
+}
