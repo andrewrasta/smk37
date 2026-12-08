@@ -148,6 +148,69 @@
     font-size: 13px;
     font-weight: 600;
   }
+  .conn-prog {
+    display: none;
+    flex-basis: 100%;
+    padding-top: 10px;
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+  }
+  .conn-prog.active { display: block; }
+  .conn-prog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    margin-bottom: 6px;
+  }
+  .conn-prog-title {
+    font-weight: 600;
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .conn-prog-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .conn-prog-pct {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .conn-prog.done .conn-prog-pct { color: var(--ok); }
+  .conn-prog.err .conn-prog-pct { color: var(--err); }
+  .conn-prog-close {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .conn-prog-close:hover { color: var(--fg); border-color: var(--cyan); }
+  .conn-prog-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(161, 151, 173, 0.22);
+    overflow: hidden;
+  }
+  .conn-prog-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), #818cf8);
+    transition: width 0.22s ease;
+  }
+  .conn-prog.done .conn-prog-fill { background: var(--ok); }
+  .conn-prog.err .conn-prog-fill { background: var(--err); width: 100% !important; }
 
   /* Main Navigation Tabs */
   nav.tabs {
@@ -648,6 +711,16 @@
       </select>
       <button id="btnConnect" class="btn primary" type="button">Connect SMK-37</button>
     </div>
+    <div id="connProg" class="conn-prog" aria-live="polite">
+      <div class="conn-prog-head">
+        <span id="connProgTitle" class="conn-prog-title">Preparing install...</span>
+        <span class="conn-prog-meta">
+          <span id="connProgPct" class="conn-prog-pct">0%</span>
+          <button id="connProgClose" class="conn-prog-close" type="button" title="Hide progress bar" hidden>✕</button>
+        </span>
+      </div>
+      <div class="conn-prog-track"><div id="connProgFill" class="conn-prog-fill"></div></div>
+    </div>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="Hub sections">
@@ -1021,12 +1094,31 @@ function logLine(msg) {
   $progLog.textContent += `[${ts}] ${msg}\n`;
   $progLog.scrollTop = $progLog.scrollHeight;
 }
+const $connProg = document.getElementById("connProg");
+const $connProgTitle = document.getElementById("connProgTitle");
+const $connProgPct = document.getElementById("connProgPct");
+const $connProgFill = document.getElementById("connProgFill");
+const $connProgClose = document.getElementById("connProgClose");
+if ($connProgClose) {
+  $connProgClose.addEventListener("click", () => $connProg.classList.remove("active", "done", "err"));
+}
 function setProgress(title, pct) {
   $progBox.classList.add("active");
   if (title) $progTitle.textContent = title;
   const clamped = Math.max(0, Math.min(100, Math.round(pct)));
   $progFill.style.width = clamped + "%";
   $progPct.textContent = clamped + "%";
+  if ($connProg) {
+    $connProg.classList.add("active");
+    const isErr = typeof title === "string" && /failed/i.test(title);
+    const isDone = clamped >= 100 && !isErr;
+    $connProg.classList.toggle("done", isDone);
+    $connProg.classList.toggle("err", isErr);
+    if (title) $connProgTitle.textContent = title;
+    $connProgFill.style.width = clamped + "%";
+    $connProgPct.textContent = isErr ? "ERR" : (clamped + "%");
+    if ($connProgClose) $connProgClose.hidden = !(isDone || isErr);
+  }
 }
 function detectModelKey(modelStr) {
   const m = String(modelStr || "").replace(/^ota-/i, "").toLowerCase();
