@@ -105,20 +105,45 @@
     margin-bottom: 20px;
   }
   .brand-row { display: flex; align-items: center; gap: 14px; }
-  .brand-smk-link {
+  .brand-smk-wrap {
+    position: relative;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
     border-radius: 10px;
-    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
     transition: transform 0.25s cubic-bezier(.22,1,.36,1), filter 0.25s ease;
     filter: drop-shadow(0 6px 16px rgba(66, 245, 245, 0.24));
   }
-  .brand-smk-link:hover {
+  .brand-smk-wrap:hover {
     transform: translateY(-2px) scale(1.035);
     filter: drop-shadow(0 10px 22px rgba(66, 245, 245, 0.42)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.35));
-    text-decoration: none;
   }
+  .brand-smk-wrap.playing {
+    filter: drop-shadow(0 10px 24px rgba(66, 245, 245, 0.58)) drop-shadow(0 0 16px rgba(236, 72, 153, 0.45));
+  }
+  .smk-toast {
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    transform: translate(-50%, 4px);
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    background: var(--surface2);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .smk-toast.show { opacity: 1; transform: translate(-50%, 0); }
   .brand-smk37 {
     width: 124px;
     height: 54px;
@@ -129,6 +154,20 @@
     .brand-smk37 { width: 102px; height: 45px; }
     .brand-row { gap: 10px; }
   }
+  /* Interactive playable controls inside mini SMK-37 */
+  .smk-lcd-hit { cursor: pointer; }
+  .smk-lcd-hit:hover rect.smk-lcd-frame { stroke: #ec4899; }
+  .smk-pad { cursor: pointer; transition: filter 0.08s ease, transform 0.08s ease; transform-box: fill-box; transform-origin: center; }
+  .smk-pad:hover { filter: brightness(1.3); }
+  .smk-pad.hit { opacity: 1 !important; filter: brightness(1.85) drop-shadow(0 0 3px #fff); transform: scale(0.92); animation: none; }
+  .smk-wkey { cursor: pointer; transition: fill 0.07s ease; }
+  .smk-wkey:hover { fill: #dffcfc; }
+  .smk-wkey.hit { fill: #42f5f5 !important; }
+  .smk-bkey { cursor: pointer; transition: fill 0.07s ease; }
+  .smk-bkey:hover { fill: #3b2d52; }
+  .smk-bkey.hit { fill: #ec4899 !important; }
+  .brand-smk-wrap.playing .smk-eq { animation-duration: 0.32s !important; }
+  .brand-smk-wrap.playing .smk-wave { stroke: #ec4899; stroke-width: 1.5; animation-duration: 0.9s; }
   /* Animated mini SMK-37 internals */
   .smk-chassis-glow { animation: smkBorderGlow 5.5s ease-in-out infinite; }
   .smk-wave {
@@ -178,8 +217,8 @@
   .smk-key-lit.n2 { animation-delay: 1.1s; }
   .smk-key-lit.n3 { animation-delay: 2.2s; }
   .smk-key-lit.n4 { animation-delay: 3.3s; }
-  .brand-smk-link:hover .smk-eq { animation-duration: 0.55s; }
-  .brand-smk-link:hover .smk-pad { animation-duration: 1.6s; }
+  .brand-smk-wrap:hover .smk-eq { animation-duration: 0.55s; }
+  .brand-smk-wrap:hover .smk-pad { animation-duration: 1.6s; }
 
   .brand h1 {
     margin: 0;
@@ -1010,8 +1049,9 @@
   <header class="hero">
     <div class="brand">
       <div class="brand-row">
-        <a class="brand-smk-link" href="#panelMap" id="brandSmkJump" title="M-Vave SMK-37 — click to explore the interactive Panel Map" aria-label="Animated M-Vave SMK-37 synthesizer — jump to Panel Map">
-          <svg class="brand-smk37" viewBox="0 0 132 58" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <div class="brand-smk-wrap" id="miniSmkWrap" title="Play me! Click keys or RGB pads — tap the mini LCD to switch synth patch" role="group" aria-label="Playable mini M-Vave SMK-37 synthesizer">
+          <span class="smk-toast" id="miniSmkToast" aria-live="polite"></span>
+          <svg id="miniSmk" class="brand-smk37" viewBox="0 0 132 58" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="hChassis" x1="0" y1="0" x2="132" y2="58" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#2c2538"/>
@@ -1034,101 +1074,108 @@
             <rect class="smk-chassis-glow" x="1.5" y="1.5" width="129" height="55" rx="7.5" fill="url(#hChassis)" stroke="url(#hGlow)" stroke-width="1.8"/>
             <line x1="8" y1="3.4" x2="124" y2="3.4" stroke="rgba(255,255,255,0.12)" stroke-width="0.9" stroke-linecap="round"/>
 
-            <!-- 240x240 IPS LCD with live EQ & sine wave -->
-            <rect x="8" y="7" width="22" height="20" rx="3" fill="url(#hLcd)" stroke="#42f5f5" stroke-width="1.15"/>
-            <g clip-path="url(#hLcdClip)">
-              <!-- Live 5-bar spectrum equalizer -->
-              <rect class="smk-eq b1" x="10.8" y="16" width="2.2" height="9" rx="0.8" fill="#42f5f5"/>
-              <rect class="smk-eq b2" x="14.2" y="13" width="2.2" height="12" rx="0.8" fill="#38bdf8"/>
-              <rect class="smk-eq b3" x="17.6" y="14.5" width="2.2" height="10.5" rx="0.8" fill="#a855f7"/>
-              <rect class="smk-eq b4" x="21.0" y="12" width="2.2" height="13" rx="0.8" fill="#ec4899"/>
-              <rect class="smk-eq b5" x="24.4" y="16.5" width="2.2" height="8.5" rx="0.8" fill="#4ade80"/>
-              <!-- Flowing synth waveform -->
-              <path class="smk-wave" d="M8 12.5 Q11.5 8.5 15 12.5 T22 12.5 T29 12.5 T36 12.5" stroke="#42f5f5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.9"/>
+            <!-- 240x240 IPS LCD with live EQ & sine wave (tap to switch synth patch) -->
+            <g class="smk-lcd-hit" data-lcd="1">
+              <rect class="smk-lcd-frame" x="8" y="7" width="22" height="20" rx="3" fill="url(#hLcd)" stroke="#42f5f5" stroke-width="1.15"/>
+              <g clip-path="url(#hLcdClip)" pointer-events="none">
+                <!-- Live 5-bar spectrum equalizer -->
+                <rect class="smk-eq b1" x="10.8" y="16" width="2.2" height="9" rx="0.8" fill="#42f5f5"/>
+                <rect class="smk-eq b2" x="14.2" y="13" width="2.2" height="12" rx="0.8" fill="#38bdf8"/>
+                <rect class="smk-eq b3" x="17.6" y="14.5" width="2.2" height="10.5" rx="0.8" fill="#a855f7"/>
+                <rect class="smk-eq b4" x="21.0" y="12" width="2.2" height="13" rx="0.8" fill="#ec4899"/>
+                <rect class="smk-eq b5" x="24.4" y="16.5" width="2.2" height="8.5" rx="0.8" fill="#4ade80"/>
+                <!-- Flowing synth waveform -->
+                <path class="smk-wave" d="M8 12.5 Q11.5 8.5 15 12.5 T22 12.5 T29 12.5 T36 12.5" stroke="#42f5f5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.9"/>
+              </g>
             </g>
 
-            <!-- 2x4 RGB Velocity Pads (sequencer chase) -->
-            <rect class="smk-pad p1" x="35" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#42f5f5"/>
-            <rect class="smk-pad p2" x="44.2" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#38bdf8"/>
-            <rect class="smk-pad p3" x="53.4" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#a855f7"/>
-            <rect class="smk-pad p4" x="62.6" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#ec4899"/>
-            <rect class="smk-pad p8" x="35" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#a855f7"/>
-            <rect class="smk-pad p7" x="44.2" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#42f5f5"/>
-            <rect class="smk-pad p6" x="53.4" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#fbbf24"/>
-            <rect class="smk-pad p5" x="62.6" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#4ade80"/>
+            <!-- 2x4 RGB Velocity Pads (top row: synth chords, bottom row: drums) -->
+            <rect class="smk-pad p1" data-pad="0" x="35" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#42f5f5"/>
+            <rect class="smk-pad p2" data-pad="1" x="44.2" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#38bdf8"/>
+            <rect class="smk-pad p3" data-pad="2" x="53.4" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#a855f7"/>
+            <rect class="smk-pad p4" data-pad="3" x="62.6" y="7.5" width="7.2" height="7.2" rx="1.5" fill="#ec4899"/>
+            <rect class="smk-pad p8" data-pad="4" x="35" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#a855f7"/>
+            <rect class="smk-pad p7" data-pad="5" x="44.2" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#42f5f5"/>
+            <rect class="smk-pad p6" data-pad="6" x="53.4" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#fbbf24"/>
+            <rect class="smk-pad p5" data-pad="7" x="62.6" y="16.8" width="7.2" height="7.2" rx="1.5" fill="#4ade80"/>
 
             <!-- 4 Endless Rotary Encoders -->
-            <g class="smk-knob k1">
+            <g class="smk-knob k1" pointer-events="none">
               <circle cx="80" cy="11.5" r="3.4" fill="#231d2d" stroke="#c4b8d6" stroke-width="1.05"/>
               <line x1="80" y1="11.5" x2="80" y2="8.6" stroke="#42f5f5" stroke-width="1.2" stroke-linecap="round"/>
             </g>
-            <g class="smk-knob k2">
+            <g class="smk-knob k2" pointer-events="none">
               <circle cx="91.5" cy="11.5" r="3.4" fill="#231d2d" stroke="#c4b8d6" stroke-width="1.05"/>
               <line x1="91.5" y1="11.5" x2="91.5" y2="8.6" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/>
             </g>
-            <g class="smk-knob k3">
+            <g class="smk-knob k3" pointer-events="none">
               <circle cx="103" cy="11.5" r="3.4" fill="#231d2d" stroke="#c4b8d6" stroke-width="1.05"/>
               <line x1="103" y1="11.5" x2="103" y2="8.6" stroke="#a855f7" stroke-width="1.2" stroke-linecap="round"/>
             </g>
-            <g class="smk-knob k4">
+            <g class="smk-knob k4" pointer-events="none">
               <circle cx="114.5" cy="11.5" r="3.4" fill="#231d2d" stroke="#42f5f5" stroke-width="1.05"/>
               <line x1="114.5" y1="11.5" x2="114.5" y2="8.6" stroke="#ec4899" stroke-width="1.2" stroke-linecap="round"/>
             </g>
 
             <!-- 4 Mini Faders -->
-            <rect x="78.6" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
-            <rect class="smk-fader f1" x="77.8" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#42f5f5"/>
-            <rect x="90.1" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
-            <rect class="smk-fader f2" x="89.3" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#38bdf8"/>
-            <rect x="101.6" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
-            <rect class="smk-fader f3" x="100.8" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#a855f7"/>
-            <rect x="113.1" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
-            <rect class="smk-fader f4" x="112.3" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#ec4899"/>
+            <g pointer-events="none">
+              <rect x="78.6" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
+              <rect class="smk-fader f1" x="77.8" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#42f5f5"/>
+              <rect x="90.1" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
+              <rect class="smk-fader f2" x="89.3" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#38bdf8"/>
+              <rect x="101.6" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
+              <rect class="smk-fader f3" x="100.8" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#a855f7"/>
+              <rect x="113.1" y="17.5" width="2.8" height="9" rx="1.1" fill="#0f0c14"/>
+              <rect class="smk-fader f4" x="112.3" y="20.8" width="4.4" height="2.4" rx="0.8" fill="#ec4899"/>
+            </g>
 
             <!-- Pitch & Mod Wheels -->
-            <rect x="8" y="31.5" width="4.2" height="19.5" rx="1.8" fill="#1d1826" stroke="#3c334a" stroke-width="0.9"/>
-            <rect x="8.8" y="39.5" width="2.6" height="3.2" rx="0.8" fill="#42f5f5" opacity="0.85"/>
-            <rect x="14" y="31.5" width="4.2" height="19.5" rx="1.8" fill="#1d1826" stroke="#3c334a" stroke-width="0.9"/>
-            <rect x="14.8" y="37" width="2.6" height="3.2" rx="0.8" fill="#a855f7" opacity="0.85"/>
+            <g pointer-events="none">
+              <rect x="8" y="31.5" width="4.2" height="19.5" rx="1.8" fill="#1d1826" stroke="#3c334a" stroke-width="0.9"/>
+              <rect x="8.8" y="39.5" width="2.6" height="3.2" rx="0.8" fill="#42f5f5" opacity="0.85"/>
+              <rect x="14" y="31.5" width="4.2" height="19.5" rx="1.8" fill="#1d1826" stroke="#3c334a" stroke-width="0.9"/>
+              <rect x="14.8" y="37" width="2.6" height="3.2" rx="0.8" fill="#a855f7" opacity="0.85"/>
+            </g>
 
-            <!-- Mini 37-Key Velocity Keybed -->
+            <!-- Playable Mini 2-Octave Keybed (C4–B5) -->
             <g transform="translate(21.5, 31.5)">
-              <rect x="0" y="0" width="102" height="19.5" rx="2.4" fill="#f3ede6"/>
-              <!-- Animated arpeggio key highlights -->
-              <rect class="smk-key-lit n1" x="7.28" y="0.4" width="7.2" height="18.7" rx="1" fill="#42f5f5"/>
-              <rect class="smk-key-lit n2" x="29.14" y="0.4" width="7.2" height="18.7" rx="1" fill="#38bdf8"/>
-              <rect class="smk-key-lit n3" x="51.0" y="0.4" width="7.2" height="18.7" rx="1" fill="#a855f7"/>
-              <rect class="smk-key-lit n4" x="72.85" y="0.4" width="7.2" height="18.7" rx="1" fill="#ec4899"/>
-              <!-- White key dividers (14 visible white keys) -->
-              <g stroke="#2a2435" stroke-width="0.85">
-                <line x1="7.28" y1="0" x2="7.28" y2="19.5"/>
-                <line x1="14.57" y1="0" x2="14.57" y2="19.5"/>
-                <line x1="21.85" y1="0" x2="21.85" y2="19.5"/>
-                <line x1="29.14" y1="0" x2="29.14" y2="19.5"/>
-                <line x1="36.42" y1="0" x2="36.42" y2="19.5"/>
-                <line x1="43.71" y1="0" x2="43.71" y2="19.5"/>
-                <line x1="51.0" y1="0" x2="51.0" y2="19.5"/>
-                <line x1="58.28" y1="0" x2="58.28" y2="19.5"/>
-                <line x1="65.57" y1="0" x2="65.57" y2="19.5"/>
-                <line x1="72.85" y1="0" x2="72.85" y2="19.5"/>
-                <line x1="80.14" y1="0" x2="80.14" y2="19.5"/>
-                <line x1="87.42" y1="0" x2="87.42" y2="19.5"/>
-                <line x1="94.71" y1="0" x2="94.71" y2="19.5"/>
+              <rect x="0" y="0" width="102" height="19.5" rx="2.4" fill="#2a2435"/>
+              <!-- 14 Playable White Keys -->
+              <rect class="smk-wkey" data-note="60" x="0.3" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="62" x="7.6" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="64" x="14.9" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="65" x="22.1" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="67" x="29.4" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="69" x="36.7" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="71" x="44.0" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="72" x="51.3" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="74" x="58.6" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="76" x="65.8" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="77" x="73.1" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="79" x="80.4" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="81" x="87.7" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <rect class="smk-wkey" data-note="83" x="95.0" y="0.3" width="6.7" height="18.9" rx="1" fill="#f3ede6"/>
+              <!-- Ambient arpeggio key highlights (non-blocking) -->
+              <g pointer-events="none">
+                <rect class="smk-key-lit n1" x="7.6" y="0.3" width="6.7" height="18.9" rx="1" fill="#42f5f5"/>
+                <rect class="smk-key-lit n2" x="29.4" y="0.3" width="6.7" height="18.9" rx="1" fill="#38bdf8"/>
+                <rect class="smk-key-lit n3" x="51.3" y="0.3" width="6.7" height="18.9" rx="1" fill="#a855f7"/>
+                <rect class="smk-key-lit n4" x="73.1" y="0.3" width="6.7" height="18.9" rx="1" fill="#ec4899"/>
               </g>
-              <!-- Black keys (2-3-2-3 pattern) -->
-              <rect x="4.9" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="12.2" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="26.8" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="34.1" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="41.4" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="56.0" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="63.3" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="77.8" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="85.1" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
-              <rect x="92.4" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <!-- 10 Playable Black Keys -->
+              <rect class="smk-bkey" data-note="61" x="4.9" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="63" x="12.2" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="66" x="26.8" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="68" x="34.1" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="70" x="41.4" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="73" x="56.0" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="75" x="63.3" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="78" x="77.8" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="80" x="85.1" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
+              <rect class="smk-bkey" data-note="82" x="92.4" y="0" width="4.6" height="11.4" rx="1" fill="#16121e"/>
             </g>
           </svg>
-        </a>
+        </div>
         <h1>SMK-37 <span>Firmware Hub</span></h1>
       </div>
       <p>Open-source <strong>M-Vave SMK-37 Pro, Elite &amp; MKE-P37</strong> firmware ports, one-click WebMIDI flashing, live browser simulation, community radar, and tools.</p>
@@ -1641,16 +1688,202 @@ $faqJump.addEventListener("click", (e) => {
   if (faqEl) faqEl.scrollIntoView({ behavior: "smooth" });
 });
 const $panelMapJump = document.getElementById("panelMapJump");
-const $brandSmkJump = document.getElementById("brandSmkJump");
-[$panelMapJump, $brandSmkJump].forEach((el) => {
-  if (!el) return;
-  el.addEventListener("click", (e) => {
+if ($panelMapJump) {
+  $panelMapJump.addEventListener("click", (e) => {
     e.preventDefault();
     switchTab("firmwares", false);
     const pmEl = document.getElementById("panelMap");
     if (pmEl) pmEl.scrollIntoView({ behavior: "smooth" });
   });
-});
+}
+
+// --- Playable Mini SMK-37 Web Audio Easter Egg (silent until clicked) ---
+(() => {
+  const wrap = document.getElementById("miniSmkWrap");
+  const svg = document.getElementById("miniSmk");
+  const toast = document.getElementById("miniSmkToast");
+  if (!wrap || !svg) return;
+
+  let ctx = null;
+  let noiseBuf = null;
+  let patchIdx = 0;
+  let playTimer = null;
+  let toastTimer = null;
+  let pointerDown = false;
+  const PATCHES = ["FM Bell", "Acid Saw", "Chiptune"];
+  const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const PAD_CHORDS = [
+    ["Cm9", [60, 63, 67, 70, 74]],
+    ["Abmaj7", [56, 60, 63, 67]],
+    ["Fm9", [53, 56, 60, 63, 67]],
+    ["G7", [55, 59, 62, 65, 67]]
+  ];
+
+  function getCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.25, ctx.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function pulseVisual(el, label) {
+    if (el) {
+      el.classList.add("hit");
+      setTimeout(() => el.classList.remove("hit"), 180);
+    }
+    wrap.classList.add("playing");
+    clearTimeout(playTimer);
+    playTimer = setTimeout(() => wrap.classList.remove("playing"), 380);
+    if (toast && label) {
+      toast.textContent = label;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 950);
+    }
+  }
+
+  function midiToHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function playNote(midi, dur = 0.42, gainScale = 1, delay = 0) {
+    const ac = getCtx();
+    if (!ac) return;
+    const t = ac.currentTime + delay;
+    const freq = midiToHz(midi);
+    const out = ac.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.16 * gainScale, t + 0.012);
+    out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    out.connect(ac.destination);
+
+    if (patchIdx === 0) {
+      // 2-Op FM Bell
+      const car = ac.createOscillator();
+      const mod = ac.createOscillator();
+      const modG = ac.createGain();
+      car.type = "sine"; car.frequency.setValueAtTime(freq, t);
+      mod.type = "sine"; mod.frequency.setValueAtTime(freq * 2, t);
+      modG.gain.setValueAtTime(freq * 2.2, t);
+      modG.gain.exponentialRampToValueAtTime(1, t + dur * 0.65);
+      mod.connect(modG).connect(car.frequency);
+      car.connect(out);
+      car.start(t); mod.start(t);
+      car.stop(t + dur + 0.02); mod.stop(t + dur + 0.02);
+    } else if (patchIdx === 1) {
+      // Acid Saw
+      const osc = ac.createOscillator();
+      const flt = ac.createBiquadFilter();
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(freq, t);
+      flt.type = "lowpass"; flt.Q.setValueAtTime(7.5, t);
+      flt.frequency.setValueAtTime(freq * 6, t);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.1), t + dur * 0.8);
+      osc.connect(flt).connect(out);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    } else {
+      // Chiptune Square
+      const osc = ac.createOscillator();
+      osc.type = "square"; osc.frequency.setValueAtTime(freq, t);
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.11 * gainScale, t + 0.006);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.75);
+      osc.connect(out);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    }
+  }
+
+  function playDrum(idx) {
+    const ac = getCtx();
+    if (!ac) return;
+    const t = ac.currentTime;
+    if (idx === 4) {
+      // Kick
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(145, t);
+      o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+      g.gain.setValueAtTime(0.28, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g).connect(ac.destination);
+      o.start(t); o.stop(t + 0.24);
+      return "Kick";
+    }
+    if (idx === 5) {
+      // Snare
+      const src = ac.createBufferSource(); src.buffer = noiseBuf;
+      const f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      src.connect(f).connect(g).connect(ac.destination);
+      src.start(t); src.stop(t + 0.15);
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.08);
+      og.gain.setValueAtTime(0.14, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      o.connect(og).connect(ac.destination); o.start(t); o.stop(t + 0.1);
+      return "Snare";
+    }
+    if (idx === 6) {
+      // Hi-Hat
+      const src = ac.createBufferSource(); src.buffer = noiseBuf;
+      const f = ac.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 7200;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      src.connect(f).connect(g).connect(ac.destination);
+      src.start(t); src.stop(t + 0.07);
+      return "Hi-Hat";
+    }
+    // FM Clap / Perc
+    const src = ac.createBufferSource(); src.buffer = noiseBuf;
+    const f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1250; f.Q.value = 2.2;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t); src.stop(t + 0.13);
+    return "Clap";
+  }
+
+  function triggerTarget(el) {
+    if (!el) return;
+    const noteAttr = el.getAttribute("data-note");
+    if (noteAttr) {
+      const m = Number(noteAttr);
+      playNote(m, 0.45, 1);
+      pulseVisual(el, `${NOTE_NAMES[m % 12]}${Math.floor(m / 12) - 1}`);
+      return;
+    }
+    const padAttr = el.getAttribute("data-pad");
+    if (padAttr !== null) {
+      const idx = Number(padAttr);
+      if (idx < 4) {
+        const [name, notes] = PAD_CHORDS[idx];
+        notes.forEach((n, i) => playNote(n, 0.65, 0.42, i * 0.018));
+        pulseVisual(el, name);
+      } else {
+        const name = playDrum(idx);
+        pulseVisual(el, name);
+      }
+      return;
+    }
+    if (el.closest("[data-lcd]")) {
+      patchIdx = (patchIdx + 1) % PATCHES.length;
+      [60, 67, 72].forEach((n, i) => playNote(n, 0.22, 0.7, i * 0.055));
+      pulseVisual(null, `♫ ${PATCHES[patchIdx]}`);
+    }
+  }
+
+  svg.addEventListener("pointerdown", (e) => {
+    pointerDown = true;
+    triggerTarget(e.target);
+  });
+  svg.addEventListener("pointerover", (e) => {
+    if (pointerDown && e.target.hasAttribute("data-note")) triggerTarget(e.target);
+  });
+  window.addEventListener("pointerup", () => { pointerDown = false; });
+})();
 
 // --- Interactive SMK-37 Panel Map ---
 const PM_DATA = {
