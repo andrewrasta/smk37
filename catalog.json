@@ -945,6 +945,109 @@
       "packages": {
         "elite": "./firmware/community/aisling-smk37-elite.fwsc"
       }
+    },
+    {
+      "id": "jamesos",
+      "name": "JamesOS-K",
+      "version": "1.0.1",
+      "origin": "community",
+      "author": "aarongrando",
+      "category": "groovebox",
+      "accent": "#f97316",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/jamesos.png",
+      "upstream": "https://github.com/aarongrando/JamesOS",
+      "releaseUrl": "https://github.com/aarongrando/JamesOS/releases/tag/v1.0.1",
+      "summary": "Polyphonic 3-track Plaits groovebox (24 engines: VA, wavetable, 2-op/6-op DX7 FM, granular, physical modelling, speech, chiptune) + 4-lane drum kit, step sequencer, arranger & 128 presets by @aarongrando.",
+      "note": "Official JamesOS-K build is currently for SMK-37 Pro.",
+      "controls": {
+        "keys": "37 velocity keys across 3 polyphonic Plaits synth tracks + drums",
+        "pads": "16 RGB pads for drum lanes, steps & scenes",
+        "faders": "Track levels, FX sends & master volume",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/jamesos-smk37.fwsc"
+      }
+    },
+    {
+      "id": "klingklang",
+      "name": "KLINGKLANG (fm1-dock)",
+      "version": "1.1.1",
+      "origin": "community",
+      "author": "joakimeriksson",
+      "category": "synth",
+      "accent": "#ef4444",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/klingklang.png",
+      "upstream": "https://github.com/joakimeriksson/fm1-klingklang",
+      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.1",
+      "summary": "Kraftwerk / The Man-Machine 4-module synth suite on fm1-dock by @joakimeriksson — Minimoog + Synthanorma sequencer, Sennheiser 20-band Vocoder, Polymoog 203a, and Robodrums.",
+      "controls": {
+        "keys": "37 keys + hold HOME 1.5s to switch between all 4 modules",
+        "pads": "16 RGB pads mirror steps & module triggers",
+        "faders": "Master volume & synth parameters",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/klingklang-smk37.fwsc",
+        "elite": "./firmware/community/klingklang-smk37-elite.fwsc",
+        "mke": "./firmware/community/klingklang-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "fm1dock",
+      "name": "fm1-dock",
+      "version": "1.1.1",
+      "origin": "community",
+      "author": "joakimeriksson",
+      "category": "synth",
+      "accent": "#06b6d4",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/fm1dock.png",
+      "upstream": "https://github.com/joakimeriksson/fm1-dock",
+      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.1",
+      "summary": "Modular multi-synth launcher firmware for SMK-37 by @joakimeriksson — carry multiple standalone synth modules in flash and switch between them live by holding HOME.",
+      "controls": {
+        "keys": "37 keys + hold HOME 1.5s for module dock switcher",
+        "pads": "16 RGB pads mirror active module LEDs",
+        "faders": "Master volume & module controls",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/fm1dock-smk37.fwsc",
+        "elite": "./firmware/community/fm1dock-smk37-elite.fwsc",
+        "mke": "./firmware/community/fm1dock-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "esper",
+      "name": "ESPER",
+      "version": "1.0",
+      "origin": "community",
+      "author": "Esper-Doll",
+      "category": "groovebox",
+      "accent": "#c084fc",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/esper.png",
+      "upstream": "https://github.com/Esper-Doll/esper",
+      "releaseUrl": "https://github.com/Esper-Doll/esper",
+      "summary": "Felucca/Ghoulbox groovebox fork by @Esper-Doll with native M-Vave SMK-37 support, custom artwork, expanded sound banks, and mobile companion app.",
+      "controls": {
+        "keys": "37 velocity keys with octave & chord play",
+        "pads": "16 velocity RGB pads in screen-palette colors",
+        "faders": "4 faders x 4 banks w/ soft takeover",
+        "wheels": "Self-calibrating Pitch Bend + Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/esper-smk37.fwsc",
+        "elite": "./firmware/community/esper-smk37-elite.fwsc",
+        "mke": "./firmware/community/esper-smk37-mke.fwsc"
+      }
     }
   ]
 }
