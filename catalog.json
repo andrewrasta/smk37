@@ -8,7 +8,7 @@
   "firmwares": [
     {
       "id": "jiant",
-      "name": "JIANT FM",
+      "name": "JIANT FM (Full Flash)",
       "version": "v0.9.18",
       "releaseTag": "v0.9.18-smk37.1",
       "category": "groovebox",
@@ -32,7 +32,37 @@
         "mke": "firmware/jiant-smk37-mke.fwsc"
       },
       "image": "img/jiant.png",
-      "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/"
+      "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
+      "note": "Full Flash Saves + Song Generator (GEN) + WebMIDI OTA switching. Recommended for everyday hardware use."
+    },
+    {
+      "id": "jiant-v10",
+      "name": "JIANT FM BIO (RAM-Only)",
+      "version": "V10.8.96",
+      "releaseTag": "V10.8.96-smk37.1",
+      "category": "groovebox",
+      "ready": true,
+      "ramOnly": true,
+      "accent": "#f43f5e",
+      "upstream": "https://github.com/juanjiant-bit/JIANT",
+      "fork": "https://github.com/andrewrasta/JIANT/tree/smk37-v10",
+      "docs": "https://github.com/andrewrasta/JIANT/blob/smk37-v10/docs/SMK37.md",
+      "releaseUrl": "https://github.com/andrewrasta/JIANT/releases/tag/V10.8.96-smk37.1",
+      "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
+      "summary": "Latest JIANT BIO Synthetic System: Mitosis boot, round UI (thermal-ball knobs, tube faders, wandering creatures), RADIO ONDA, LIFE FX, WAVE, PADS, GLOBAL ENVELOPE, DJ FILTER, and TRS MIDI OUT (Pro, Elite & MKE-P37).",
+      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA \u2014 requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
+      "controls": {
+        "keys": "37 velocity keys (Rhythmer layout, full key path + sustain pedal)",
+        "pads": "16 velocity RGB pads (KNOB BANK toggles PLAY <-> STEPS)",
+        "faders": "4 faders x 4 banks (LEVEL -> PAN -> REVERB -> DELAY)",
+        "wheels": "Pitch Bend + Mod Wheel + TRS MIDI OUT (3.5mm jack)"
+      },
+      "packages": {
+        "pro": "firmware/jiant-v10-smk37.fwsc",
+        "elite": "firmware/jiant-v10-smk37-elite.fwsc",
+        "mke": "firmware/jiant-v10-smk37-mke.fwsc"
+      },
+      "image": "img/jiant-v10.png"
     },
     {
       "id": "clipper",

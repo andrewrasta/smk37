@@ -265,6 +265,45 @@
   }
   .badge.live { color: var(--ok); border-color: rgba(74,222,128,0.45); background: rgba(74,222,128,0.1); }
   .badge.hw { color: var(--cyan); border-color: rgba(66,245,245,0.45); background: rgba(66,245,245,0.08); }
+  .badge.ram { color: var(--warn); border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.1); }
+  .card-note {
+    font-size: 12.5px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(66, 245, 245, 0.07);
+    border: 1px solid rgba(66, 245, 245, 0.22);
+    color: #d7f6f6;
+  }
+  .card-note.warn {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: #f6e4bc;
+  }
+  details.jiant-cmp {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+  }
+  details.jiant-cmp summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  details.jiant-cmp table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  details.jiant-cmp th, details.jiant-cmp td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  details.jiant-cmp th { color: var(--muted); font-weight: 600; }
   .card p.desc { margin: 0; font-size: 13.5px; color: #d9d1e0; }
   .ctrl-list {
     margin: 0; padding: 10px 12px;
@@ -338,6 +377,23 @@
     <strong>Safety first:</strong> Every port here protects your keyboard's unique factory sectors (<code>0x00000–0x03FFF</code> bootloader, <code>0xC0000–0xC1FFF</code> BTIF &amp; <code>trimdat</code> velocity calibration, <code>0xF4000–0xFDFFF</code> stock resources, and <code>0xFF000–0xFFFFF</code> key_mac) and refuses cross-model flashing. Still, always make a full 1 MiB flash backup first using <a href="https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md" target="_blank" rel="noopener">the backup guide</a>.<br>
     <strong>Tip — unbrickable recovery:</strong> Consider installing <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> (MIT, supports SMK-37 Pro / Elite): it adds a hardware recovery menu (hold <code>SEQ PLAY</code> at power-on), USB download mode (hold <code>SEQ REC</code>), firmware-independent WebMIDI flashing, and an automatic <code>trimdat</code> calibration guard.
   </div>
+
+  <details class="jiant-cmp">
+    <summary>Why are there two JIANT FM builds? (v0.9.18 Full Flash vs V10.8.96 BIO RAM-Only)</summary>
+    <p style="margin:10px 0 0;color:var(--muted)">Because the SMK-37 reserves upper flash for factory calibration (<code>trimdat</code>), BTIF, stock <code>USR</code> resources, and <code>key_mac</code>, it has ~30 KB less free code space than the FM-1. JIANT's newer <code>V10.8.96 BIO</code> only fits on the SMK-37 in RAM-only mode (without flash saving or the song generator), so we offer <strong>both</strong>:</p>
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>JIANT FM v0.9.18 (Full Flash · <code>smk37</code>)</th><th>JIANT FM V10.8.96 BIO (RAM-Only · <code>smk37-v10</code>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>UI &amp; Synth Engines</td><td>Classic <code>v0.9.18</code> UI, 6 tracks, 8 engines</td><td>New <strong>BIO round UI</strong>, Mitosis boot, wandering creatures, RADIO ONDA, LIFE FX</td></tr>
+        <tr><td>Flash Saves (projects / presets / settings)</td><td><strong>Yes</strong> — full A/B flash store + owner tag</td><td><strong>No</strong> — RAM-only (wiped on power-off)</td></tr>
+        <tr><td>Song Generator (<code>GEN</code> / <code>RADIO</code> / <code>TRACK GEN</code>)</td><td><strong>Yes</strong> — full generator included</td><td><strong>No</strong> — cut out (~23 KB didn't fit SMK-37 flash)</td></tr>
+        <tr><td>WebMIDI OTA Switching</td><td><strong>Yes</strong> — switch firmwares over WebMIDI anytime</td><td><strong>No</strong> — requires <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> (<code>SEQ PLAY</code> → MIDI mode) or USB rescue to leave</td></tr>
+        <tr><td>Supported Models</td><td>Pro, Elite &amp; MKE-P37</td><td>Pro, Elite &amp; MKE-P37</td></tr>
+      </tbody>
+    </table>
+  </details>
 
   <div id="progBox" class="progress-box">
     <div class="prog-head">
@@ -535,8 +591,13 @@ function makeCard(fw) {
   const badges = [
     `<span class="badge">${fw.category}</span>`,
     fw.ready ? `<span class="badge live">Ready</span>` : `<span class="badge">Queued</span>`,
-    fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : ""
+    fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : "",
+    fw.ramOnly ? `<span class="badge ram">RAM-Only</span>` : ""
   ].join("");
+
+  const noteHtml = fw.note
+    ? `<div class="card-note${fw.ramOnly ? " warn" : ""}">${fw.note}</div>`
+    : "";
 
   let controlsHtml = "";
   if (fw.controls) {
@@ -570,6 +631,7 @@ function makeCard(fw) {
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">${badges}</div>
       </div>
       <p class="desc">${fw.summary}</p>
+      ${noteHtml}
       ${controlsHtml}
       <div class="card-actions"></div>
     </div>
