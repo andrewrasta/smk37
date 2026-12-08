@@ -116,12 +116,33 @@
   button.btn:hover:not(:disabled) { border-color: var(--cyan); }
   button.btn:active:not(:disabled) { transform: translateY(1px); }
   button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  button.btn.primary {
+  button.btn.primary, a.btn.primary {
     background: linear-gradient(135deg, #2ee6e6, #38bdf8);
     color: #0b1015;
     border-color: transparent;
   }
-  button.btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+  button.btn.primary:hover:not(:disabled), a.btn.primary:hover { filter: brightness(1.08); }
+  a.btn.sim-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: #ffffff;
+    border: 1px solid transparent;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+    transition: transform .08s ease, filter .15s ease, box-shadow .15s ease;
+  }
+  a.btn.sim-btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.45);
+    text-decoration: none;
+  }
+  a.btn.sim-btn:active { transform: translateY(1px); }
 
   /* Safety Banner */
   .safety {
@@ -563,22 +584,21 @@ function makeCard(fw) {
     btn.onclick = () => installFirmware(fw);
     act.appendChild(btn);
 
+    const proUrl = new URL(fw.packages.pro, location.href).href;
+    const smkSim = document.createElement("a");
+    smkSim.className = "btn sim-btn";
+    smkSim.href = `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
+    smkSim.target = "_blank";
+    smkSim.rel = "noopener";
+    smkSim.textContent = "▶ Try in SMK-37 Sim";
+    act.appendChild(smkSim);
+
     const dl = document.createElement("a");
     dl.className = "pill-link";
     dl.href = fw.packages[$model.value];
     dl.download = "";
     dl.textContent = "Download .fwsc";
     act.appendChild(dl);
-
-    const proUrl = new URL(fw.packages.pro, location.href).href;
-    const smkSim = document.createElement("a");
-    smkSim.className = "btn";
-    smkSim.href = `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
-    smkSim.target = "_blank";
-    smkSim.rel = "noopener";
-    smkSim.style.textDecoration = "none";
-    smkSim.textContent = "▶ SMK-37 Sim";
-    act.appendChild(smkSim);
   }
 
   const links = document.createElement("div");
