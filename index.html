@@ -279,6 +279,27 @@
     border-color: rgba(251, 191, 36, 0.3);
     color: #f6e4bc;
   }
+  button.btn.warn-btn {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: var(--warn);
+  }
+  button.btn.warn-btn:hover { background: rgba(251, 191, 36, 0.24); border-color: var(--warn); }
+  dialog.warn-dlg {
+    max-width: 560px;
+    width: calc(100vw - 32px);
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  dialog.warn-dlg::backdrop { background: rgba(8, 6, 10, 0.78); backdrop-filter: blur(4px); }
+  dialog.warn-dlg h3 { margin: 0 0 10px; color: var(--warn); font-size: 19px; }
+  dialog.warn-dlg p, dialog.warn-dlg li { font-size: 13.5px; color: #e2dae8; }
+  dialog.warn-dlg ol { padding-left: 20px; margin: 10px 0 14px; display: grid; gap: 8px; }
+  dialog.warn-dlg .dlg-acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
   details.jiant-cmp {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -423,6 +444,25 @@
   </footer>
 </div>
 
+<dialog id="ramWarnDlg" class="warn-dlg">
+  <h3 id="ramWarnTitle">⚠ RAM-Only Build — Read Before Flashing</h3>
+  <p>This build runs with flash writes disabled (<code>FELUCCA_SMK_FLASH=0</code>) so it fits in the SMK-37's flash slot:</p>
+  <ol>
+    <li><strong>No flash saves:</strong> projects, presets, and settings are lost when you power off.</li>
+    <li><strong>No in-firmware WebMIDI switching:</strong> while this firmware is running, clicking <em>Install</em> in Chrome will fail with <code>FAILED -8</code> because it refuses to write the update loader to flash.</li>
+  </ol>
+  <p><strong>How to leave this firmware and flash another one (2 ways out — you will not brick your unit):</strong></p>
+  <ol>
+    <li><strong>Recommended — with <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> installed first:</strong> power off, hold <code>SEQ PLAY</code> while powering on → choose <strong>MIDI mode</strong> in the recovery menu → click <strong>Install</strong> on any firmware here in Chrome.</li>
+    <li><strong>Without m-bootloader (PC tool):</strong> while the firmware is running, hold <code>OCTAVE-</code> + <code>OCTAVE+</code> for <strong>5 seconds</strong> → it reboots into USB <code>UBOOT</code> download mode (<code>WL82 UBOOT1.00</code>), where you can flash your backup or another firmware using <code>M-Flasher</code> / <code>jl-uboot-tool</code>.</li>
+  </ol>
+  <p style="color:var(--muted);font-size:12.5px">Tip: Want to test it risk-free first? Use <strong>▶ Try in SMK-37 Sim</strong> in your browser, or install <strong>JIANT FM v0.9.18 (Full Flash)</strong> for everyday hardware use with saving &amp; WebMIDI switching.</p>
+  <div class="dlg-acts">
+    <button id="ramWarnClose" class="btn" type="button">Close</button>
+    <button id="ramWarnProceed" class="btn primary" type="button" style="display:none">I understand — Install anyway</button>
+  </div>
+</dialog>
+
 <script type="module">
 import { logicalImage, productOf } from "./js/fm1pkg.js";
 import { Updater } from "./js/fm1ota.js";
@@ -444,6 +484,25 @@ const $readyCount = document.getElementById("readyCount");
 const $soonSection = document.getElementById("soonSection");
 const $soonGrid = document.getElementById("soonGrid");
 const $catFilters = document.getElementById("catFilters");
+const $ramWarnDlg = document.getElementById("ramWarnDlg");
+const $ramWarnTitle = document.getElementById("ramWarnTitle");
+const $ramWarnClose = document.getElementById("ramWarnClose");
+const $ramWarnProceed = document.getElementById("ramWarnProceed");
+let pendingRamFw = null;
+
+function openRamWarn(fw, withProceed) {
+  $ramWarnTitle.textContent = `⚠ ${fw.name} (${fw.version}) — RAM-Only Warning`;
+  pendingRamFw = withProceed ? fw : null;
+  $ramWarnProceed.style.display = withProceed ? "inline-block" : "none";
+  $ramWarnDlg.showModal();
+}
+$ramWarnClose.addEventListener("click", () => { pendingRamFw = null; $ramWarnDlg.close(); });
+$ramWarnProceed.addEventListener("click", () => {
+  const target = pendingRamFw;
+  pendingRamFw = null;
+  $ramWarnDlg.close();
+  if (target) installFirmware(target);
+});
 
 let catalog = null;
 let midiAccess = null;
@@ -644,8 +703,17 @@ function makeCard(fw) {
     btn.type = "button";
     btn.disabled = busy;
     btn.textContent = `Install (${MODEL_NAMES[$model.value]})`;
-    btn.onclick = () => installFirmware(fw);
+    btn.onclick = () => fw.ramOnly ? openRamWarn(fw, true) : installFirmware(fw);
     act.appendChild(btn);
+
+    if (fw.ramOnly) {
+      const warnBtn = document.createElement("button");
+      warnBtn.className = "btn warn-btn";
+      warnBtn.type = "button";
+      warnBtn.textContent = "⚠ RAM-Only Info";
+      warnBtn.onclick = () => openRamWarn(fw, false);
+      act.appendChild(warnBtn);
+    }
 
     const proUrl = new URL(fw.packages.pro, location.href).href;
     const smkSim = document.createElement("a");
