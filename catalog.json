@@ -668,7 +668,7 @@
       "category": "groovebox",
       "accent": "#ec4899",
       "ready": true,
-      "testedOnHardware": false,
+      "testedOnHardware": true,
       "image": "./img/spampy.png",
       "upstream": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949",
       "fork": "https://github.com/andrewrasta/SPAMPY-0.0-r949",
