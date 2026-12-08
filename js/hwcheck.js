@@ -7,7 +7,7 @@
 
 import { Package, productOf } from "./fm1pkg.js";
 
-const FWSC_MAX_BYTES = 705000;
+const FWSC_MAX_BYTES = 800000;
 const SRAM_BASE = 0x01C00000;
 const SRAM_TOP = 0x01C80000;
 const EMU_BASE = "https://andrewrasta.github.io/fm1-emu/smk37/";

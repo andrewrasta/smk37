@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 # SMK-37 hardware constants (JieLi AC791N / pi32v2)
-FWSC_MAX_BYTES     = 705000          # Stock V15 .fwsc is 699,956 B; normal SMK-37 .fwsc is ~651 KiB
+FWSC_MAX_BYTES     = 800000          # Normal SMK-37 .fwsc is ~651 KiB; resource-carrying fm1-base pkgs (e.g. LOOM-8 v0.25) are ~748 KiB
 SRAM_BASE          = 0x01C00000
 SRAM_TOP           = 0x01C80000      # 512 KiB internal SRAM
 MIN_STACK_HEADROOM = 8 * 1024        # Warn if < 8 KiB left between _end and SRAM_TOP

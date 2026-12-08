@@ -95,7 +95,7 @@
     {
       "id": "loom",
       "name": "LOOM-8",
-      "version": "0.14",
+      "version": "0.25",
       "category": "groovebox",
       "ready": true,
       "accent": "#a855f7",
@@ -104,7 +104,7 @@
       "releaseTag": "v0.14-smk37.1",
       "fork": "https://github.com/andrewrasta/fm1-loom",
       "docs": "https://github.com/andrewrasta/fm1-loom/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.14-smk37.1",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.25-smk37.1",
       "packages": {
         "pro": "firmware/loom-smk37.fwsc",
         "elite": "firmware/loom-smk37-elite.fwsc",
@@ -643,7 +643,7 @@
       "category": "synth",
       "accent": "#6366f1",
       "ready": true,
-      "testedOnHardware": false,
+      "testedOnHardware": true,
       "image": "./img/fm1chord.png",
       "upstream": "https://github.com/math0ne/fm1-chord",
       "fork": "https://github.com/andrewrasta/fm1-chord",
@@ -684,6 +684,31 @@
         "pro": "./firmware/spampy-smk37.fwsc",
         "elite": "./firmware/spampy-smk37-elite.fwsc",
         "mke": "./firmware/spampy-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "h1",
+      "name": "handy-1 (h1)",
+      "version": "0.4.0",
+      "category": "synth",
+      "accent": "#38bdf8",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/h1.png",
+      "upstream": "https://github.com/jakehandy/h1",
+      "fork": "https://github.com/andrewrasta/h1",
+      "releaseUrl": "https://github.com/andrewrasta/h1/releases/tag/v0.4.0-smk37.1",
+      "summary": "Sixteen full-screen animated instruments by @jakehandy — each a playable visual scene with dual-core DSP, loop recorder, step sequencer, arpeggiator, and metronome.",
+      "controls": {
+        "keys": "27-key expressive instrument & looper keyboard",
+        "pads": "16 RGB pads mirror active & step LEDs",
+        "faders": "Fader 4 & Knob K1 control Master Volume",
+        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+      },
+      "packages": {
+        "pro": "./firmware/h1-smk37.fwsc",
+        "elite": "./firmware/h1-smk37-elite.fwsc",
+        "mke": "./firmware/h1-smk37-mke.fwsc"
       }
     }
   ]
