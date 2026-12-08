@@ -194,6 +194,13 @@ def scan_c_sources(repo_dir: Path):
                 arr_bytes = elem_sz * int(m.group(3))
                 if arr_bytes >= 4096:
                     issues.append(("WARN", f"{rel}:{line_no}: large stack array `{m.group(2)}[{m.group(3)}]` ({arr_bytes:,} B) — stack overflow risk on AC791N"))
+
+        # 3. For Felucca/SLOOP unity files, ensure BOARD_SMK37 includes smk_input.h (not FM-1 595 matrix fm1_input.h!)
+        if cf.name == "felucca.c":
+            if '#include "fm1_input.h"' in text and '#include "smk_input.h"' not in text:
+                issues.append(("ERROR", f"{rel}: includes FM-1 fm1_input.h without smk_input.h — FM-1 595 matrix pins collide with SMK-37 LCD and freeze boot!"))
+            if re.search(r'(?m)^#include\s+"fm1_adc\.h"', text) and not re.search(r'#if\s+!BOARD_SMK37\s*\n\s*#include\s+"fm1_adc\.h"', text):
+                issues.append(("ERROR", f"{rel}: includes FM-1 fm1_adc.h without #if !BOARD_SMK37 guard — collides with SMK-37 SARADC!"))
     return issues, cast_targets
 
 
