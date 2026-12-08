@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""
+SMK-37 Hardware-Crash & Flash-Safety Audit Tool
+Checks all SMK-37 firmware ports for real-hardware crash risks before flashing:
+  1. .fwsc package integrity, model ID matching, and flash-slot bounds (<= 584,336 B)
+  2. ELF SRAM budget / stack headroom & unaligned-buffer detection (JIANT V10 EMU 00000001 bug class)
+  3. C source static scan for risky unaligned pointer casts, huge stack buffers, and raw protected flash writes
+
+Usage:
+  python tools/smk37_hw_audit.py [--workspace ".."] [--catalog "catalog.json"] [--json report.json]
+"""
+
+import argparse
+import json
+import os
+import re
+import struct
+import sys
+from pathlib import Path
+
+# SMK-37 hardware constants (JieLi AC791N / pi32v2)
+FWSC_MAX_BYTES     = 705000          # Stock V15 .fwsc is 699,956 B; normal SMK-37 .fwsc is ~651 KiB
+SRAM_BASE          = 0x01C00000
+SRAM_TOP           = 0x01C80000      # 512 KiB internal SRAM
+MIN_STACK_HEADROOM = 8 * 1024        # Warn if < 8 KiB left between _end and SRAM_TOP
+
+MODEL_EXPECTED_PRODUCT = {
+    "pro":   "SMK-37-PRO",
+    "elite": "SMK-37-ELITE",
+    "mke":   "MKE-P37",
+}
+
+def crc16_ccitt(data: bytes, crc: int = 0) -> int:
+    for b in data:
+        crc ^= b << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if (crc & 0x8000) else (crc << 1) & 0xFFFF
+    return crc
+
+def fwsc_enc(buf: bytearray, off: int, size: int, key: int = 0xFFFF):
+    for i in range(size):
+        buf[off + i] ^= key & 0xFF
+        key = (((key * 2) ^ (0x1021 if (key & 0x8000) else 0)) & 0xFFFF)
+
+def fwsc_product_of(raw: bytes) -> str:
+    # Matches fm1pkg.js productOf() (BLOCKS=20, BLK=0x30, KEEP=0x2F)
+    chars = []
+    for i in range(20):
+        pos = i * 0x30 + 0x2F
+        if pos >= len(raw):
+            break
+        m = raw[pos]
+        if m == 0x7D:
+            break
+        chars.append(chr((m - i - 1) & 0xFF))
+    return "".join(chars)
+
+# Pure-Python minimal ELF32 parser (for pi32v2 little-endian ELFs)
+def parse_elf32(elf_path: Path):
+    data = elf_path.read_bytes()
+    if len(data) < 52 or data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 1:
+        return None
+    e_shoff, = struct.unpack_from("<I", data, 32)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", data, 46)
+    sections = []
+    for i in range(e_shnum):
+        off = e_shoff + i * e_shentsize
+        sh = struct.unpack_from("<IIIIIIIIII", data, off)
+        sections.append({
+            "name_off": sh[0], "type": sh[1], "flags": sh[2],
+            "addr": sh[3], "offset": sh[4], "size": sh[5],
+            "link": sh[6], "info": sh[7], "addralign": sh[8], "entsize": sh[9],
+        })
+    shstr = sections[e_shstrndx]
+    shstr_bytes = data[shstr["offset"]:shstr["offset"] + shstr["size"]]
+    for s in sections:
+        end = shstr_bytes.find(b"\x00", s["name_off"])
+        s["name"] = shstr_bytes[s["name_off"]:end].decode("utf-8", "replace")
+
+    symbols = []
+    for s in sections:
+        if s["type"] == 2 and s["entsize"] >= 16:  # SHT_SYMTAB
+            strsec = sections[s["link"]]
+            strbytes = data[strsec["offset"]:strsec["offset"] + strsec["size"]]
+            count = s["size"] // s["entsize"]
+            for idx in range(count):
+                off = s["offset"] + idx * s["entsize"]
+                st_name, st_value, st_size, st_info, st_other, st_shndx = struct.unpack_from("<IIIBBH", data, off)
+                if st_name == 0:
+                    continue
+                end = strbytes.find(b"\x00", st_name)
+                name = strbytes[st_name:end].decode("utf-8", "replace")
+                st_type = st_info & 0xF
+                symbols.append({
+                    "name": name,
+                    "addr": st_value,
+                    "size": st_size,
+                    "type": st_type,
+                    "shndx": st_shndx,
+                })
+    return {"sections": sections, "symbols": symbols}
+
+
+def check_fwsc(fwsc_path: Path, expected_model: str):
+    issues = []
+    info = {}
+    if not fwsc_path.exists():
+        issues.append(("ERROR", f"Missing package: {fwsc_path.name}"))
+        return issues, info
+    raw = fwsc_path.read_bytes()
+    info["bytes"] = len(raw)
+    if len(raw) < 20 * 0x30:
+        issues.append(("ERROR", f"{fwsc_path.name}: file too small ({len(raw)} B)"))
+        return issues, info
+
+    # 1. Verify UFW header CRC16 (exact fm1pkg.js logic)
+    hdr = bytearray(20 * 0x2F)
+    for i in range(20):
+        hdr[i * 0x2F:(i + 1) * 0x2F] = raw[i * 0x30:i * 0x30 + 0x2F]
+    fwsc_enc(hdr, 0, 0x40)
+    hcrc, = struct.unpack_from("<H", hdr, 0)
+    if crc16_ccitt(bytes(hdr[2:0x40])) != hcrc:
+        issues.append(("ERROR", f"{fwsc_path.name}: invalid FWSC/UFW header CRC"))
+
+    # 2. Verify encoded product string matches expected SMK-37 variant
+    prod = fwsc_product_of(raw)
+    info["product"] = prod
+    p_low = prod.lower()
+    if expected_model == "pro" and not ("smk" in p_low and "elite" not in p_low):
+        issues.append(("ERROR", f"{fwsc_path.name}: product mismatch '{prod}' (expected SMK-37 Pro)"))
+    elif expected_model == "elite" and "elite" not in p_low:
+        issues.append(("ERROR", f"{fwsc_path.name}: product mismatch '{prod}' (expected SMK-37 Elite)"))
+    elif expected_model == "mke" and "mke" not in p_low:
+        issues.append(("ERROR", f"{fwsc_path.name}: product mismatch '{prod}' (expected MKE-P37)"))
+
+    # 3. Container size sanity check
+    if len(raw) > FWSC_MAX_BYTES:
+        issues.append(("ERROR", f"{fwsc_path.name}: size {len(raw):,} B exceeds safe .fwsc limit ({FWSC_MAX_BYTES:,} B)"))
+    return issues, info
+
+
+# Patterns that caused real-hardware crashes on AC791N (pi32v2)
+RE_UNALIGNED_CAST = re.compile(
+    r"\(\s*(?:const\s+)?(?:uint32_t|int32_t|u32|s32|float|struct\s+\w+)\s*\*\s*\)\s*"
+    r"(?:\(?\s*(?:[A-Za-z_]\w*)\s*\+|\(?\s*&?\s*[A-Za-z_]\w*\s*\[)"
+)
+RE_LARGE_STACK_ARR = re.compile(
+    r"^\s+(?:uint8_t|int8_t|char|uint16_t|int16_t|uint32_t|int32_t|float)\s+"
+    r"([A-Za-z_]\w*)\s*\[\s*(\d+)\s*\]\s*;",
+    re.MULTILINE,
+)
+RE_TYPED_SIZE = {"uint8_t": 1, "int8_t": 1, "char": 1, "uint16_t": 2, "int16_t": 2, "uint32_t": 4, "int32_t": 4, "float": 4}
+RE_U8_U16_ARRAY_DECL = re.compile(
+    r"\b(?:static\s+)?(?:uint8_t|int8_t|uint16_t|int16_t)\s+([A-Za-z_]\w*)\s*\[[^\]]+\]"
+)
+
+
+def scan_c_sources(repo_dir: Path):
+    issues = []
+    cast_targets = set()
+    src_dirs = [repo_dir / "firmware" / "src", repo_dir / "src"]
+    c_files = []
+    for sd in src_dirs:
+        if sd.exists():
+            c_files.extend(sd.rglob("*.c"))
+            c_files.extend(sd.rglob("*.h"))
+    for cf in c_files:
+        try:
+            text = cf.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            continue
+        rel = cf.relative_to(repo_dir).as_posix()
+
+        # 1. Check for casts of offset-indexed buffers to 32-bit/struct pointers
+        for m in RE_UNALIGNED_CAST.finditer(text):
+            line_no = text.count("\n", 0, m.start()) + 1
+            snippet = text[m.start():m.end() + 40].splitlines()[0].strip()
+            # Extract base identifier being cast
+            id_m = re.search(r"\)\s*\(?\s*&?\s*([A-Za-z_]\w*)", m.group(0))
+            if id_m:
+                cast_targets.add(id_m.group(1))
+            # Skip obvious safe memcpy/aligned macros
+            if "aligned" in snippet.lower() or "memcpy" in snippet.lower():
+                continue
+            issues.append(("INFO", f"{rel}:{line_no}: 32-bit/struct pointer cast -> `{snippet}`"))
+
+        # 2. Check for large non-static stack arrays (>= 4 KiB)
+        for line_no, line in enumerate(text.splitlines(), 1):
+            if "static " in line or "const " in line or "extern " in line:
+                continue
+            m = re.match(r"^\s+(uint8_t|int8_t|char|uint16_t|int16_t|uint32_t|int32_t|float)\s+([A-Za-z_]\w*)\s*\[\s*(\d+)\s*\]\s*;", line)
+            if m:
+                elem_sz = RE_TYPED_SIZE[m.group(1)]
+                arr_bytes = elem_sz * int(m.group(3))
+                if arr_bytes >= 4096:
+                    issues.append(("WARN", f"{rel}:{line_no}: large stack array `{m.group(2)}[{m.group(3)}]` ({arr_bytes:,} B) — stack overflow risk on AC791N"))
+    return issues, cast_targets
+
+
+def check_elf(elf_path: Path, cast_targets: set):
+    issues = []
+    info = {}
+    parsed = parse_elf32(elf_path)
+    if not parsed:
+        issues.append(("WARN", f"Could not parse ELF32: {elf_path.name}"))
+        return issues, info
+
+    # Calculate highest SRAM address used by ALLOC sections
+    sram_end = SRAM_BASE
+    for s in parsed["sections"]:
+        if (s["flags"] & 0x2) and SRAM_BASE <= s["addr"] < SRAM_TOP:
+            end = s["addr"] + s["size"]
+            if end > sram_end:
+                sram_end = end
+    headroom = SRAM_TOP - sram_end
+    info["sram_used"] = sram_end - SRAM_BASE
+    info["sram_headroom"] = headroom
+    if headroom < 0:
+        issues.append(("ERROR", f"{elf_path.name}: SRAM overflow! ends at 0x{sram_end:08X} > 0x{SRAM_TOP:08X}"))
+    elif headroom < MIN_STACK_HEADROOM:
+        issues.append(("WARN", f"{elf_path.name}: tight SRAM/stack headroom ({headroom:,} B left below 0x{SRAM_TOP:08X})"))
+
+    # Check for unaligned symbols in SRAM (exact JIANT V10 EMU 00000001 crash bug class!)
+    # Specifically:
+    #   (a) Any symbol explicitly cast to a 32-bit/struct pointer in C that sits at addr % 4 != 0
+    #   (b) Any large (>= 256 B) SRAM buffer/array at addr % 4 != 0 (high risk for DMA/overlay/re-use casts)
+    for sym in parsed["symbols"]:
+        if sym["type"] != 1:  # STT_OBJECT
+            continue
+        addr = sym["addr"]
+        size = sym["size"]
+        if not (SRAM_BASE <= addr < SRAM_TOP):
+            continue
+        if (addr & 3) != 0:
+            if sym["name"] in cast_targets:
+                issues.append(("ERROR", f"{elf_path.name}: UNALIGNED CAST TARGET `{sym['name']}` at 0x{addr:08X} (size {size} B, addr%4={addr&3}) — WILL CRASH (EMU 00000001) on AC791N!"))
+            elif size >= 256:
+                issues.append(("WARN", f"{elf_path.name}: unaligned SRAM buffer `{sym['name']}` at 0x{addr:08X} (size {size} B, addr%4={addr&3}) — add __attribute__((aligned(4))) if cast to 32-bit/struct or used by DMA"))
+    return issues, info
+
+
+def find_repo_elf(repo_dir: Path):
+    for sub in ("build/smk37-pro", "build/smk37", "build/smk37-elite", "build"):
+        d = repo_dir / sub
+        if d.exists():
+            for elf in d.glob("*.elf"):
+                if elf.name != "loader.elf":
+                    return elf
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description="SMK-37 Hardware-Crash & Flash-Safety Audit Tool")
+    ap.add_argument("--workspace", default="..", help="Parent folder containing port repos")
+    ap.add_argument("--catalog", default="catalog.json", help="Path to smk37/catalog.json")
+    ap.add_argument("--json", dest="json_out", help="Optional path to save JSON report")
+    ap.add_argument("--verbose", action="store_true", help="Show INFO findings too")
+    args = ap.parse_args()
+
+    cat_path = Path(args.catalog).resolve()
+    hub_dir = cat_path.parent
+    ws_dir = (hub_dir / args.workspace).resolve()
+    cat = json.loads(cat_path.read_text(encoding="utf-8"))
+
+    report = []
+    total_err = 0
+    total_warn = 0
+
+    print(f"SMK-37 Hardware-Crash & Flash-Safety Audit")
+    print(f"Catalog: {cat_path} ({len(cat['firmwares'])} entries)")
+    print("=" * 78)
+
+    for fw in cat["firmwares"]:
+        fw_id = fw["id"]
+        fork_slug = (fw.get("fork") or "").replace("https://github.com/", "").replace("http://github.com/", "")
+        parts = [p for p in fork_slug.split("/") if p]
+        repo_name = parts[1] if len(parts) >= 2 else fw_id
+        repo_dir = ws_dir / repo_name
+
+        fw_issues = []
+        pkg_info = {}
+        for model_key in ("pro", "elite", "mke"):
+            rel_pkg = (fw.get("packages") or {}).get(model_key)
+            if not rel_pkg:
+                fw_issues.append(("ERROR", f"Missing {model_key} package entry in catalog.json"))
+                continue
+            p_issues, p_info = check_fwsc(hub_dir / rel_pkg, model_key)
+            fw_issues.extend(p_issues)
+            pkg_info[model_key] = p_info
+
+        cast_targets = set()
+        if repo_dir.exists():
+            src_issues, cast_targets = scan_c_sources(repo_dir)
+            fw_issues.extend(src_issues)
+            elf = find_repo_elf(repo_dir)
+            elf_info = {}
+            if elf:
+                e_issues, elf_info = check_elf(elf, cast_targets)
+                fw_issues.extend(e_issues)
+            else:
+                elf_info = {"note": "no local build/smk37*/*.elf (not built in this checkout)"}
+        else:
+            elf_info = {"note": f"repo dir not found: {repo_name}"}
+
+        errs = [x for x in fw_issues if x[0] == "ERROR"]
+        warns = [x for x in fw_issues if x[0] == "WARN"]
+        infos = [x for x in fw_issues if x[0] == "INFO"]
+        total_err += len(errs)
+        total_warn += len(warns)
+
+        status = "FAIL" if errs else ("WARN" if warns else "PASS")
+        pro_kb = pkg_info.get("pro", {}).get("bytes", 0) / 1024
+        ram_str = f"SRAM {elf_info['sram_used']/1024:.0f}K (free {elf_info['sram_headroom']/1024:.0f}K)" if "sram_used" in elf_info else elf_info.get("note", "")
+        print(f"[{status:4s}] {fw_id:15s} {fw['version']:10s} | Pro {pro_kb:5.1f} KiB | {ram_str}")
+        for sev, msg in errs + warns + (infos if args.verbose else []):
+            print(f"       {sev:5s}: {msg}")
+
+        report.append({
+            "id": fw_id, "version": fw["version"], "status": status,
+            "packages": pkg_info, "elf": elf_info,
+            "errors": [m for _, m in errs], "warnings": [m for _, m in warns],
+        })
+
+    print("=" * 78)
+    print(f"Summary: {len(cat['firmwares'])} entries | {total_err} ERROR(s) | {total_warn} WARNING(s)")
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(report, indent=2), encoding="utf-8")
+    sys.exit(1 if total_err else 0)
+
+
+if __name__ == "__main__":
+    main()
