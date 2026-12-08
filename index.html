@@ -583,7 +583,6 @@ function makeCard(fw) {
 
   const links = document.createElement("div");
   links.className = "card-links";
-  if (fw.simulator) links.innerHTML += `<a href="${fw.simulator}" target="_blank" rel="noopener">FM-1 Sim</a>`;
   if (fw.editor) links.innerHTML += `<a href="${fw.editor}" target="_blank" rel="noopener">Web Editor</a>`;
   if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
   if (fw.fork) links.innerHTML += `<a href="${fw.fork}" target="_blank" rel="noopener">Port Repo</a>`;

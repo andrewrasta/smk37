@@ -1,502 +1,484 @@
-{
-  "hub": {
-    "title": "SMK-37 Firmware Hub",
-    "author": "Andrew Rasta (andrewrasta)",
-    "repo": "https://github.com/andrewrasta/smk37",
-    "updated": "2026-12-08"
-  },
-  "firmwares": [
-    {
-      "id": "jiant",
-      "name": "JIANT FM",
-      "version": "v0.9.18",
-      "releaseTag": "v0.9.18-smk37.1",
-      "category": "groovebox",
-      "ready": true,
-      "testedOnHardware": true,
-      "accent": "#ec6e50",
-      "upstream": "https://github.com/juanjiant-bit/JIANT",
-      "fork": "https://github.com/andrewrasta/JIANT",
-      "docs": "https://github.com/andrewrasta/JIANT/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/JIANT/releases/tag/v0.9.18-smk37.1",
-      "summary": "Bio-synthetic 6-track groovebox: living thermal-color creatures, 8 synth/drum engines (DRUM-X, VOICE, ANIMAL, LOFI, ANALOG, FM6, WHEEL, PHASE), 64-step piano roll, RATCH x1-x8, Tape Stop & punch-in FX, MIDI Learn.",
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range / DRUM-X)",
-        "pads": "16 velocity RGB pads in screen-palette colors (step grid, layers & play)",
-        "faders": "4 faders x 4 banks w/ soft takeover (Track levels, Macros/Filter, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "packages": {
-        "pro": "firmware/jiant-smk37.fwsc",
-        "elite": "firmware/jiant-smk37-elite.fwsc",
-        "mke": "firmware/jiant-smk37-mke.fwsc"
-      },
-      "image": "img/jiant.png",
-      "simulator": "https://play.thefirmwarehub.com/?fw=jiant",
-      "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/"
-    },
-    {
-      "id": "clipper",
-      "name": "Clipper",
-      "version": "1.1",
-      "category": "groovebox",
-      "ready": true,
-      "accent": "#f59e0b",
-      "upstream": "https://github.com/isod89/clipper-fm1",
-      "summary": "4-track clip-launching groovebox built on SLOOP with scenes, live performance remixing, and outer-key drums.",
-      "releaseTag": "v1.1-smk37.1",
-      "fork": "https://github.com/andrewrasta/clipper-fm1",
-      "docs": "https://github.com/andrewrasta/clipper-fm1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/clipper-fm1/releases/tag/v1.1-smk37.1",
-      "packages": {
-        "pro": "firmware/clipper-smk37.fwsc",
-        "elite": "firmware/clipper-smk37-elite.fwsc",
-        "mke": "firmware/clipper-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/clipper.png",
-      "simulator": "https://play.thefirmwarehub.com/?fw=clipper",
-      "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/"
-    },
-    {
-      "id": "loom",
-      "name": "LOOM-8",
-      "version": "0.14",
-      "category": "groovebox",
-      "ready": true,
-      "accent": "#a855f7",
-      "upstream": "https://github.com/charlesvestal/fm1-loom",
-      "summary": "8-track polymetric groovebox and synthesizer workstation with scenes and expressive pad control.",
-      "releaseTag": "v0.14-smk37.1",
-      "fork": "https://github.com/andrewrasta/fm1-loom",
-      "docs": "https://github.com/andrewrasta/fm1-loom/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.14-smk37.1",
-      "packages": {
-        "pro": "firmware/loom-smk37.fwsc",
-        "elite": "firmware/loom-smk37-elite.fwsc",
-        "mke": "firmware/loom-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/loom.png",
-      "simulator": "https://charlesvestal.github.io/fm1-loom/emu/"
-    },
-    {
-      "id": "grimm",
-      "name": "GR!MM",
-      "version": "2.0",
-      "category": "synth",
-      "ready": true,
-      "accent": "#ef4444",
-      "upstream": "https://github.com/GRiMMBIENT/grimm",
-      "summary": "Dark ambient, drone, and experimental multi-engine synth with rich FX and visual themes.",
-      "releaseTag": "v2.0-smk37.1",
-      "packages": {
-        "pro": "firmware/grimm-smk37.fwsc",
-        "elite": "firmware/grimm-smk37-elite.fwsc",
-        "mke": "firmware/grimm-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/grimm.png",
-      "fork": "https://github.com/andrewrasta/grimm",
-      "docs": "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v2.0-smk37.1",
-      "simulator": "https://grimmbient.github.io/grimm/",
-      "editor": "https://grimmbient.github.io/grimm/editor.html"
-    },
-    {
-      "id": "hortator",
-      "name": "Hortator",
-      "version": "0.26",
-      "category": "drums",
-      "ready": true,
-      "accent": "#22c55e",
-      "upstream": "https://github.com/DeadActive/hortator",
-      "summary": "8-track drum machine and step sequencer with per-track fader mixing and 16-pad triggers.",
-      "releaseTag": "v0.26-smk37.1",
-      "fork": "https://github.com/andrewrasta/hortator",
-      "docs": "https://github.com/andrewrasta/hortator/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/hortator/releases/tag/v0.26-smk37.1",
-      "packages": {
-        "pro": "firmware/hortator-smk37.fwsc",
-        "elite": "firmware/hortator-smk37-elite.fwsc",
-        "mke": "firmware/hortator-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/hortator.png",
-      "simulator": "https://deadactive.github.io/hortator/"
-    },
-    {
-      "id": "sloopdx",
-      "name": "sloopDX",
-      "version": "4.0",
-      "category": "groovebox",
-      "ready": true,
-      "accent": "#38bdf8",
-      "upstream": "https://github.com/zvenson/dxsloop",
-      "summary": "SLOOP fork supercharged with expanded DX7 FM6 banks, live mixer, and performance FX.",
-      "releaseTag": "v4.0-smk37.1",
-      "fork": "https://github.com/andrewrasta/dxsloop",
-      "docs": "https://github.com/andrewrasta/dxsloop/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/dxsloop/releases/tag/v4.0-smk37.1",
-      "packages": {
-        "pro": "firmware/sloopdx-smk37.fwsc",
-        "elite": "firmware/sloopdx-smk37-elite.fwsc",
-        "mke": "firmware/sloopdx-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/sloopdx.png",
-      "simulator": "https://play.thefirmwarehub.com/?fw=dxsloop",
-      "editor": "https://dx7.designburgapps.com/webapp/editor/"
-    },
-    {
-      "id": "hyp1",
-      "name": "HYP-1",
-      "version": "1.5",
-      "category": "synth",
-      "ready": true,
-      "accent": "#ec4899",
-      "upstream": "https://github.com/RustyPawz/fm1-HYP1",
-      "summary": "Hyper-expressive polysynth and sound-design workstation with deep modulation.",
-      "releaseTag": "v1.5-smk37.1",
-      "packages": {
-        "pro": "firmware/hyp1-smk37.fwsc",
-        "elite": "firmware/hyp1-smk37-elite.fwsc",
-        "mke": "firmware/hyp1-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/hyp1.png",
-      "fork": "https://github.com/andrewrasta/fm1-HYP1",
-      "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1",
-      "simulator": "https://rustypawz.github.io/fm1-HYP1/emu/"
-    },
-    {
-      "id": "fm106",
-      "name": "FM-106",
-      "version": "beta",
-      "category": "synth",
-      "ready": true,
-      "accent": "#06b6d4",
-      "upstream": "https://github.com/patttf/fm-106",
-      "summary": "Juno-106 inspired analog-style polysynth with lush chorus, sub-oscillator, and fader control.",
-      "releaseTag": "v0.7-smk37.1",
-      "packages": {
-        "pro": "firmware/fm-106-smk37.fwsc",
-        "elite": "firmware/fm-106-smk37-elite.fwsc",
-        "mke": "firmware/fm-106-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/fm106.png",
-      "fork": "https://github.com/andrewrasta/fm-106",
-      "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v0.7-smk37.1",
-      "simulator": "https://patttf.github.io/fm-106/emu/"
-    },
-    {
-      "id": "golana",
-      "name": "Golana",
-      "version": "1.2",
-      "category": "synth",
-      "ready": true,
-      "accent": "#eab308",
-      "upstream": "https://github.com/Gadlele/Golana",
-      "summary": "Polysynth and arpeggiator built on Felucca with 24 factory programs and hands-on filter controls.",
-      "releaseTag": "v1.2-smk37.1",
-      "packages": {
-        "pro": "firmware/golana-smk37.fwsc",
-        "elite": "firmware/golana-smk37-elite.fwsc",
-        "mke": "firmware/golana-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/golana.png",
-      "fork": "https://github.com/andrewrasta/Golana",
-      "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.2-smk37.1",
-      "simulator": "https://gadlele.github.io/Golana/try/"
-    },
-    {
-      "id": "fimba",
-      "name": "FiMba-1",
-      "version": "0.6",
-      "category": "synth",
-      "ready": true,
-      "accent": "#10b981",
-      "upstream": "https://github.com/jadamsowers/fm1-fimba",
-      "summary": "Physical-modeled kalimba and acoustic percussion synthesizer with plate reverb.",
-      "releaseTag": "v0.6-smk37.1",
-      "packages": {
-        "pro": "firmware/fimba-smk37.fwsc",
-        "elite": "firmware/fimba-smk37-elite.fwsc",
-        "mke": "firmware/fimba-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/fimba.png",
-      "fork": "https://github.com/andrewrasta/fm1-fimba",
-      "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1",
-      "simulator": "https://jadamsowers.github.io/fm1-fimba/"
-    },
-    {
-      "id": "cs1",
-      "name": "CS-1",
-      "version": "0.3.4",
-      "category": "synth",
-      "ready": true,
-      "accent": "#f97316",
-      "upstream": "https://github.com/twochannels/CS-1",
-      "summary": "Yamaha CS-series inspired dual-layer analog-style polysynth with smart sound randomizer.",
-      "releaseTag": "v0.3.4-smk37.1",
-      "packages": {
-        "pro": "firmware/cs-1-smk37.fwsc",
-        "elite": "firmware/cs-1-smk37-elite.fwsc",
-        "mke": "firmware/cs-1-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/cs1.png",
-      "fork": "https://github.com/andrewrasta/CS-1",
-      "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1",
-      "simulator": "https://twochannels.github.io/CS-1/emu/"
-    },
-    {
-      "id": "jangada",
-      "name": "Jangada",
-      "version": "1.0.1",
-      "category": "groovebox",
-      "ready": true,
-      "accent": "#14b8a6",
-      "upstream": "https://github.com/zednaked/jangada",
-      "summary": "Felucca-based multi-track groovebox with streamlined workflow and Brazilian-inspired studio tools.",
-      "releaseTag": "v1.0.1-smk37.1",
-      "fork": "https://github.com/andrewrasta/jangada",
-      "docs": "https://github.com/andrewrasta/jangada/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/jangada/releases/tag/v1.0.1-smk37.1",
-      "packages": {
-        "pro": "firmware/jangada-smk37.fwsc",
-        "elite": "firmware/jangada-smk37-elite.fwsc",
-        "mke": "firmware/jangada-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/jangada.png",
-      "simulator": "https://zednaked.github.io/jangada/webapp/studio/",
-      "editor": "https://zednaked.github.io/jangada/webapp/editor/"
-    },
-    {
-      "id": "tribe",
-      "name": "TRIBE",
-      "version": "0.3-beta",
-      "category": "drums",
-      "ready": true,
-      "accent": "#e11d48",
-      "upstream": "https://github.com/apiel/fm1-tribe",
-      "summary": "Electribe-style groovebox and drum synthesizer with 16-step pad sequencing.",
-      "releaseTag": "v0.3-smk37.1",
-      "fork": "https://github.com/andrewrasta/fm1-tribe",
-      "docs": "https://github.com/andrewrasta/fm1-tribe/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-tribe/releases/tag/v0.3-smk37.1",
-      "packages": {
-        "pro": "firmware/tribe-smk37.fwsc",
-        "elite": "firmware/tribe-smk37-elite.fwsc",
-        "mke": "firmware/tribe-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/tribe.png",
-      "simulator": "https://apiel.github.io/fm1-tribe/#emulator"
-    },
-    {
-      "id": "x0x-rmx",
-      "name": "X0X-RMX",
-      "version": "1.1.0",
-      "category": "drums",
-      "ready": true,
-      "accent": "#fb7185",
-      "upstream": "https://github.com/Mr-Roboto/fm1-x0x-rmx",
-      "summary": "Remixed X0X classic drum & bassline machine with expanded patterns and pad triggers.",
-      "releaseTag": "v1.1.0-smk37.1",
-      "fork": "https://github.com/andrewrasta/fm1-x0x-rmx",
-      "docs": "https://github.com/andrewrasta/fm1-x0x-rmx/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-x0x-rmx/releases/tag/v1.1.0-smk37.1",
-      "packages": {
-        "pro": "firmware/x0x-rmx-smk37.fwsc",
-        "elite": "firmware/x0x-rmx-smk37-elite.fwsc",
-        "mke": "firmware/x0x-rmx-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/x0x-rmx.png",
-      "simulator": "https://mr-roboto.github.io/fm1-x0x-rmx/emu/"
-    },
-    {
-      "id": "lcd4",
-      "name": "LCD-4",
-      "version": "0.1.2",
-      "category": "looper",
-      "ready": true,
-      "accent": "#60a5fa",
-      "upstream": "https://github.com/devrvega/LCD-4",
-      "summary": "4-track cassette-style looper and experimental tape machine.",
-      "releaseTag": "v0.1.2-smk37.1",
-      "fork": "https://github.com/andrewrasta/LCD-4",
-      "docs": "https://github.com/andrewrasta/LCD-4/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/LCD-4/releases/tag/v0.1.2-smk37.1",
-      "packages": {
-        "pro": "firmware/lcd4-smk37.fwsc",
-        "elite": "firmware/lcd4-smk37-elite.fwsc",
-        "mke": "firmware/lcd4-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/lcd4.png",
-      "simulator": "https://devrvega.github.io/LCD-4/emu/"
-    },
-    {
-      "id": "pigeon",
-      "name": "PIGEON",
-      "version": "0.5.0",
-      "category": "groovebox",
-      "ready": true,
-      "accent": "#94a3b8",
-      "upstream": "https://github.com/TheShrimpBlimp/pigeon",
-      "summary": "Compact multi-engine groovebox with custom sequencing and effects.",
-      "releaseTag": "v0.5.0-smk37.1",
-      "packages": {
-        "pro": "firmware/pigeon-smk37.fwsc",
-        "elite": "firmware/pigeon-smk37-elite.fwsc",
-        "mke": "firmware/pigeon-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/pigeon.png",
-      "fork": "https://github.com/andrewrasta/pigeon",
-      "docs": "https://github.com/andrewrasta/pigeon/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1",
-      "simulator": "https://theshrimpblimp.com/pigeon/webapp/emu/"
-    },
-    {
-      "id": "opn1",
-      "name": "OPN-1",
-      "version": "2.0.0",
-      "category": "chiptune",
-      "ready": true,
-      "accent": "#3b82f6",
-      "upstream": "https://github.com/putchdev/opn-1",
-      "summary": "Sega Genesis / Mega Drive YM2612 (OPN2) 4-operator FM chiptune synthesizer.",
-      "releaseTag": "v2.0.0-smk37.1",
-      "packages": {
-        "pro": "firmware/opn-1-smk37.fwsc",
-        "elite": "firmware/opn-1-smk37-elite.fwsc",
-        "mke": "firmware/opn-1-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/opn1.png",
-      "fork": "https://github.com/andrewrasta/opn-1",
-      "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1",
-      "simulator": "https://play.thefirmwarehub.com/?fw=opn1"
-    },
-    {
-      "id": "sid1",
-      "name": "SID-1",
-      "version": "1.0.0",
-      "category": "chiptune",
-      "ready": true,
-      "accent": "#8b5cf6",
-      "upstream": "https://github.com/putchdev/sid-1",
-      "summary": "Commodore 64 MOS 6581/8580 SID chip synthesizer with ring mod, hard sync, and wavetable arps.",
-      "releaseTag": "v1.0.0-smk37.1",
-      "packages": {
-        "pro": "firmware/sid-1-smk37.fwsc",
-        "elite": "firmware/sid-1-smk37-elite.fwsc",
-        "mke": "firmware/sid-1-smk37-mke.fwsc"
-      },
-      "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
-        "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
-      },
-      "image": "img/sid1.png",
-      "fork": "https://github.com/andrewrasta/sid-1",
-      "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
-      "simulator": "https://play.thefirmwarehub.com/?fw=sid1"
-    }
-  ]
+﻿{
+    "hub":  {
+                "title":  "SMK-37 Firmware Hub",
+                "author":  "Andrew Rasta (andrewrasta)",
+                "repo":  "https://github.com/andrewrasta/smk37",
+                "updated":  "2026-12-08"
+            },
+    "firmwares":  [
+                      {
+                          "id":  "jiant",
+                          "name":  "JIANT FM",
+                          "version":  "v0.9.18",
+                          "releaseTag":  "v0.9.18-smk37.1",
+                          "category":  "groovebox",
+                          "ready":  true,
+                          "testedOnHardware":  true,
+                          "accent":  "#ec6e50",
+                          "upstream":  "https://github.com/juanjiant-bit/JIANT",
+                          "fork":  "https://github.com/andrewrasta/JIANT",
+                          "docs":  "https://github.com/andrewrasta/JIANT/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/JIANT/releases/tag/v0.9.18-smk37.1",
+                          "summary":  "Bio-synthetic 6-track groovebox: living thermal-color creatures, 8 synth/drum engines (DRUM-X, VOICE, ANIMAL, LOFI, ANALOG, FM6, WHEEL, PHASE), 64-step piano roll, RATCH x1-x8, Tape Stop \u0026 punch-in FX, MIDI Learn.",
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range / DRUM-X)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors (step grid, layers \u0026 play)",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Track levels, Macros/Filter, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "packages":  {
+                                           "pro":  "firmware/jiant-smk37.fwsc",
+                                           "elite":  "firmware/jiant-smk37-elite.fwsc",
+                                           "mke":  "firmware/jiant-smk37-mke.fwsc"
+                                       },
+                          "image":  "img/jiant.png",
+                          "editor":  "https://juanjiant-bit.github.io/JIANT/webapp/editor/"
+                      },
+                      {
+                          "id":  "clipper",
+                          "name":  "Clipper",
+                          "version":  "1.1",
+                          "category":  "groovebox",
+                          "ready":  true,
+                          "accent":  "#f59e0b",
+                          "upstream":  "https://github.com/isod89/clipper-fm1",
+                          "summary":  "4-track clip-launching groovebox built on SLOOP with scenes, live performance remixing, and outer-key drums.",
+                          "releaseTag":  "v1.1-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/clipper-fm1",
+                          "docs":  "https://github.com/andrewrasta/clipper-fm1/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/clipper-fm1/releases/tag/v1.1-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/clipper-smk37.fwsc",
+                                           "elite":  "firmware/clipper-smk37-elite.fwsc",
+                                           "mke":  "firmware/clipper-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/clipper.png",
+                          "editor":  "https://isod89.github.io/clipper-fm1/webapp/editor/"
+                      },
+                      {
+                          "id":  "loom",
+                          "name":  "LOOM-8",
+                          "version":  "0.14",
+                          "category":  "groovebox",
+                          "ready":  true,
+                          "accent":  "#a855f7",
+                          "upstream":  "https://github.com/charlesvestal/fm1-loom",
+                          "summary":  "8-track polymetric groovebox and synthesizer workstation with scenes and expressive pad control.",
+                          "releaseTag":  "v0.14-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/fm1-loom",
+                          "docs":  "https://github.com/andrewrasta/fm1-loom/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.14-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/loom-smk37.fwsc",
+                                           "elite":  "firmware/loom-smk37-elite.fwsc",
+                                           "mke":  "firmware/loom-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/loom.png"
+                      },
+                      {
+                          "id":  "grimm",
+                          "name":  "GR!MM",
+                          "version":  "2.0",
+                          "category":  "synth",
+                          "ready":  true,
+                          "accent":  "#ef4444",
+                          "upstream":  "https://github.com/GRiMMBIENT/grimm",
+                          "summary":  "Dark ambient, drone, and experimental multi-engine synth with rich FX and visual themes.",
+                          "releaseTag":  "v2.0-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/grimm-smk37.fwsc",
+                                           "elite":  "firmware/grimm-smk37-elite.fwsc",
+                                           "mke":  "firmware/grimm-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/grimm.png",
+                          "fork":  "https://github.com/andrewrasta/grimm",
+                          "docs":  "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/grimm/releases/tag/v2.0-smk37.1",
+                          "editor":  "https://grimmbient.github.io/grimm/editor.html"
+                      },
+                      {
+                          "id":  "hortator",
+                          "name":  "Hortator",
+                          "version":  "0.26",
+                          "category":  "drums",
+                          "ready":  true,
+                          "accent":  "#22c55e",
+                          "upstream":  "https://github.com/DeadActive/hortator",
+                          "summary":  "8-track drum machine and step sequencer with per-track fader mixing and 16-pad triggers.",
+                          "releaseTag":  "v0.26-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/hortator",
+                          "docs":  "https://github.com/andrewrasta/hortator/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/hortator/releases/tag/v0.26-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/hortator-smk37.fwsc",
+                                           "elite":  "firmware/hortator-smk37-elite.fwsc",
+                                           "mke":  "firmware/hortator-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/hortator.png"
+                      },
+                      {
+                          "id":  "sloopdx",
+                          "name":  "sloopDX",
+                          "version":  "4.0",
+                          "category":  "groovebox",
+                          "ready":  true,
+                          "accent":  "#38bdf8",
+                          "upstream":  "https://github.com/zvenson/dxsloop",
+                          "summary":  "SLOOP fork supercharged with expanded DX7 FM6 banks, live mixer, and performance FX.",
+                          "releaseTag":  "v4.0-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/dxsloop",
+                          "docs":  "https://github.com/andrewrasta/dxsloop/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/dxsloop/releases/tag/v4.0-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/sloopdx-smk37.fwsc",
+                                           "elite":  "firmware/sloopdx-smk37-elite.fwsc",
+                                           "mke":  "firmware/sloopdx-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/sloopdx.png",
+                          "editor":  "https://dx7.designburgapps.com/webapp/editor/"
+                      },
+                      {
+                          "id":  "hyp1",
+                          "name":  "HYP-1",
+                          "version":  "1.5",
+                          "category":  "synth",
+                          "ready":  true,
+                          "accent":  "#ec4899",
+                          "upstream":  "https://github.com/RustyPawz/fm1-HYP1",
+                          "summary":  "Hyper-expressive polysynth and sound-design workstation with deep modulation.",
+                          "releaseTag":  "v1.5-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/hyp1-smk37.fwsc",
+                                           "elite":  "firmware/hyp1-smk37-elite.fwsc",
+                                           "mke":  "firmware/hyp1-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/hyp1.png",
+                          "fork":  "https://github.com/andrewrasta/fm1-HYP1",
+                          "docs":  "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1"
+                      },
+                      {
+                          "id":  "fm106",
+                          "name":  "FM-106",
+                          "version":  "beta",
+                          "category":  "synth",
+                          "ready":  true,
+                          "accent":  "#06b6d4",
+                          "upstream":  "https://github.com/patttf/fm-106",
+                          "summary":  "Juno-106 inspired analog-style polysynth with lush chorus, sub-oscillator, and fader control.",
+                          "releaseTag":  "v0.7-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/fm-106-smk37.fwsc",
+                                           "elite":  "firmware/fm-106-smk37-elite.fwsc",
+                                           "mke":  "firmware/fm-106-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/fm106.png",
+                          "fork":  "https://github.com/andrewrasta/fm-106",
+                          "docs":  "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/fm-106/releases/tag/v0.7-smk37.1"
+                      },
+                      {
+                          "id":  "golana",
+                          "name":  "Golana",
+                          "version":  "1.2",
+                          "category":  "synth",
+                          "ready":  true,
+                          "accent":  "#eab308",
+                          "upstream":  "https://github.com/Gadlele/Golana",
+                          "summary":  "Polysynth and arpeggiator built on Felucca with 24 factory programs and hands-on filter controls.",
+                          "releaseTag":  "v1.2-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/golana-smk37.fwsc",
+                                           "elite":  "firmware/golana-smk37-elite.fwsc",
+                                           "mke":  "firmware/golana-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/golana.png",
+                          "fork":  "https://github.com/andrewrasta/Golana",
+                          "docs":  "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/Golana/releases/tag/v1.2-smk37.1"
+                      },
+                      {
+                          "id":  "fimba",
+                          "name":  "FiMba-1",
+                          "version":  "0.6",
+                          "category":  "synth",
+                          "ready":  true,
+                          "accent":  "#10b981",
+                          "upstream":  "https://github.com/jadamsowers/fm1-fimba",
+                          "summary":  "Physical-modeled kalimba and acoustic percussion synthesizer with plate reverb.",
+                          "releaseTag":  "v0.6-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/fimba-smk37.fwsc",
+                                           "elite":  "firmware/fimba-smk37-elite.fwsc",
+                                           "mke":  "firmware/fimba-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/fimba.png",
+                          "fork":  "https://github.com/andrewrasta/fm1-fimba",
+                          "docs":  "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1"
+                      },
+                      {
+                          "id":  "cs1",
+                          "name":  "CS-1",
+                          "version":  "0.3.4",
+                          "category":  "synth",
+                          "ready":  true,
+                          "accent":  "#f97316",
+                          "upstream":  "https://github.com/twochannels/CS-1",
+                          "summary":  "Yamaha CS-series inspired dual-layer analog-style polysynth with smart sound randomizer.",
+                          "releaseTag":  "v0.3.4-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/cs-1-smk37.fwsc",
+                                           "elite":  "firmware/cs-1-smk37-elite.fwsc",
+                                           "mke":  "firmware/cs-1-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/cs1.png",
+                          "fork":  "https://github.com/andrewrasta/CS-1",
+                          "docs":  "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1"
+                      },
+                      {
+                          "id":  "jangada",
+                          "name":  "Jangada",
+                          "version":  "1.0.1",
+                          "category":  "groovebox",
+                          "ready":  true,
+                          "accent":  "#14b8a6",
+                          "upstream":  "https://github.com/zednaked/jangada",
+                          "summary":  "Felucca-based multi-track groovebox with streamlined workflow and Brazilian-inspired studio tools.",
+                          "releaseTag":  "v1.0.1-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/jangada",
+                          "docs":  "https://github.com/andrewrasta/jangada/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/jangada/releases/tag/v1.0.1-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/jangada-smk37.fwsc",
+                                           "elite":  "firmware/jangada-smk37-elite.fwsc",
+                                           "mke":  "firmware/jangada-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/jangada.png",
+                          "editor":  "https://zednaked.github.io/jangada/webapp/editor/"
+                      },
+                      {
+                          "id":  "tribe",
+                          "name":  "TRIBE",
+                          "version":  "0.3-beta",
+                          "category":  "drums",
+                          "ready":  true,
+                          "accent":  "#e11d48",
+                          "upstream":  "https://github.com/apiel/fm1-tribe",
+                          "summary":  "Electribe-style groovebox and drum synthesizer with 16-step pad sequencing.",
+                          "releaseTag":  "v0.3-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/fm1-tribe",
+                          "docs":  "https://github.com/andrewrasta/fm1-tribe/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/fm1-tribe/releases/tag/v0.3-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/tribe-smk37.fwsc",
+                                           "elite":  "firmware/tribe-smk37-elite.fwsc",
+                                           "mke":  "firmware/tribe-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/tribe.png"
+                      },
+                      {
+                          "id":  "x0x-rmx",
+                          "name":  "X0X-RMX",
+                          "version":  "1.1.0",
+                          "category":  "drums",
+                          "ready":  true,
+                          "accent":  "#fb7185",
+                          "upstream":  "https://github.com/Mr-Roboto/fm1-x0x-rmx",
+                          "summary":  "Remixed X0X classic drum \u0026 bassline machine with expanded patterns and pad triggers.",
+                          "releaseTag":  "v1.1.0-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/fm1-x0x-rmx",
+                          "docs":  "https://github.com/andrewrasta/fm1-x0x-rmx/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/fm1-x0x-rmx/releases/tag/v1.1.0-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/x0x-rmx-smk37.fwsc",
+                                           "elite":  "firmware/x0x-rmx-smk37-elite.fwsc",
+                                           "mke":  "firmware/x0x-rmx-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/x0x-rmx.png"
+                      },
+                      {
+                          "id":  "lcd4",
+                          "name":  "LCD-4",
+                          "version":  "0.1.2",
+                          "category":  "looper",
+                          "ready":  true,
+                          "accent":  "#60a5fa",
+                          "upstream":  "https://github.com/devrvega/LCD-4",
+                          "summary":  "4-track cassette-style looper and experimental tape machine.",
+                          "releaseTag":  "v0.1.2-smk37.1",
+                          "fork":  "https://github.com/andrewrasta/LCD-4",
+                          "docs":  "https://github.com/andrewrasta/LCD-4/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/LCD-4/releases/tag/v0.1.2-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/lcd4-smk37.fwsc",
+                                           "elite":  "firmware/lcd4-smk37-elite.fwsc",
+                                           "mke":  "firmware/lcd4-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/lcd4.png"
+                      },
+                      {
+                          "id":  "pigeon",
+                          "name":  "PIGEON",
+                          "version":  "0.5.0",
+                          "category":  "groovebox",
+                          "ready":  true,
+                          "accent":  "#94a3b8",
+                          "upstream":  "https://github.com/TheShrimpBlimp/pigeon",
+                          "summary":  "Compact multi-engine groovebox with custom sequencing and effects.",
+                          "releaseTag":  "v0.5.0-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/pigeon-smk37.fwsc",
+                                           "elite":  "firmware/pigeon-smk37-elite.fwsc",
+                                           "mke":  "firmware/pigeon-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/pigeon.png",
+                          "fork":  "https://github.com/andrewrasta/pigeon",
+                          "docs":  "https://github.com/andrewrasta/pigeon/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1"
+                      },
+                      {
+                          "id":  "opn1",
+                          "name":  "OPN-1",
+                          "version":  "2.0.0",
+                          "category":  "chiptune",
+                          "ready":  true,
+                          "accent":  "#3b82f6",
+                          "upstream":  "https://github.com/putchdev/opn-1",
+                          "summary":  "Sega Genesis / Mega Drive YM2612 (OPN2) 4-operator FM chiptune synthesizer.",
+                          "releaseTag":  "v2.0.0-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/opn-1-smk37.fwsc",
+                                           "elite":  "firmware/opn-1-smk37-elite.fwsc",
+                                           "mke":  "firmware/opn-1-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/opn1.png",
+                          "fork":  "https://github.com/andrewrasta/opn-1",
+                          "docs":  "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1"
+                      },
+                      {
+                          "id":  "sid1",
+                          "name":  "SID-1",
+                          "version":  "1.0.0",
+                          "category":  "chiptune",
+                          "ready":  true,
+                          "accent":  "#8b5cf6",
+                          "upstream":  "https://github.com/putchdev/sid-1",
+                          "summary":  "Commodore 64 MOS 6581/8580 SID chip synthesizer with ring mod, hard sync, and wavetable arps.",
+                          "releaseTag":  "v1.0.0-smk37.1",
+                          "packages":  {
+                                           "pro":  "firmware/sid-1-smk37.fwsc",
+                                           "elite":  "firmware/sid-1-smk37-elite.fwsc",
+                                           "mke":  "firmware/sid-1-smk37-mke.fwsc"
+                                       },
+                          "controls":  {
+                                           "keys":  "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
+                                           "pads":  "16 velocity RGB pads in screen-palette colors",
+                                           "faders":  "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
+                                           "wheels":  "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+                                       },
+                          "image":  "img/sid1.png",
+                          "fork":  "https://github.com/andrewrasta/sid-1",
+                          "docs":  "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
+                          "releaseUrl":  "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1"
+                      }
+                  ]
 }
