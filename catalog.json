@@ -3,7 +3,7 @@
     "title": "SMK-37 Firmware Hub",
     "author": "Andrew Rasta (andrewrasta)",
     "repo": "https://github.com/andrewrasta/smk37",
-    "updated": "2026-12-08"
+    "updated": "2026-12-26"
   },
   "firmwares": [
     {
@@ -844,6 +844,188 @@
       }
     },
     {
+      "id": "fumi1",
+      "name": "FuMi-1",
+      "version": "1.1.0",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#f43f5e",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/fumi1.png",
+      "upstream": "https://github.com/cartesive/fumi-1",
+      "fork": "https://github.com/andrewrasta/fumi-1",
+      "releaseUrl": "https://github.com/andrewrasta/fumi-1/releases/tag/v1.1.0-smk37.1",
+      "summary": "Japanese Shigin conductor & traditional instrument synth inspired by the Suiko ST-50 by @cartesive — 21 Kanji-titled voices (Koto 琴, Shakuhachi, Shamisen) on a 6-op FM engine with Suiko just intonation, koto ornaments, paired trills, looper & plate reverb.",
+      "controls": {
+        "keys": "37-key velocity keyboard across full FM polyphony",
+        "pads": "16 RGB pads mirror function & preset indicators",
+        "faders": "4 faders x 4 banks for operator levels, ratio & FX",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/fumi-1-1.1.0-smk37.fwsc",
+        "elite": "./firmware/fumi-1-1.1.0-smk37-elite.fwsc",
+        "mke": "./firmware/fumi-1-1.1.0-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "ctl1",
+      "name": "CTL-1",
+      "version": "1.1.1",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#38bdf8",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/ctl1.png",
+      "upstream": "https://github.com/charlesvestal/fm1-ctl",
+      "fork": "https://github.com/andrewrasta/fm1-ctl",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-ctl/releases/tag/v1.1.1-smk37.1",
+      "summary": "Programmable USB-MIDI performance controller & chord/arp toolkit by @charlesvestal — custom CC pages, scale lock, chord triggers, and crisp DAW/hardware MIDI control.",
+      "controls": {
+        "keys": "37-key velocity MIDI controller with scale & chord modes",
+        "pads": "16 RGB pads for CC toggles, scenes & triggers",
+        "faders": "4 faders x 4 banks mapped to assignable MIDI CCs",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/ctl-1.1.1-smk37.fwsc",
+        "elite": "./firmware/ctl-1.1.1-smk37-elite.fwsc",
+        "mke": "./firmware/ctl-1.1.1-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "fm1-move",
+      "name": "FM1-MOVE",
+      "version": "0.3.1",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#22c55e",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/fm1-move.png",
+      "upstream": "https://github.com/Nicodesy06/FM1-MOVE",
+      "fork": "https://github.com/andrewrasta/FM1-MOVE",
+      "releaseUrl": "https://github.com/andrewrasta/FM1-MOVE/releases/tag/v0.3.1-smk37.1",
+      "summary": "Ableton Move-inspired 8-track clip-launching groovebox by @Nicodesy06 — live color-coded 16 RGB pad clip matrix, multi-engine synths & drums, scene launch, and step capture.",
+      "controls": {
+        "keys": "37-key velocity keyboard for chromatic & chord recording",
+        "pads": "16 RGB pads wired directly to Move clip/step colors",
+        "faders": "4 faders x 4 banks for track mix & macro shaping",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/fm1-move-0.3.1-smk37.fwsc",
+        "elite": "./firmware/fm1-move-0.3.1-smk37-elite.fwsc",
+        "mke": "./firmware/fm1-move-0.3.1-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "zp12",
+      "name": "ZP-12",
+      "version": "3.0",
+      "origin": "rasta",
+      "category": "drums",
+      "accent": "#fb923c",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/zp12.png",
+      "upstream": "https://github.com/zvenson/zp12",
+      "fork": "https://github.com/andrewrasta/zp12",
+      "releaseUrl": "https://github.com/andrewrasta/zp12/releases/tag/v3.0-smk37.1",
+      "summary": "12-bit SP-1200 & DMX vintage drum machine / sampler by @zvenson — 27 baked 26 kHz punchy drum waves, per-pad pitch/decay/swing, song mode, and live 16 RGB pad triggering.",
+      "controls": {
+        "keys": "37-key chromatic pitch play & kit mapping",
+        "pads": "16 RGB pads mapped to drum lanes & step sequencer LEDs",
+        "faders": "4 faders x 4 banks for level, pitch, decay & swing",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/zp12-3.0-smk37.fwsc",
+        "elite": "./firmware/zp12-3.0-smk37-elite.fwsc",
+        "mke": "./firmware/zp12-3.0-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "unholy-union",
+      "name": "Unholy Union",
+      "version": "0.1.0",
+      "origin": "rasta",
+      "category": "ambient",
+      "accent": "#c084fc",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/unholy-union.png",
+      "upstream": "https://github.com/actuallysparky/FM-1-Unholy-Union-generative-drone-firmware",
+      "fork": "https://github.com/andrewrasta/FM-1-Unholy-Union",
+      "releaseUrl": "https://github.com/andrewrasta/FM-1-Unholy-Union/releases/tag/v0.1.0-smk37.1",
+      "summary": "Generative dark ambient & drone synthesizer by @actuallysparky — evolving harmonic beds, chaotic modulation webs, stereo diffusion, and haunting atmospheric soundscapes.",
+      "controls": {
+        "keys": "37-key keyboard to shift drone roots & harmonic overtones",
+        "pads": "16 RGB pads mirror active drone voices & layers",
+        "faders": "4 faders x 4 banks for drone morph, chaos & space",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/unholyunion-0.1.0-smk37.fwsc",
+        "elite": "./firmware/unholyunion-0.1.0-smk37-elite.fwsc",
+        "mke": "./firmware/unholyunion-0.1.0-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "estampie",
+      "name": "ESTAMPIE",
+      "version": "0.4.0",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#eab308",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/estampie.png",
+      "upstream": "https://github.com/ocean/estampie",
+      "fork": "https://github.com/andrewrasta/estampie",
+      "releaseUrl": "https://github.com/andrewrasta/estampie/releases/tag/v0.4.0-smk37.1",
+      "summary": "Mediæval illuminated-manuscript groovebox by @ocean — dual-core DSP, hurdy-gurdy crank on the SELECT encoder, historical voices & modal scales, and custom woodcut LCD art.",
+      "controls": {
+        "keys": "37-key velocity keyboard across modal scales & drones",
+        "pads": "16 RGB pads mirror sequence steps & voice layers",
+        "faders": "4 faders x 4 banks + SELECT encoder hurdy-gurdy crank",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/estampie-0.4.0-smk37.fwsc",
+        "elite": "./firmware/estampie-0.4.0-smk37-elite.fwsc",
+        "mke": "./firmware/estampie-0.4.0-smk37-mke.fwsc"
+      }
+    },
+    {
+      "id": "argo",
+      "name": "ARGO",
+      "version": "1.9.1",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#06b6d4",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/argo.png",
+      "upstream": "https://github.com/echoe/argo_fm1",
+      "fork": "https://github.com/andrewrasta/argo_fm1",
+      "releaseUrl": "https://github.com/andrewrasta/argo_fm1/releases/tag/v1.9.1-smk37.1",
+      "summary": "Next-gen Felucca 1.9 fork by @echoe — 128-step sequences, dual-core DSP, DRUM-X & SWARM synth engines, per-track 16-step SLICER insert, expanded reverb, and Inter Tight UI.",
+      "controls": {
+        "keys": "37-key velocity keyboard for polyphonic synth & drum play",
+        "pads": "16 RGB pads mirror track/step/slicer state",
+        "faders": "4 faders x 4 banks for synth macros, SLICER & FX",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/argo-1.9.1-smk37.fwsc",
+        "elite": "./firmware/argo-1.9.1-smk37-elite.fwsc",
+        "mke": "./firmware/argo-1.9.1-smk37-mke.fwsc"
+      }
+    },
+    {
       "id": "erik37",
       "name": "Erik37",
       "version": "1.3",
@@ -1390,17 +1572,17 @@
     {
       "id": "frodhes",
       "name": "Frodhes",
-      "version": "0.9.2",
+      "version": "1.0.1",
       "origin": "community",
-      "author": "genkigenki",
+      "author": "leonardoMirabal",
       "category": "synth",
       "accent": "#fbbf24",
       "ready": true,
       "testedOnHardware": true,
       "image": "./img/frodhes.png",
-      "upstream": "https://github.com/genkigenki/smk37",
-      "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Warm vintage Fender Rhodes electric piano (SMK-37 port by @genkigenki) — bell-like tine bark, stereo tremolo, tube amp warmth, and expressive velocity response on 37 keys.",
+      "upstream": "https://github.com/leonardoMirabal/frodhes",
+      "releaseUrl": "https://github.com/leonardoMirabal/frodhes/releases/tag/v1.0.1",
+      "summary": "Official v1.0.1 Fender Rhodes electric piano + Vibes + Marimba with native SMK-37 support by @leonardoMirabal — bell-like tine bark, stereo tremolo, tube amp warmth, and expressive 37-key velocity.",
       "controls": {
         "keys": "37 velocity keys — dynamic bark & warm tine sustain",
         "pads": "16 RGB pads for preset & FX toggles",
@@ -1408,9 +1590,9 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/community/frodhes-0.9.2.fwsc",
-        "elite": "./firmware/community/frodhes-0.9.2-elite.fwsc",
-        "mke": "./firmware/community/frodhes-0.9.2-mke.fwsc"
+        "pro": "./firmware/community/frodhes-1.0.1-smk37-pro.fwsc",
+        "elite": "./firmware/community/frodhes-1.0.1-smk37-elite.fwsc",
+        "mke": "./firmware/community/frodhes-1.0.1-mke-p37.fwsc"
       }
     },
     {
