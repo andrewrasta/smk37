@@ -1,0 +1,37 @@
+name: Nightly SMK-37 Radar & Upstream Watcher
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-radar
+  cancel-in-progress: true
+
+jobs:
+  update-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run SMK-37 upstream watcher and GitHub pulse refresh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/update_radar.py
+
+      - name: Commit updated radar data if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet updates.json pulse.json && [ -z "$(git status --porcelain updates.json pulse.json)" ]; then
+            echo "No radar data changes."
+            exit 0
+          fi
+          git add updates.json pulse.json
+          git commit -m "chore(radar): nightly upstream release & GitHub pulse refresh"
+          git push

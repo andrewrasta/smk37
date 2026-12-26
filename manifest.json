@@ -1,0 +1,31 @@
+{
+  "name": "SMK-37 Firmware Hub",
+  "short_name": "SMK-37 Hub",
+  "description": "One-click WebMIDI firmware flasher, 80+ open-source synths & grooveboxes, live simulator, audio previews, hardware MIDI tester & safety checker for M-Vave SMK-37 Pro, Elite & MKE-P37.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121014",
+  "theme_color": "#121014",
+  "categories": ["music", "utilities"],
+  "icons": [
+    {
+      "src": "./img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./img/logo-smk37.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

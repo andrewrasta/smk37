@@ -5,11 +5,11 @@
       "date": "2026-12-26",
       "tag": "Hub",
       "featured": true,
-      "title": "SMK-37 Hub Mega-Release: 75 Live Firmwares, 68 WASM Audio Previews, Inline Sim & Compare",
+      "title": "SMK-37 Hub Mega-Release: 80 Live Firmwares, 73 WASM Audio Previews, Inline Sim, MIDI Tester & Offline PWA",
       "author": "andrewrasta",
       "url": "https://github.com/andrewrasta/smk37",
       "fwId": "fm1doom",
-      "highlight": "Six wild new Rasta Ports (SMK-37 DOOM, Pocket GammaWave, MONK-1, Bytemania, Glitchbox & REGGAE-OS), 7 flagship upgrades (SPAMPY v2.0, CoralFlower v8.1, FM1 Quest v0.9, NOIZ DEMONS v666.1, Unholy Union v0.2.4, PurpleMonkey v0.12 & FiMba-1 v0.7.0), plus inline MP3 previews, embedded simulator modal, and side-by-side compare."
+      "highlight": "Now 80 verified live firmwares (44 Rasta Ports + 36 Community Picks) with 73 real WASM stereo MP3 previews, inline live simulator modal, side-by-side compare, live WebMIDI Hardware Tester, shareable deep-links, nightly upstream radar, and offline PWA support."
     },
     {
       "date": "2026-12-25",
@@ -33,10 +33,11 @@
     {
       "date": "2026-12-24",
       "tag": "Firmware",
-      "title": "RainFM & Loupe — Two fresh open SMK-37 projects land for Christmas",
+      "title": "RainFM v1.22 & Loupe v0.9 — Fresh open SMK-37 synth & standalone looper now on Hub",
       "author": "hericdk / marius-tarceatu",
       "url": "https://github.com/marius-tarceatu/loupe",
-      "highlight": "RainFM brings a bilingual (English/Portuguese) browser-playable open synth to FM-1 & SMK-37 Pro, while Loupe introduces a dedicated standalone looper firmware built for the M-VAVE SMK-37."
+      "fwId": "loupe",
+      "highlight": "RainFM brings a bilingual (English/Portuguese) open synth to SMK-37 Pro, while Loupe introduces a dedicated multi-track looper firmware for Pro, Elite & MKE-P37 — both verified and installable in Community Picks."
     },
     {
       "date": "2026-12-24",
@@ -124,18 +125,20 @@
     {
       "date": "2026-12-07",
       "tag": "Firmware",
-      "title": "OpenVALive SMK-37 — Native live-first VA synth & drum machine",
+      "title": "OpenVALive v0.3.7 SMK-37 — Native live-first VA synth & drum machine",
       "author": "Tom-Rfid",
       "url": "https://github.com/Tom-Rfid/OpenVALive_SMK-37",
-      "highlight": "Open-source virtual analog synth and drum machine designed specifically for live performance on SMK-37 Pro and Elite (actively updated through late December)."
+      "fwId": "openvalive",
+      "highlight": "Open-source virtual analog synth and drum machine designed specifically for live performance on SMK-37 Pro and Elite — now verified and flashable right from Community Picks."
     },
     {
       "date": "2026-12-06",
       "tag": "Firmware",
-      "title": "SMKSYNTH — OberVave analog polysynth + JIANT DRUM-X hybrid",
+      "title": "SMKSYNTH v1.4.3 — OberVave analog polysynth + JIANT DRUM-X hybrid",
       "author": "4t59m4f784-creator",
       "url": "https://github.com/4t59m4f784-creator/SMKSYNTH",
-      "highlight": "Performance-focused SMK-37 Pro firmware combining OberVave's 8-voice analog polysynth with JIANT's DRUM-X percussion engine in one build."
+      "fwId": "smksynth",
+      "highlight": "Performance-focused SMK-37 Pro & Elite firmware combining OberVave's 8-voice analog polysynth with JIANT's DRUM-X percussion engine and Wireless MIDI — now live in Community Picks."
     },
     {
       "date": "2026-12-06",

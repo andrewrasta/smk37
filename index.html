@@ -9,6 +9,8 @@
 <title>SMK-37 Firmware Hub — Custom Firmwares, Radar &amp; Tools for M-Vave SMK-37</title>
 <meta name="description" content="Install open-source M-Vave FM-1 custom firmwares ported to the M-Vave SMK-37 Pro, SMK-37 Elite, and MKE-P37 over WebMIDI, try them in the browser simulator, and follow the latest SMK-37 tools & releases.">
 <meta name="theme-color" content="#121014">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./img/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="./img/logo-smk37.svg">
 <script>
   try {
@@ -1042,6 +1044,167 @@
   .card.flash-focus {
     box-shadow: 0 0 0 2px var(--cyan), 0 0 28px rgba(66, 245, 245, 0.45) !important;
   }
+  .card.on-device {
+    box-shadow: 0 0 0 2px var(--ok), 0 12px 28px rgba(74, 222, 128, 0.22);
+  }
+  .badge.on-hw {
+    color: #0b1015;
+    border-color: transparent;
+    background: linear-gradient(135deg, #4ade80, #42f5f5);
+    font-weight: 800;
+  }
+  .badge.up-avail {
+    color: var(--warn);
+    border-color: rgba(251, 191, 36, 0.5);
+    background: rgba(251, 191, 36, 0.12);
+    text-decoration: none;
+  }
+  .badge.up-avail:hover { border-color: var(--warn); background: rgba(251, 191, 36, 0.22); text-decoration: none; }
+  button.link-btn {
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    color: var(--muted);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .12s ease, border-color .15s ease, color .15s ease;
+  }
+  button.link-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: scale(1.1); }
+  button.link-btn.copied { border-color: var(--ok); color: var(--ok); background: rgba(74, 222, 128, 0.14); }
+
+  /* Recently Flashed Quick-Switch Bar */
+  .recent-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(66, 245, 245, 0.08), rgba(168, 85, 247, 0.08));
+    border: 1px solid rgba(66, 245, 245, 0.3);
+  }
+  .recent-bar.show { display: flex; }
+  .recent-lbl { font-size: 12px; font-weight: 750; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em; }
+  .recent-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 6px 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 650; color: var(--fg);
+  }
+  .recent-pill a.rp-name { color: var(--fg); cursor: pointer; }
+  .recent-pill a.rp-name:hover { color: var(--cyan); text-decoration: none; }
+  .recent-pill button.rp-go {
+    border: none; border-radius: 999px;
+    background: var(--cyan); color: #0b1015;
+    font-size: 11px; font-weight: 800; padding: 2px 8px; cursor: pointer;
+  }
+  .recent-pill button.rp-go:hover { filter: brightness(1.1); }
+
+  /* Live WebMIDI Hardware Tester Tab */
+  .mt-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 13px 16px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line); margin-bottom: 14px;
+  }
+  .mt-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mt-stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 14px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .mt-stat span.ms-lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+  .mt-stat strong { font-size: 20px; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .mt-stat.ok strong { color: var(--ok); }
+  .mt-panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px 16px; margin-bottom: 14px;
+  }
+  .mt-panel h3 { margin: 0 0 11px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mt-kb-wrap { overflow-x: auto; padding-bottom: 4px; }
+  .mt-kb {
+    position: relative; height: 132px; min-width: 680px; width: 100%;
+    background: #100d15; border-radius: 10px; border: 1px solid var(--line);
+    padding: 6px; user-select: none;
+  }
+  .mt-wrow { display: flex; height: 100%; gap: 2px; }
+  .mt-wkey {
+    flex: 1; background: #ece7f2; border-radius: 0 0 5px 5px;
+    border: 1px solid #2b2436; position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 5px; font-size: 9.5px; font-weight: 700; color: #5b526b;
+    transition: background 0.06s ease, transform 0.06s ease;
+  }
+  .mt-wkey.tested { background: #c5f7d7; color: #14532d; }
+  .mt-wkey.active { background: #42f5f5 !important; color: #0b1015 !important; transform: translateY(2px); box-shadow: 0 0 12px rgba(66,245,245,0.7); }
+  .mt-bkey {
+    position: absolute; top: 6px; height: 60%; width: 2.8%;
+    background: #1a1524; border: 1px solid #09070d; border-radius: 0 0 4px 4px;
+    z-index: 3; transition: background 0.06s ease, transform 0.06s ease;
+  }
+  .mt-bkey.tested { background: #166534; border-color: #4ade80; }
+  .mt-bkey.active { background: #ec4899 !important; transform: translateY(2px); box-shadow: 0 0 12px rgba(236,72,153,0.8); }
+  .mt-split {
+    display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 14px; margin-bottom: 14px;
+  }
+  @media (max-width: 780px) { .mt-split { grid-template-columns: 1fr; } }
+  .mt-pads {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px;
+  }
+  @media (max-width: 520px) { .mt-pads { grid-template-columns: repeat(4, 1fr); } }
+  .mt-pad {
+    aspect-ratio: 1; border-radius: 9px; background: var(--surface2);
+    border: 1px solid var(--line); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 11px; font-weight: 750;
+    color: var(--muted); transition: transform 0.06s ease, background 0.08s ease;
+  }
+  .mt-pad small { font-size: 9.5px; opacity: 0.75; }
+  .mt-pad.tested { border-color: rgba(74,222,128,0.65); background: rgba(74,222,128,0.12); color: var(--ok); }
+  .mt-pad.active { background: linear-gradient(135deg, #42f5f5, #ec4899) !important; color: #0b1015 !important; transform: scale(0.93); box-shadow: 0 0 14px rgba(236,72,153,0.55); }
+  .mt-wheels { display: flex; align-items: stretch; gap: 14px; justify-content: space-around; height: 120px; }
+  .mt-meter { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 650; }
+  .mt-bar-v {
+    width: 24px; flex: 1; border-radius: 8px; background: var(--surface2);
+    border: 1px solid var(--line); position: relative; overflow: hidden;
+  }
+  .mt-bar-v i {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
+    background: linear-gradient(0deg, var(--purple), var(--cyan));
+    transition: height 0.05s linear;
+  }
+  .mt-sustain {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface2); font-size: 12.5px; font-weight: 700; color: var(--muted);
+    align-self: center;
+  }
+  .mt-sustain.on { background: rgba(74,222,128,0.16); border-color: var(--ok); color: var(--ok); }
+  .mt-cc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px;
+  }
+  .mt-cc {
+    background: var(--surface2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; font-size: 12px;
+  }
+  .mt-cc-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 5px; }
+  .mt-cc-track { height: 7px; border-radius: 999px; background: rgba(161,151,173,0.2); overflow: hidden; }
+  .mt-cc-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--pink)); width: 0%; }
+  .mt-cc-range { font-size: 10.5px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+  pre.mt-log {
+    margin: 0; max-height: 170px; overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px; color: #c7f0f0; background: #0d0b10;
+    padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line);
+  }
 
   /* Tools Catalog Layout */
   .tool-cat { margin-bottom: 26px; }
@@ -1468,6 +1631,7 @@
       <a class="pill-link" href="#panelMap" id="panelMapJump">🎛 Panel Map</a>
       <a class="pill-link" href="#faq" id="faqJump">❓ FAQ &amp; Rescue</a>
       <a class="pill-link" href="https://github.com/andrewrasta/smk37" target="_blank" rel="noopener">Hub Source</a>
+      <button id="btnInstallApp" class="theme-btn" type="button" hidden title="Install SMK-37 Hub as an offline app">📲 Install App</button>
       <button id="btnTheme" class="theme-btn" type="button" title="Toggle light/dark theme">☀ Light</button>
     </div>
   </header>
@@ -1512,6 +1676,9 @@
     </button>
     <button class="tab" data-tab="checker" role="tab" aria-selected="false" type="button">
       🛡 Hardware Checker <span class="tcount">Local</span>
+    </button>
+    <button class="tab" data-tab="tester" role="tab" aria-selected="false" type="button">
+      🎛 MIDI Tester <span class="tcount">Live</span>
     </button>
   </nav>
 
@@ -1576,6 +1743,7 @@
     <div id="originFilters" class="origin-tabs" role="tablist" aria-label="Firmware origin"></div>
     <div id="catFilters" class="filters filter-row"></div>
     <div id="vibeBar" class="vibe-bar" aria-label="Pick a vibe quick finder"></div>
+    <div id="recentBar" class="recent-bar" aria-label="Recently flashed firmwares"></div>
     <div id="readyGrid" class="grid"></div>
 
     <!-- INTERACTIVE SMK-37 PANEL & CONTROLS MAP -->
@@ -1851,6 +2019,73 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
     </div>
   </section>
 
+  <!-- TAB 5: LIVE WEBMIDI HARDWARE TESTER -->
+  <section id="panel-tester" class="tab-panel">
+    <div class="section-bar">
+      <h2>Live SMK-37 WebMIDI Hardware Tester <span id="mtBadge" class="badge">Disconnected</span></h2>
+    </div>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px">Verify every physical key, RGB pad, encoder, fader, wheel, and sustain pedal on your SMK-37 directly in Chrome/Edge. Green keys &amp; pads have been verified; sweep knobs &amp; faders from <code>0</code> to <code>127</code> to spot dead spots or jitter.</p>
+
+    <div class="mt-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="mtDot" class="dot"></span>
+        <button id="mtConnectBtn" class="btn primary" type="button">Connect MIDI Input</button>
+        <select id="mtPortPick" class="model-pick" aria-label="Select MIDI input port">
+          <option value="">-- All MIDI Inputs --</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;cursor:pointer">
+          <input id="mtSynthChk" type="checkbox" checked> 🔊 Monitor Audio
+        </label>
+        <button id="mtResetBtn" class="btn" type="button">↺ Reset Coverage</button>
+      </div>
+    </div>
+
+    <div class="mt-stats">
+      <div class="mt-stat" id="mtStatKeys"><span class="ms-lbl">Keys Verified</span><strong id="mtKeyCnt">0 / 37</strong></div>
+      <div class="mt-stat" id="mtStatPads"><span class="ms-lbl">Pads Verified</span><strong id="mtPadCnt">0 / 16</strong></div>
+      <div class="mt-stat"><span class="ms-lbl">Encoders / Faders (CCs)</span><strong id="mtCcCnt">0</strong></div>
+      <div class="mt-stat"><span class="ms-lbl">Last MIDI Event</span><strong id="mtLastEvt" style="font-size:15px">—</strong></div>
+    </div>
+
+    <div class="mt-panel">
+      <h3><span>37-Key Velocity Keybed (F3–F6 · MIDI 53–89)</span><span id="mtVelBadge" class="badge">Vel: —</span></h3>
+      <div class="mt-kb-wrap"><div id="mtKeyboard" class="mt-kb"></div></div>
+    </div>
+
+    <div class="mt-split">
+      <div class="mt-panel" style="margin:0">
+        <h3><span>16 Velocity RGB Pads (Ch 10 / Notes 36–51)</span><span class="badge">Hit each pad</span></h3>
+        <div id="mtPads" class="mt-pads"></div>
+      </div>
+      <div class="mt-panel" style="margin:0">
+        <h3><span>Pitch, Mod Wheel &amp; Sustain</span><span id="mtPitchVal" class="badge">PB: 0</span></h3>
+        <div class="mt-wheels">
+          <div class="mt-meter">
+            <div class="mt-bar-v"><i id="mtPitchFill" style="height:50%"></i></div>
+            <span>Pitch</span>
+          </div>
+          <div class="mt-meter">
+            <div class="mt-bar-v"><i id="mtModFill" style="height:0%"></i></div>
+            <span id="mtModLbl">Mod 0</span>
+          </div>
+          <div id="mtSustainLamp" class="mt-sustain">Sustain: OFF</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-panel">
+      <h3><span>Live Knobs, Faders &amp; CC Sweep Monitor</span><span class="badge">Turn any knob or fader</span></h3>
+      <div id="mtCcGrid" class="mt-cc-grid"><div style="color:var(--muted);font-size:12.5px">Turn any encoder or move any fader on your SMK-37 to inspect its live CC value and 0–127 sweep range.</div></div>
+    </div>
+
+    <div class="mt-panel">
+      <h3><span>Raw MIDI Event Monitor</span><button id="mtClearLog" class="btn" type="button" style="padding:4px 10px;font-size:12px">Clear</button></h3>
+      <pre id="mtLog" class="mt-log">Click "Connect MIDI Input" and play keys, pads, knobs, or wheels on your SMK-37...</pre>
+    </div>
+  </section>
+
   <footer>
     <span>Maintained by <strong>Andrew Rasta (<a href="https://github.com/andrewrasta">@andrewrasta</a>)</strong> · GPL-3.0-only</span>
     <span>Built on <a href="https://github.com/hugelton/Felucca">Felucca</a>, <a href="https://github.com/genkigenki/fm1-to-smk37">fm1-to-smk37</a> &amp; <a href="https://github.com/joakimeriksson/fm1-emu">fm1-emu</a></span>
@@ -1962,20 +2197,110 @@ const $ramWarnProceed = document.getElementById("ramWarnProceed");
 let catalog = null;
 let feedData = null;
 let toolsData = null;
+let updatesData = null;
+let pulseData = null;
 let midiAccess = null;
 let busy = false;
+let detectedFwId = null;
+let recentFlashed = [];
 let activeOrigin = "all";
 let activeCat = "all";
 let activeVibe = "";
 const VIBES = [
-  ["piano", "🎹 Piano & Keys", ["erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura"]],
-  ["techno", "🎛 Techno & Acid", ["zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave"]],
+  ["piano", "🎹 Piano & Keys", ["erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura", "rainfm", "smksynth"]],
+  ["techno", "🎛 Techno & Acid", ["zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave", "openvalive", "smksynth"]],
   ["retro", "🕹 Chiptune & Retro", ["fm1doom", "bytemania", "zp12", "fumi1", "estampie", "fm1-quest", "sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
-  ["ambient", "🌫 Ambient & Drone", ["monk1", "gammawave", "aura", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
+  ["ambient", "🌫 Ambient & Drone", ["monk1", "gammawave", "aura", "rainfm", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
   ["chords", "🎼 Instant Chords", ["stage37", "reggae-os", "ctl1", "choralroot", "fomni37", "fm1chord", "polly", "min1", "bop1", "melodee"]],
-  ["groove", "🥁 Grooveboxes", ["sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
+  ["groove", "🥁 Grooveboxes", ["loupe", "livenperf", "openvalive", "sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
   ["voice", "🎙 Vocals & Speech", ["monk1", "speak37", "klingklang", "pigeon", "jamesos"]]
 ];
+const $recentBar = document.getElementById("recentBar");
+const $btnInstallApp = document.getElementById("btnInstallApp");
+try {
+  const savedRecent = JSON.parse(localStorage.getItem("smk37_recent_flashed") || "[]");
+  if (Array.isArray(savedRecent)) recentFlashed = savedRecent.slice(0, 5);
+} catch (_) {}
+
+function recordRecentFlash(fwId) {
+  recentFlashed = [fwId, ...recentFlashed.filter((id) => id !== fwId)].slice(0, 5);
+  try { localStorage.setItem("smk37_recent_flashed", JSON.stringify(recentFlashed)); } catch (_) {}
+  renderRecentBar();
+}
+function renderRecentBar() {
+  if (!$recentBar || !catalog) return;
+  const items = recentFlashed.map((id) => catalog.firmwares.find((f) => f.id === id)).filter(Boolean);
+  if (!items.length) {
+    $recentBar.classList.remove("show");
+    $recentBar.innerHTML = "";
+    return;
+  }
+  $recentBar.innerHTML = `<span class="recent-lbl">⚡ Recently Flashed:</span>`;
+  items.forEach((fw) => {
+    const pill = document.createElement("span");
+    pill.className = "recent-pill";
+    pill.innerHTML = `<a class="rp-name">${fw.name}</a><button type="button" class="rp-go" title="Quick re-flash ${fw.name}">Flash</button>`;
+    pill.querySelector(".rp-name").addEventListener("click", () => jumpToFirmware(fw.id));
+    pill.querySelector(".rp-go").addEventListener("click", () => fw.ramOnly ? openRamWarn(fw, true) : installFirmware(fw));
+    $recentBar.appendChild(pill);
+  });
+  const clr = document.createElement("button");
+  clr.type = "button";
+  clr.className = "pill-link";
+  clr.style.cssText = "padding:3px 9px;font-size:11.5px;margin-left:auto";
+  clr.textContent = "Clear";
+  clr.onclick = () => {
+    recentFlashed = [];
+    try { localStorage.removeItem("smk37_recent_flashed"); } catch (_) {}
+    renderRecentBar();
+  };
+  $recentBar.appendChild(clr);
+  $recentBar.classList.add("show");
+}
+
+function matchRunningFirmware(idText) {
+  if (!catalog || !idText) return null;
+  const norm = String(idText).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  if (!norm) return null;
+  for (const fw of catalog.firmwares) {
+    const idn = fw.id.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const namen = fw.name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    if (norm.includes(idn) || (namen.length >= 4 && norm.includes(namen))) return fw;
+  }
+  const aliases = [
+    ["doom", "fm1doom"], ["gamma", "gammawave"], ["reggae", "reggae-os"], ["glitch", "glitchbox"],
+    ["coral", "coralflower"], ["spampy", "spampy"], ["jiant", "jiant"], ["quest", "fm1-quest"],
+    ["monkey", "purplemonkey"], ["unholy", "unholy-union"], ["sloop3", "sloop3"], ["sloop", "snoop37"],
+    ["kling", "klingklang"], ["dock", "fm1dock"], ["monk", "monk1"], ["byte", "bytemania"],
+    ["loupe", "loupe"], ["rain", "rainfm"], ["stage37", "stage37"], ["aura", "aura"]
+  ];
+  for (const [k, targetId] of aliases) {
+    if (norm.includes(k)) return catalog.firmwares.find((f) => f.id === targetId) || null;
+  }
+  return null;
+}
+
+// --- PWA Install & Offline Service Worker ---
+let deferredInstallPrompt = null;
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if ($btnInstallApp) $btnInstallApp.hidden = false;
+});
+if ($btnInstallApp) {
+  $btnInstallApp.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch (_) {}
+    deferredInstallPrompt = null;
+    $btnInstallApp.hidden = true;
+  });
+}
 let searchQuery = "";
 let sortBy = "default";
 let viewMode = "grid";
@@ -2461,7 +2786,7 @@ document.querySelectorAll(".pm-zone, .pm-pill").forEach((el) => {
 
 // --- Tabs ---
 function switchTab(name, pushHash = true) {
-  const valid = ["firmwares", "feed", "tools", "checker"];
+  const valid = ["firmwares", "feed", "tools", "checker", "tester"];
   const target = valid.includes(name) ? name : "firmwares";
   document.querySelectorAll("nav.tabs button.tab").forEach((b) => {
     const on = b.dataset.tab === target;
@@ -2563,13 +2888,21 @@ async function connectDevice() {
     const isOta = /^ota-/i.test(dev.id.model);
     const key = detectModelKey(dev.id.model);
     if (key) $model.value = key;
+    const matched = isOta ? null : matchRunningFirmware(dev.id.text);
+    detectedFwId = matched ? matched.id : null;
     $dot.className = isOta ? "dot warn" : "dot ok";
     $status.textContent = isOta
       ? `Connected in Update Mode (${dev.id.text})`
       : `Connected: ${key ? MODEL_NAMES[key] : dev.id.model} (${dev.id.text})`;
-    $sub.textContent = isOta
-      ? "Device is waiting in update loader — pick a firmware below and click Install to resume."
-      : `Port: ${dev.name} · Target model locked to ${MODEL_NAMES[$model.value]}`;
+    if (isOta) {
+      $sub.textContent = "Device is waiting in update loader — pick a firmware below and click Install to resume.";
+    } else if (matched) {
+      $sub.innerHTML = `Port: ${dev.name} · Running <strong>${matched.name}</strong> · <a href="#" id="connJumpFw">Highlight on Hub →</a>`;
+      const j = document.getElementById("connJumpFw");
+      if (j) j.addEventListener("click", (e) => { e.preventDefault(); jumpToFirmware(matched.id); });
+    } else {
+      $sub.textContent = `Port: ${dev.name} · Target model locked to ${MODEL_NAMES[$model.value]}`;
+    }
     renderFirmwares();
   } catch (e) {
     $dot.className = "dot err";
@@ -2609,6 +2942,8 @@ async function installFirmware(fw) {
     };
     const resumed = await updater.resume(img, onStep, prod);
     if (!resumed) await updater.install(img, prod, onStep);
+    detectedFwId = fw.id;
+    recordRecentFlash(fw.id);
     $dot.className = "dot ok";
     $status.textContent = `Installed ${fw.name} ${fw.version} (${prod})`;
     $sub.textContent = "Ready to play!";
@@ -2625,16 +2960,24 @@ async function installFirmware(fw) {
 // --- Render Firmwares ---
 function makeCard(fw) {
   const el = document.createElement("article");
-  el.className = "card";
+  const isOnDevice = detectedFwId === fw.id;
+  el.className = "card" + (isOnDevice ? " on-device" : "");
   el.dataset.fwId = fw.id;
   el.style.setProperty("--accent", fw.accent || "#42f5f5");
   const isCommunity = fw.origin === "community";
+  const upInfo = updatesData && updatesData.firmwares ? updatesData.firmwares[fw.id] : null;
   const dropBadge = fw.badge === "new"
     ? `<span class="badge new-drop">✨ NEW</span>`
     : fw.badge === "updated"
     ? `<span class="badge upd-drop">↑ UPDATED</span>` : "";
+  const onHwBadge = isOnDevice ? `<span class="badge on-hw">🟢 ON YOUR SMK-37</span>` : "";
+  const upBadge = (upInfo && upInfo.hasUpdate && upInfo.latestTag)
+    ? `<a class="badge up-avail" href="${upInfo.latestUrl || fw.upstream || "#"}" target="_blank" rel="noopener" title="Newer upstream release detected by nightly radar">🔔 ${upInfo.latestTag}</a>`
+    : "";
   const badges = [
+    onHwBadge,
     dropBadge,
+    upBadge,
     isCommunity ? `<span class="badge community">🌐 Community</span>` : `<span class="badge rasta">⚡ Rasta Port</span>`,
     `<span class="badge">${fw.category}</span>`,
     fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : "",
@@ -2653,8 +2996,9 @@ function makeCard(fw) {
     : "";
   const upSlug = (fw.upstream || "").replace(/^https?:\/\/github\.com\//i, "");
   const upAuthor = upSlug.split("/")[0];
+  const starStr = (upInfo && upInfo.stars >= 5) ? ` · ★ ${upInfo.stars}` : "";
   const authorHtml = fw.upstream && upAuthor
-    ? `<div style="font-size:12.5px;color:var(--muted);margin-top:2px">by <a href="${fw.upstream}" target="_blank" rel="noopener">@${upAuthor}</a></div>`
+    ? `<div style="font-size:12.5px;color:var(--muted);margin-top:2px">by <a href="${fw.upstream}" target="_blank" rel="noopener">@${upAuthor}</a>${starStr}</div>`
     : "";
 
   const isFav = favorites.has(fw.id);
@@ -2669,6 +3013,7 @@ function makeCard(fw) {
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
           ${badges}
+          <button class="link-btn" type="button" title="Copy direct share link (?fw=${fw.id})" aria-label="Copy share link">🔗</button>
           <button class="cmp-btn${isCmp ? " on" : ""}" data-cmp-id="${fw.id}" type="button" title="${isCmp ? "Remove from comparison" : "Add to side-by-side compare (up to 3)"}" aria-label="Toggle compare">⚖</button>
           <button class="fav-btn${isFav ? " on" : ""}" type="button" title="${isFav ? "Remove from favorites" : "Add to favorites"}" aria-label="Toggle favorite">${isFav ? "♥" : "♡"}</button>
         </div>
@@ -2679,6 +3024,17 @@ function makeCard(fw) {
       <div class="card-actions"></div>
     </div>
   `;
+  const linkBtn = el.querySelector(".link-btn");
+  linkBtn.addEventListener("click", () => {
+    const shareUrl = `${location.origin}${location.pathname}?fw=${encodeURIComponent(fw.id)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+    history.replaceState(null, "", `?fw=${encodeURIComponent(fw.id)}`);
+    linkBtn.textContent = "✓";
+    linkBtn.classList.add("copied");
+    setTimeout(() => { linkBtn.textContent = "🔗"; linkBtn.classList.remove("copied"); }, 1400);
+  });
   el.querySelector(".cmp-btn").addEventListener("click", () => toggleCompare(fw.id));
   el.querySelector(".fav-btn").addEventListener("click", () => toggleFav(fw.id));
 
@@ -2961,6 +3317,11 @@ async function loadLivePulse(force = false) {
         return;
       }
     } catch (_) {}
+    if (pulseData && Array.isArray(pulseData.items) && pulseData.items.length) {
+      renderLivePulseItems(pulseData.items.slice(0, 6), pulseData.generatedAt || Date.now());
+      if ($pulseSub) $pulseSub.textContent = `Nightly Radar snapshot (${pulseData.updated || ""}) · click ↻ Refresh Live for real-time GitHub API check`;
+      return;
+    }
   }
   if ($btnRefreshPulse) $btnRefreshPulse.disabled = true;
   if ($pulseDot) $pulseDot.className = "dot warn";
@@ -3303,10 +3664,285 @@ function populateCheckerPresets() {
   });
 }
 
+// --- Live WebMIDI Hardware Tester ---
+(() => {
+  const $kb = document.getElementById("mtKeyboard");
+  const $pads = document.getElementById("mtPads");
+  const $ccGrid = document.getElementById("mtCcGrid");
+  const $log = document.getElementById("mtLog");
+  const $connect = document.getElementById("mtConnectBtn");
+  const $portPick = document.getElementById("mtPortPick");
+  const $reset = document.getElementById("mtResetBtn");
+  const $clearLog = document.getElementById("mtClearLog");
+  const $synthChk = document.getElementById("mtSynthChk");
+  const $dot = document.getElementById("mtDot");
+  const $badge = document.getElementById("mtBadge");
+  const $keyCnt = document.getElementById("mtKeyCnt");
+  const $padCnt = document.getElementById("mtPadCnt");
+  const $ccCnt = document.getElementById("mtCcCnt");
+  const $lastEvt = document.getElementById("mtLastEvt");
+  const $velBadge = document.getElementById("mtVelBadge");
+  const $pitchFill = document.getElementById("mtPitchFill");
+  const $pitchVal = document.getElementById("mtPitchVal");
+  const $modFill = document.getElementById("mtModFill");
+  const $modLbl = document.getElementById("mtModLbl");
+  const $sustain = document.getElementById("mtSustainLamp");
+  const $statKeys = document.getElementById("mtStatKeys");
+  const $statPads = document.getElementById("mtStatPads");
+  if (!$kb || !$pads) return;
+
+  const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const BLACK_SET = new Set([1, 3, 6, 8, 10]);
+  const keyEls = new Map();
+  const padEls = new Map();
+  const testedKeys = new Set();
+  const testedPads = new Set();
+  const ccStats = new Map();
+  const logLines = [];
+  let testerAccess = null;
+  let audioCtx = null;
+
+  // Build 37-key SMK-37 keybed (F3 = MIDI 53 .. F6 = MIDI 89)
+  const wRow = document.createElement("div");
+  wRow.className = "mt-wrow";
+  $kb.appendChild(wRow);
+  const whites = [];
+  for (let n = 53; n <= 89; n++) {
+    if (!BLACK_SET.has(n % 12)) whites.push(n);
+  }
+  whites.forEach((n) => {
+    const k = document.createElement("div");
+    k.className = "mt-wkey";
+    k.textContent = `${NOTE_NAMES[n % 12]}${Math.floor(n / 12) - 1}`;
+    wRow.appendChild(k);
+    keyEls.set(n, k);
+  });
+  let wIdx = 0;
+  for (let n = 53; n <= 89; n++) {
+    if (!BLACK_SET.has(n % 12)) {
+      wIdx++;
+    } else {
+      const b = document.createElement("div");
+      b.className = "mt-bkey";
+      const pct = (wIdx / whites.length) * 100;
+      b.style.left = `calc(${pct.toFixed(3)}% - 1.3%)`;
+      b.title = `${NOTE_NAMES[n % 12]}${Math.floor(n / 12) - 1} (MIDI ${n})`;
+      $kb.appendChild(b);
+      keyEls.set(n, b);
+    }
+  }
+
+  // Build 16 RGB pad tiles (MIDI 36..51)
+  for (let i = 0; i < 16; i++) {
+    const note = 36 + i;
+    const p = document.createElement("div");
+    p.className = "mt-pad";
+    p.innerHTML = `<span>P${i + 1}</span><small>N${note}</small>`;
+    $pads.appendChild(p);
+    padEls.set(note, p);
+  }
+
+  function playTestBeep(note, vel) {
+    if (!$synthChk || !$synthChk.checked) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(440 * Math.pow(2, (note - 69) / 12), t);
+    const amp = Math.max(0.03, (vel / 127) * 0.18);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(amp, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.3);
+  }
+
+  function pushLog(line) {
+    const ts = new Date().toLocaleTimeString([], { hour12: false });
+    logLines.unshift(`[${ts}] ${line}`);
+    if (logLines.length > 40) logLines.length = 40;
+    $log.textContent = logLines.join("\n");
+  }
+
+  function updateCounters(evtText) {
+    $keyCnt.textContent = `${testedKeys.size} / 37`;
+    $padCnt.textContent = `${testedPads.size} / 16`;
+    $ccCnt.textContent = String(ccStats.size);
+    $statKeys.classList.toggle("ok", testedKeys.size >= 37);
+    $statPads.classList.toggle("ok", testedPads.size >= 16);
+    if (evtText) $lastEvt.textContent = evtText;
+  }
+
+  function renderCcGrid() {
+    if (!ccStats.size) {
+      $ccGrid.innerHTML = `<div style="color:var(--muted);font-size:12.5px">Turn any encoder or move any fader on your SMK-37 to inspect its live CC value and 0–127 sweep range.</div>`;
+      return;
+    }
+    $ccGrid.innerHTML = "";
+    [...ccStats.entries()].sort((a, b) => a[0] - b[0]).forEach(([cc, st]) => {
+      const d = document.createElement("div");
+      d.className = "mt-cc";
+      const pct = Math.round((st.val / 127) * 100);
+      const fullSweep = st.min <= 2 && st.max >= 125;
+      d.innerHTML = `
+        <div class="mt-cc-top"><span>CC ${cc}</span><span style="color:var(--cyan)">${st.val}</span></div>
+        <div class="mt-cc-track"><div class="mt-cc-fill" style="width:${pct}%"></div></div>
+        <div class="mt-cc-range"><span>min ${st.min}</span><span style="color:${fullSweep ? "var(--ok)" : "var(--muted)"}">${fullSweep ? "✓ full" : `max ${st.max}`}</span></div>
+      `;
+      $ccGrid.appendChild(d);
+    });
+  }
+
+  function onMidiMsg(ev) {
+    const d = ev.data;
+    if (!d || !d.length) return;
+    const status = d[0];
+    if (status >= 0xf8) return; // ignore active sensing / clock spam
+    const type = status & 0xf0;
+    const ch = (status & 0x0f) + 1;
+    const d1 = d[1] || 0;
+    const d2 = d[2] || 0;
+    const hex = [...d].slice(0, 6).map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+
+    if (type === 0x90 && d2 > 0) {
+      const nm = `${NOTE_NAMES[d1 % 12]}${Math.floor(d1 / 12) - 1}`;
+      $velBadge.textContent = `Vel: ${d2} (${nm})`;
+      playTestBeep(d1, d2);
+      if (ch === 10 || (d1 >= 36 && d1 <= 51 && !keyEls.has(d1))) {
+        const padNote = d1 >= 36 && d1 <= 51 ? d1 : 36 + (d1 % 16);
+        const pel = padEls.get(padNote);
+        if (pel) { pel.classList.add("active", "tested"); }
+        testedPads.add(padNote);
+      }
+      const kel = keyEls.get(d1);
+      if (kel) { kel.classList.add("active", "tested"); testedKeys.add(d1); }
+      updateCounters(`Note On ${nm} v${d2}`);
+      pushLog(`CH${ch} NOTE ON  ${nm.padEnd(4)} (MIDI ${d1}) vel=${d2}  [${hex}]`);
+    } else if (type === 0x80 || (type === 0x90 && d2 === 0)) {
+      const kel = keyEls.get(d1);
+      if (kel) kel.classList.remove("active");
+      const pel = padEls.get(d1);
+      if (pel) pel.classList.remove("active");
+    } else if (type === 0xb0) {
+      if (d1 === 1) {
+        $modFill.style.height = `${Math.round((d2 / 127) * 100)}%`;
+        $modLbl.textContent = `Mod ${d2}`;
+      } else if (d1 === 64) {
+        const on = d2 >= 64;
+        $sustain.classList.toggle("on", on);
+        $sustain.textContent = `Sustain: ${on ? "ON" : "OFF"}`;
+      }
+      const cur = ccStats.get(d1) || { val: d2, min: d2, max: d2 };
+      cur.val = d2;
+      if (d2 < cur.min) cur.min = d2;
+      if (d2 > cur.max) cur.max = d2;
+      ccStats.set(d1, cur);
+      renderCcGrid();
+      updateCounters(`CC ${d1} = ${d2}`);
+      pushLog(`CH${ch} CC #${String(d1).padEnd(3)} val=${String(d2).padEnd(3)}         [${hex}]`);
+    } else if (type === 0xe0) {
+      const pb = ((d2 << 7) | d1) - 8192;
+      const pct = Math.max(0, Math.min(100, ((pb + 8192) / 16383) * 100));
+      $pitchFill.style.height = `${pct.toFixed(1)}%`;
+      $pitchVal.textContent = `PB: ${pb >= 0 ? "+" : ""}${pb}`;
+      updateCounters(`Pitch ${pb}`);
+      pushLog(`CH${ch} PITCH BEND ${pb}          [${hex}]`);
+    } else if (status === 0xf0) {
+      updateCounters(`SysEx (${d.length} B)`);
+      pushLog(`SYSEX ${d.length} bytes [${hex}...]`);
+    }
+  }
+
+  function bindPorts() {
+    if (!testerAccess) return;
+    const selId = $portPick.value;
+    let bound = 0;
+    for (const inp of testerAccess.inputs.values()) {
+      const active = !selId || inp.id === selId;
+      inp.onmidimessage = active ? onMidiMsg : null;
+      if (active) bound++;
+    }
+    $dot.className = bound ? "dot ok" : "dot warn";
+    $badge.textContent = bound ? `Listening (${bound} port${bound > 1 ? "s" : ""})` : "No MIDI Inputs";
+    $badge.className = bound ? "badge live" : "badge ram";
+  }
+
+  function refreshPortList() {
+    if (!testerAccess) return;
+    const prev = $portPick.value;
+    $portPick.innerHTML = `<option value="">-- All MIDI Inputs --</option>`;
+    let smkId = "";
+    for (const inp of testerAccess.inputs.values()) {
+      const opt = document.createElement("option");
+      opt.value = inp.id;
+      opt.textContent = inp.name || inp.id;
+      $portPick.appendChild(opt);
+      if (!smkId && /smk|m-vave|sinco|fm-1|felucca|midi/i.test(inp.name || "")) smkId = inp.id;
+    }
+    if (prev && [...$portPick.options].some((o) => o.value === prev)) $portPick.value = prev;
+    else if (smkId) $portPick.value = smkId;
+    bindPorts();
+  }
+
+  $connect.addEventListener("click", async () => {
+    if (!navigator.requestMIDIAccess) {
+      alert("WebMIDI requires Chrome, Edge, or Brave on desktop.");
+      return;
+    }
+    try {
+      testerAccess = await navigator.requestMIDIAccess({ sysex: false });
+      testerAccess.onstatechange = refreshPortList;
+      refreshPortList();
+      pushLog("Connected to WebMIDI! Press every key, pad, knob, and fader to verify.");
+    } catch (e) {
+      $dot.className = "dot err";
+      $badge.textContent = "Permission Denied";
+      pushLog("WebMIDI error: " + (e.message || e));
+    }
+  });
+  $portPick.addEventListener("change", bindPorts);
+  $reset.addEventListener("click", () => {
+    testedKeys.clear();
+    testedPads.clear();
+    ccStats.clear();
+    keyEls.forEach((el) => el.classList.remove("tested", "active"));
+    padEls.forEach((el) => el.classList.remove("tested", "active"));
+    renderCcGrid();
+    updateCounters("—");
+    $velBadge.textContent = "Vel: —";
+    $pitchFill.style.height = "50%";
+    $pitchVal.textContent = "PB: 0";
+    $modFill.style.height = "0%";
+    $modLbl.textContent = "Mod 0";
+    $sustain.classList.remove("on");
+    $sustain.textContent = "Sustain: OFF";
+  });
+  $clearLog.addEventListener("click", () => { logLines.length = 0; $log.textContent = ""; });
+})();
+
 Promise.all([
-  fetch("./catalog.json").then((r) => r.json()).then((d) => { catalog = d; renderFirmwares(); populateCheckerPresets(); if (feedData) renderFeed(); }),
+  fetch("./catalog.json").then((r) => r.json()).then((d) => {
+    catalog = d;
+    renderFirmwares();
+    renderRecentBar();
+    populateCheckerPresets();
+    if (feedData) renderFeed();
+    const fwParam = new URLSearchParams(location.search).get("fw");
+    if (fwParam) jumpToFirmware(fwParam);
+  }),
   fetch("./feed.json").then((r) => r.json()).then((d) => { feedData = d; renderFeed(); }),
-  fetch("./tools.json").then((r) => r.json()).then((d) => { toolsData = d; renderTools(); })
+  fetch("./tools.json").then((r) => r.json()).then((d) => { toolsData = d; renderTools(); }),
+  fetch("./updates.json").then((r) => r.ok ? r.json() : null).then((d) => {
+    if (d) { updatesData = d; if (catalog) renderFirmwares(); }
+  }).catch(() => {}),
+  fetch("./pulse.json").then((r) => r.ok ? r.json() : null).then((d) => {
+    if (d) { pulseData = d; if (location.hash === "#feed" && !pulseLoaded) loadLivePulse(false); }
+  }).catch(() => {})
 ]).catch((e) => console.error(e));
 </script>
 </body>

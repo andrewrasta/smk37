@@ -49,7 +49,7 @@
           "author": "joakimeriksson / andrewrasta",
           "url": "https://andrewrasta.github.io/fm1-emu/smk37/",
           "badge": "WebAssembly",
-          "desc": "Run all 75 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
+          "desc": "Run all 80 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
         },
         {
           "name": "fm1-emu (v0.6.1 · AU / VST3 / CLAP)",
