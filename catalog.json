@@ -27,11 +27,11 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "packages": {
-        "pro": "firmware/jiant-smk37.fwsc",
-        "elite": "firmware/jiant-smk37-elite.fwsc",
-        "mke": "firmware/jiant-smk37-mke.fwsc"
+        "pro": "./firmware/jiant-smk37.fwsc",
+        "elite": "./firmware/jiant-smk37-elite.fwsc",
+        "mke": "./firmware/jiant-smk37-mke.fwsc"
       },
-      "image": "img/jiant.png",
+      "image": "./img/jiant.png",
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
       "note": "Full Flash Saves + Song Generator (GEN) + WebMIDI OTA switching. Recommended for everyday hardware use.",
       "origin": "rasta",
@@ -78,11 +78,11 @@
         "wheels": "Pitch Bend + Mod Wheel + TRS MIDI OUT (3.5mm jack)"
       },
       "packages": {
-        "pro": "firmware/jiant-v10-smk37.fwsc",
-        "elite": "firmware/jiant-v10-smk37-elite.fwsc",
-        "mke": "firmware/jiant-v10-smk37-mke.fwsc"
+        "pro": "./firmware/jiant-v10-smk37.fwsc",
+        "elite": "./firmware/jiant-v10-smk37-elite.fwsc",
+        "mke": "./firmware/jiant-v10-smk37-mke.fwsc"
       },
-      "image": "img/jiant-v10.png",
+      "image": "./img/jiant-v10.png",
       "origin": "rasta",
       "audio": "./audio/jiant-v10.mp3",
       "audioTakes": [
@@ -117,9 +117,9 @@
       "docs": "https://github.com/andrewrasta/clipper-fm1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/clipper-fm1/releases/tag/v1.3.1-smk37.1",
       "packages": {
-        "pro": "firmware/clipper-smk37.fwsc",
-        "elite": "firmware/clipper-smk37-elite.fwsc",
-        "mke": "firmware/clipper-smk37-mke.fwsc"
+        "pro": "./firmware/clipper-smk37.fwsc",
+        "elite": "./firmware/clipper-smk37-elite.fwsc",
+        "mke": "./firmware/clipper-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -127,7 +127,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/clipper.png",
+      "image": "./img/clipper.png",
       "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/",
       "origin": "rasta",
       "audio": "./audio/clipper.mp3",
@@ -163,9 +163,9 @@
       "docs": "https://github.com/andrewrasta/fm1-loom/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.25-smk37.1",
       "packages": {
-        "pro": "firmware/loom-smk37.fwsc",
-        "elite": "firmware/loom-smk37-elite.fwsc",
-        "mke": "firmware/loom-smk37-mke.fwsc"
+        "pro": "./firmware/loom-smk37.fwsc",
+        "elite": "./firmware/loom-smk37-elite.fwsc",
+        "mke": "./firmware/loom-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -173,7 +173,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/loom.png",
+      "image": "./img/loom.png",
       "origin": "rasta",
       "audio": "./audio/loom.mp3",
       "audioTakes": [
@@ -201,9 +201,9 @@
       "summary": "Dark ambient, drone, and experimental multi-engine synth with rich FX and visual themes.",
       "releaseTag": "v3.0-smk37.1",
       "packages": {
-        "pro": "firmware/grimm-smk37.fwsc",
-        "elite": "firmware/grimm-smk37-elite.fwsc",
-        "mke": "firmware/grimm-smk37-mke.fwsc"
+        "pro": "./firmware/grimm-smk37.fwsc",
+        "elite": "./firmware/grimm-smk37-elite.fwsc",
+        "mke": "./firmware/grimm-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -211,7 +211,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/grimm.png",
+      "image": "./img/grimm.png",
       "fork": "https://github.com/andrewrasta/grimm",
       "docs": "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v3.0-smk37.1",
@@ -250,9 +250,9 @@
       "docs": "https://github.com/andrewrasta/hortator/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/hortator/releases/tag/drum-v1.0.1-smk37.1",
       "packages": {
-        "pro": "firmware/hortator-smk37.fwsc",
-        "elite": "firmware/hortator-smk37-elite.fwsc",
-        "mke": "firmware/hortator-smk37-mke.fwsc"
+        "pro": "./firmware/hortator-smk37.fwsc",
+        "elite": "./firmware/hortator-smk37-elite.fwsc",
+        "mke": "./firmware/hortator-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -260,7 +260,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/hortator.png",
+      "image": "./img/hortator.png",
       "origin": "rasta"
     },
     {
@@ -277,9 +277,9 @@
       "docs": "https://github.com/andrewrasta/dxsloop/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/dxsloop/releases/tag/v4.0.2-smk37.1",
       "packages": {
-        "pro": "firmware/sloopdx-smk37.fwsc",
-        "elite": "firmware/sloopdx-smk37-elite.fwsc",
-        "mke": "firmware/sloopdx-smk37-mke.fwsc"
+        "pro": "./firmware/sloopdx-smk37.fwsc",
+        "elite": "./firmware/sloopdx-smk37-elite.fwsc",
+        "mke": "./firmware/sloopdx-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -287,7 +287,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/sloopdx.png",
+      "image": "./img/sloopdx.png",
       "editor": "https://dx7.designburgapps.com/webapp/editor/",
       "origin": "rasta",
       "audio": "./audio/sloopdx.mp3",
@@ -320,9 +320,9 @@
       "summary": "Hyper-expressive polysynth and sound-design workstation with deep modulation.",
       "releaseTag": "v1.5-smk37.1",
       "packages": {
-        "pro": "firmware/hyp1-smk37.fwsc",
-        "elite": "firmware/hyp1-smk37-elite.fwsc",
-        "mke": "firmware/hyp1-smk37-mke.fwsc"
+        "pro": "./firmware/hyp1-smk37.fwsc",
+        "elite": "./firmware/hyp1-smk37-elite.fwsc",
+        "mke": "./firmware/hyp1-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -330,7 +330,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/hyp1.png",
+      "image": "./img/hyp1.png",
       "fork": "https://github.com/andrewrasta/fm1-HYP1",
       "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1",
@@ -365,9 +365,9 @@
       "summary": "Juno-106 inspired analog-style polysynth with lush chorus, sub-oscillator, and fader control.",
       "releaseTag": "v0.7-smk37.1",
       "packages": {
-        "pro": "firmware/fm-106-smk37.fwsc",
-        "elite": "firmware/fm-106-smk37-elite.fwsc",
-        "mke": "firmware/fm-106-smk37-mke.fwsc"
+        "pro": "./firmware/fm-106-smk37.fwsc",
+        "elite": "./firmware/fm-106-smk37-elite.fwsc",
+        "mke": "./firmware/fm-106-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -375,7 +375,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/fm106.png",
+      "image": "./img/fm106.png",
       "fork": "https://github.com/andrewrasta/fm-106",
       "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v1.02-smk37.1",
@@ -410,9 +410,9 @@
       "summary": "Polysynth and arpeggiator built on Felucca with 24 factory programs and hands-on filter controls.",
       "releaseTag": "v1.2-smk37.1",
       "packages": {
-        "pro": "firmware/golana-smk37.fwsc",
-        "elite": "firmware/golana-smk37-elite.fwsc",
-        "mke": "firmware/golana-smk37-mke.fwsc"
+        "pro": "./firmware/golana-smk37.fwsc",
+        "elite": "./firmware/golana-smk37-elite.fwsc",
+        "mke": "./firmware/golana-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -420,7 +420,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/golana.png",
+      "image": "./img/golana.png",
       "fork": "https://github.com/andrewrasta/Golana",
       "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.3-smk37.1",
@@ -456,9 +456,9 @@
       "summary": "Physical-modeled kalimba and acoustic percussion synthesizer with plate reverb, screen reader support, and 128-packet SysEx streaming.",
       "releaseTag": "v0.7.0-smk37.1",
       "packages": {
-        "pro": "firmware/fimba-0.7.0-smk37.fwsc",
-        "elite": "firmware/fimba-0.7.0-smk37-elite.fwsc",
-        "mke": "firmware/fimba-0.7.0-smk37-mke.fwsc"
+        "pro": "./firmware/fimba-0.7.0-smk37.fwsc",
+        "elite": "./firmware/fimba-0.7.0-smk37-elite.fwsc",
+        "mke": "./firmware/fimba-0.7.0-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -466,7 +466,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/fimba.png",
+      "image": "./img/fimba.png",
       "fork": "https://github.com/andrewrasta/fm1-fimba",
       "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.7.0-smk37.1",
@@ -501,9 +501,9 @@
       "summary": "Yamaha CS-series inspired dual-layer analog-style polysynth with smart sound randomizer.",
       "releaseTag": "v0.3.4-smk37.1",
       "packages": {
-        "pro": "firmware/cs-1-smk37.fwsc",
-        "elite": "firmware/cs-1-smk37-elite.fwsc",
-        "mke": "firmware/cs-1-smk37-mke.fwsc"
+        "pro": "./firmware/cs-1-smk37.fwsc",
+        "elite": "./firmware/cs-1-smk37-elite.fwsc",
+        "mke": "./firmware/cs-1-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -511,7 +511,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/cs1.png",
+      "image": "./img/cs1.png",
       "fork": "https://github.com/andrewrasta/CS-1",
       "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1",
@@ -549,9 +549,9 @@
       "docs": "https://github.com/andrewrasta/jangada/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/jangada/releases/tag/v1.0.1-smk37.1",
       "packages": {
-        "pro": "firmware/jangada-smk37.fwsc",
-        "elite": "firmware/jangada-smk37-elite.fwsc",
-        "mke": "firmware/jangada-smk37-mke.fwsc"
+        "pro": "./firmware/jangada-smk37.fwsc",
+        "elite": "./firmware/jangada-smk37-elite.fwsc",
+        "mke": "./firmware/jangada-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -559,7 +559,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/jangada.png",
+      "image": "./img/jangada.png",
       "editor": "https://zednaked.github.io/jangada/webapp/editor/",
       "origin": "rasta",
       "audio": "./audio/jangada.mp3",
@@ -595,9 +595,9 @@
       "docs": "https://github.com/andrewrasta/fm1-tribe/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-tribe/releases/tag/v0.3-smk37.1",
       "packages": {
-        "pro": "firmware/tribe-smk37.fwsc",
-        "elite": "firmware/tribe-smk37-elite.fwsc",
-        "mke": "firmware/tribe-smk37-mke.fwsc"
+        "pro": "./firmware/tribe-smk37.fwsc",
+        "elite": "./firmware/tribe-smk37-elite.fwsc",
+        "mke": "./firmware/tribe-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -605,7 +605,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/tribe.png",
+      "image": "./img/tribe.png",
       "origin": "rasta",
       "audio": "./audio/tribe.mp3",
       "audioTakes": [
@@ -640,9 +640,9 @@
       "docs": "https://github.com/andrewrasta/fm1-x0x-rmx/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-x0x-rmx/releases/tag/v1.1.0-smk37.1",
       "packages": {
-        "pro": "firmware/x0x-rmx-smk37.fwsc",
-        "elite": "firmware/x0x-rmx-smk37-elite.fwsc",
-        "mke": "firmware/x0x-rmx-smk37-mke.fwsc"
+        "pro": "./firmware/x0x-rmx-smk37.fwsc",
+        "elite": "./firmware/x0x-rmx-smk37-elite.fwsc",
+        "mke": "./firmware/x0x-rmx-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -650,7 +650,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/x0x-rmx.png",
+      "image": "./img/x0x-rmx.png",
       "origin": "rasta",
       "audio": "./audio/x0x-rmx.mp3",
       "audioTakes": [
@@ -685,9 +685,9 @@
       "docs": "https://github.com/andrewrasta/LCD-4/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/LCD-4/releases/tag/v1.0.0-smk37.1",
       "packages": {
-        "pro": "firmware/lcd4-smk37.fwsc",
-        "elite": "firmware/lcd4-smk37-elite.fwsc",
-        "mke": "firmware/lcd4-smk37-mke.fwsc"
+        "pro": "./firmware/lcd4-smk37.fwsc",
+        "elite": "./firmware/lcd4-smk37-elite.fwsc",
+        "mke": "./firmware/lcd4-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -695,7 +695,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/lcd4.png",
+      "image": "./img/lcd4.png",
       "origin": "rasta",
       "audio": "./audio/lcd4.mp3",
       "audioTakes": [
@@ -727,9 +727,9 @@
       "summary": "Compact multi-engine groovebox with custom sequencing and effects.",
       "releaseTag": "v0.5.0-smk37.1",
       "packages": {
-        "pro": "firmware/pigeon-smk37.fwsc",
-        "elite": "firmware/pigeon-smk37-elite.fwsc",
-        "mke": "firmware/pigeon-smk37-mke.fwsc"
+        "pro": "./firmware/pigeon-smk37.fwsc",
+        "elite": "./firmware/pigeon-smk37-elite.fwsc",
+        "mke": "./firmware/pigeon-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -737,7 +737,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/pigeon.png",
+      "image": "./img/pigeon.png",
       "fork": "https://github.com/andrewrasta/pigeon",
       "docs": "https://github.com/andrewrasta/pigeon/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/pigeon/releases/tag/v0.5.0-smk37.1",
@@ -754,9 +754,9 @@
       "summary": "Sega Genesis / Mega Drive YM2612 (OPN2) 4-operator FM chiptune synthesizer.",
       "releaseTag": "v2.0.0-smk37.1",
       "packages": {
-        "pro": "firmware/opn-1-smk37.fwsc",
-        "elite": "firmware/opn-1-smk37-elite.fwsc",
-        "mke": "firmware/opn-1-smk37-mke.fwsc"
+        "pro": "./firmware/opn-1-smk37.fwsc",
+        "elite": "./firmware/opn-1-smk37-elite.fwsc",
+        "mke": "./firmware/opn-1-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -764,7 +764,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/opn1.png",
+      "image": "./img/opn1.png",
       "fork": "https://github.com/andrewrasta/opn-1",
       "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1",
@@ -794,9 +794,9 @@
       "summary": "Commodore 64 MOS 6581/8580 SID chip synthesizer with ring mod, hard sync, and wavetable arps.",
       "releaseTag": "v1.0.0-smk37.1",
       "packages": {
-        "pro": "firmware/sid-1-smk37.fwsc",
-        "elite": "firmware/sid-1-smk37-elite.fwsc",
-        "mke": "firmware/sid-1-smk37-mke.fwsc"
+        "pro": "./firmware/sid-1-smk37.fwsc",
+        "elite": "./firmware/sid-1-smk37-elite.fwsc",
+        "mke": "./firmware/sid-1-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -804,7 +804,7 @@
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
-      "image": "img/sid1.png",
+      "image": "./img/sid1.png",
       "fork": "https://github.com/andrewrasta/sid-1",
       "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
@@ -1517,7 +1517,25 @@
         "pro": "./firmware/zp12-3.0-smk37.fwsc",
         "elite": "./firmware/zp12-3.0-smk37-elite.fwsc",
         "mke": "./firmware/zp12-3.0-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/zp12.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.2,
+          "Pattern 1"
+        ],
+        [
+          3.34,
+          6.54,
+          "Pattern 2"
+        ],
+        [
+          6.68,
+          9.88,
+          "Pattern 3"
+        ]
+      ]
     },
     {
       "id": "unholy-union",
@@ -1700,7 +1718,7 @@
     {
       "id": "bytemania",
       "name": "Bytemania",
-      "version": "1.0",
+      "version": "1.3.3",
       "badge": "new",
       "origin": "rasta",
       "category": "chiptune",
@@ -2233,7 +2251,7 @@
     {
       "id": "aisling",
       "name": "AISLING",
-      "version": "1.8.2",
+      "version": "1.12",
       "origin": "community",
       "author": "stephencummins",
       "category": "synth",
@@ -2242,7 +2260,7 @@
       "testedOnHardware": false,
       "image": "./img/aisling.png",
       "upstream": "https://github.com/stephencummins/smk37-aisling",
-      "releaseUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.8.2",
+      "releaseUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.12",
       "summary": "Dreamlike ambient & generative synthesizer ported to M-Vave SMK-37 Elite by @stephencummins (Elite-only build).",
       "note": "Community build currently available for SMK-37 Elite only.",
       "controls": {
@@ -2252,7 +2270,7 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "elite": "./firmware/community/aisling-smk37-elite.fwsc"
+        "elite": "./firmware/community/aisling-1.12-smk37-elite.fwsc"
       },
       "audio": "./audio/aisling.mp3",
       "audioTakes": [
@@ -2271,7 +2289,8 @@
           10.29,
           "Engine · Lead"
         ]
-      ]
+      ],
+      "badge": "updated"
     },
     {
       "id": "jamesos",
@@ -2568,7 +2587,7 @@
     {
       "id": "skiff",
       "name": "Skiff",
-      "version": "2.7.2",
+      "version": "2.8",
       "origin": "community",
       "author": "illuminus5",
       "category": "synth",
@@ -2577,7 +2596,7 @@
       "testedOnHardware": true,
       "image": "./img/skiff.png",
       "upstream": "https://github.com/illuminus5/skiff",
-      "releaseUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.7.2",
+      "releaseUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.8",
       "summary": "Flagship native SMK-37 Eurorack modular synthesizer & patchable rack by @illuminus5 (238★) — patch oscillators, filters, LFOs, sequencers, and effects right on the 240x240 screen.",
       "controls": {
         "keys": "37 velocity keys with native SMK-37 support",
@@ -2586,9 +2605,9 @@
         "wheels": "Pitch Bend & Mod Wheel + encoders K1-K8"
       },
       "packages": {
-        "pro": "./firmware/community/skiff-2.7.2-smk37.fwsc",
-        "elite": "./firmware/community/skiff-2.7.2-smk37-elite.fwsc",
-        "mke": "./firmware/community/skiff-2.7.2-smk37-mke.fwsc"
+        "pro": "./firmware/community/skiff-2.8-smk37.fwsc",
+        "elite": "./firmware/community/skiff-2.8-smk37-elite.fwsc",
+        "mke": "./firmware/community/skiff-2.8-smk37-mke.fwsc"
       },
       "audio": "./audio/skiff.mp3",
       "audioTakes": [
@@ -2607,12 +2626,13 @@
           10.29,
           "Engine · Lead"
         ]
-      ]
+      ],
+      "badge": "updated"
     },
     {
       "id": "obervave",
       "name": "OberVave",
-      "version": "3.8",
+      "version": "4.0",
       "origin": "community",
       "author": "zvenson",
       "category": "synth",
@@ -2621,7 +2641,7 @@
       "testedOnHardware": true,
       "image": "./img/obervave.png",
       "upstream": "https://github.com/zvenson/obervave",
-      "releaseUrl": "https://github.com/zvenson/obervave/releases/tag/v3.8",
+      "releaseUrl": "https://github.com/zvenson/obervave/releases/tag/v4.0",
       "summary": "Classic Oberheim OB-Xa analog polysynth emulation by @zvenson (80★) with native SMK-37 support — huge brass pads, split/double voice layers, stereo pan spread, and rich chorus.",
       "controls": {
         "keys": "37 velocity keys (ideal for lush OB-Xa chords & splits)",
@@ -2630,9 +2650,9 @@
         "wheels": "Pitch Bend & Mod Wheel + 8 rotary encoders"
       },
       "packages": {
-        "pro": "./firmware/community/obervave-3.8-smk37.fwsc",
-        "elite": "./firmware/community/obervave-3.8-smk37-elite.fwsc",
-        "mke": "./firmware/community/obervave-3.8-smk37-mke.fwsc"
+        "pro": "./firmware/community/obervave-4.0-smk37.fwsc",
+        "elite": "./firmware/community/obervave-4.0-smk37-elite.fwsc",
+        "mke": "./firmware/community/obervave-4.0-smk37-mke.fwsc"
       },
       "audio": "./audio/obervave.mp3",
       "audioTakes": [
@@ -2651,7 +2671,8 @@
           10.29,
           "Engine · Lead"
         ]
-      ]
+      ],
+      "badge": "updated"
     },
     {
       "id": "fmini-1",
@@ -3096,7 +3117,7 @@
     {
       "id": "sloop3",
       "name": "SLOOP 3",
-      "version": "3.4.4",
+      "version": "3.5.2",
       "badge": "new",
       "origin": "community",
       "author": "JFUnna-Ruan / isod89",
@@ -3106,7 +3127,7 @@
       "testedOnHardware": true,
       "image": "./img/sloop3.png",
       "upstream": "https://github.com/JFUnna-Ruan/sloop3-smk37",
-      "releaseUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.4.4-smk37-2",
+      "releaseUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.2-smk37",
       "summary": "Next-generation SLOOP 3 groovebox written from scratch by @isod89 and ported natively to SMK-37 Pro & Elite by @JFUnna-Ruan — full 37 velocity keys, 16 RGB pads, 8 knobs, 4 faders, pedal & TRS MIDI.",
       "controls": {
         "keys": "37 velocity keys across multi-track synth & drum engines",
@@ -3115,8 +3136,8 @@
         "wheels": "Pitch Bend & Mod Wheel + sustain pedal"
       },
       "packages": {
-        "pro": "./firmware/community/sloop3-3.4.4-smk37.fwsc",
-        "elite": "./firmware/community/sloop3-3.4.4-smk37-elite.fwsc"
+        "pro": "./firmware/community/sloop3-3.5.2-smk37.fwsc",
+        "elite": "./firmware/community/sloop3-3.5.2-smk37-elite.fwsc"
       },
       "audio": "./audio/sloop3.mp3",
       "audioTakes": [

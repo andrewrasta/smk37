@@ -48,7 +48,8 @@ function isRedCrashScreen(lcd) {
 }
 
 async function testFirmware(wasmBytes, jitImports, fw) {
-  const pkgPath = join(HUB_DIR, fw.packages.pro);
+  const relPkg = fw.packages?.pro || fw.packages?.elite || fw.packages?.mke;
+  const pkgPath = join(HUB_DIR, relPkg);
   const bytes = new Uint8Array(readFileSync(pkgPath));
 
   let x;

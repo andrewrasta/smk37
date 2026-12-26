@@ -1,7 +1,23 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T13:24:40Z",
+  "generatedAt": "2026-12-26T14:29:11Z",
   "items": [
+    {
+      "full_name": "andrewrasta/smk37",
+      "html_url": "https://github.com/andrewrasta/smk37",
+      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
+      "stargazers_count": 2,
+      "language": "HTML",
+      "pushed_at": "2026-12-26T13:26:19Z"
+    },
+    {
+      "full_name": "marius-tarceatu/loupe",
+      "html_url": "https://github.com/marius-tarceatu/loupe",
+      "description": "A looper for the M-Vave Smk-37",
+      "stargazers_count": 4,
+      "language": "C",
+      "pushed_at": "2026-12-26T12:49:05Z"
+    },
     {
       "full_name": "leonardoMirabal/frodhes",
       "html_url": "https://github.com/leonardoMirabal/frodhes",
@@ -17,22 +33,6 @@
       "stargazers_count": 2,
       "language": "JavaScript",
       "pushed_at": "2026-12-26T12:18:20Z"
-    },
-    {
-      "full_name": "andrewrasta/smk37",
-      "html_url": "https://github.com/andrewrasta/smk37",
-      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
-      "stargazers_count": 2,
-      "language": "HTML",
-      "pushed_at": "2026-12-26T12:17:17Z"
-    },
-    {
-      "full_name": "marius-tarceatu/loupe",
-      "html_url": "https://github.com/marius-tarceatu/loupe",
-      "description": "A looper for the M-Vave Smk-37",
-      "stargazers_count": 4,
-      "language": "C",
-      "pushed_at": "2026-12-26T12:49:05Z"
     },
     {
       "full_name": "joakimeriksson/fm1-dock",

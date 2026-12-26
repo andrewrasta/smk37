@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T13:24:40Z",
+  "generatedAt": "2026-12-26T14:29:11Z",
   "checkedRepos": 72,
-  "updatesAvailable": 9,
+  "updatesAvailable": 4,
   "firmwares": {
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
@@ -398,11 +398,11 @@
       "repo": "llozd/bytemania",
       "stars": 6,
       "pushedAt": "2026-11-23",
-      "currentVersion": "1.0",
+      "currentVersion": "1.3.3",
       "latestTag": "v1.3.3",
       "latestDate": "2026-11-23",
       "latestUrl": "https://github.com/llozd/bytemania/releases/tag/v1.3.3",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "monk1": {
       "repo": "charlesvestal/fm1-monk",
@@ -518,11 +518,11 @@
       "repo": "stephencummins/smk37-aisling",
       "stars": 0,
       "pushedAt": "2026-12-24",
-      "currentVersion": "1.8.2",
+      "currentVersion": "1.12",
       "latestTag": "v1.12",
       "latestDate": "2026-12-23",
       "latestUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.12",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "jamesos": {
       "repo": "aarongrando/JamesOS",
@@ -598,21 +598,21 @@
       "repo": "illuminus5/skiff",
       "stars": 273,
       "pushedAt": "2026-12-12",
-      "currentVersion": "2.7.2",
+      "currentVersion": "2.8",
       "latestTag": "v2.8",
       "latestDate": "2026-12-12",
       "latestUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.8",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "obervave": {
       "repo": "zvenson/obervave",
       "stars": 86,
       "pushedAt": "2026-12-13",
-      "currentVersion": "3.8",
+      "currentVersion": "4.0",
       "latestTag": "v4.0",
       "latestDate": "2026-12-13",
       "latestUrl": "https://github.com/zvenson/obervave/releases/tag/v4.0",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "fmini-1": {
       "repo": "ruppert/fmini-1",
@@ -718,11 +718,11 @@
       "repo": "JFUnna-Ruan/sloop3-smk37",
       "stars": 1,
       "pushedAt": "2026-12-26",
-      "currentVersion": "3.4.4",
+      "currentVersion": "3.5.2",
       "latestTag": "v3.5.2-smk37",
       "latestDate": "2026-12-26",
       "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.2-smk37",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "stage37": {
       "repo": "williamteclado/stage37",

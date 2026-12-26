@@ -6,8 +6,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMK-37 Firmware Hub — Custom Firmwares, Radar &amp; Tools for M-Vave SMK-37</title>
-<meta name="description" content="Install open-source M-Vave FM-1 custom firmwares ported to the M-Vave SMK-37 Pro, SMK-37 Elite, and MKE-P37 over WebMIDI, try them in the browser simulator, and follow the latest SMK-37 tools & releases.">
+<title>SMK-37 Firmware Hub — 80 Custom Firmwares, Live Simulator, Audio Previews &amp; Tools for M-Vave SMK-37</title>
+<meta name="description" content="Free one-stop WebMIDI Hub for M-Vave SMK-37 Pro, Elite &amp; MKE-P37: 80 verified open-source firmwares (44 FM-1 ports + 36 community picks), 223 real audio previews, live browser simulator, WebMIDI hardware tester &amp; flash-safety checker.">
+<link rel="canonical" href="https://andrewrasta.github.io/smk37/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrewrasta.github.io/smk37/">
+<meta property="og:title" content="SMK-37 Firmware Hub — 80 Open-Source Synths, Grooveboxes &amp; DOOM for M-Vave SMK-37">
+<meta property="og:description" content="44 FM-1 ports + 36 top community builds for M-Vave SMK-37 Pro, Elite &amp; MKE-P37. 1-click Chrome WebMIDI flashing, 223 real audio demos, live browser simulator, WebMIDI tester &amp; safety checker.">
+<meta property="og:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M-Vave SMK-37 Firmware Hub showcasing 12 real 240x240 hardware LCD screens including DOOM, SPAMPY 2.0, GammaWave, FM1 Quest, CoralFlower, REGGAE-OS, MONK-1, and JIANT BIO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SMK-37 Firmware Hub — 80 Free Open-Source Firmwares for M-Vave SMK-37">
+<meta name="twitter:description" content="44 FM-1 ports + 36 community builds, 1-click Chrome WebMIDI flasher, 223 real audio previews, live browser simulator &amp; WebMIDI hardware tester.">
+<meta name="twitter:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
 <meta name="theme-color" content="#121014">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./img/icon-192.png">
@@ -63,6 +76,7 @@
     --code-bg: rgba(24, 19, 34, 0.07);
   }
   * { box-sizing: border-box; }
+  html { overflow-x: clip; }
   body {
     margin: 0;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -71,7 +85,7 @@
     line-height: 1.5;
     min-height: 100vh;
     position: relative;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   body::before {
     content: "";
@@ -95,7 +109,7 @@
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
   code { background: var(--code-bg); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 26px 20px 64px; position: relative; z-index: 1; }
+  .wrap { max-width: 1140px; width: 100%; margin: 0 auto; padding: 26px 20px 64px; position: relative; z-index: 1; overflow-x: clip; }
 
   /* Header */
   header.hero {
@@ -490,7 +504,7 @@
   .radar-strip-head button:hover { text-decoration: underline; }
   .radar-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 10px;
   }
   .radar-mini {
@@ -659,12 +673,13 @@
   /* Firmware Cards Grid */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
     gap: 16px;
   }
   .card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--line);
     border-top: 3px solid var(--accent, var(--cyan));
@@ -704,7 +719,7 @@
   .card:hover .card-screen::after { transform: translateX(120%); }
   .card-screen img {
     width: 196px; height: 196px; object-fit: contain; image-rendering: pixelated;
-    border-radius: 10px; background: #000;
+    border-radius: 10px; background: #000; cursor: zoom-in;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
     transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease;
   }
@@ -712,7 +727,7 @@
     transform: scale(1.045);
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7), 0 0 18px color-mix(in srgb, var(--accent, var(--cyan)) 32%, transparent);
   }
-  .card-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; gap: 11px; }
+  .card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 16px 18px 18px; gap: 11px; }
   .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .card h3 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .badge {
@@ -1015,7 +1030,7 @@
   .pulse-sub { font-size: 12px; color: var(--muted); }
   .pulse-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
     gap: 10px;
   }
   .pulse-card {
@@ -1236,12 +1251,105 @@
     padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line);
   }
 
+  /* LCD Click-to-Zoom Lightbox */
+  dialog.lcd-dlg {
+    width: min(490px, calc(100vw - 24px));
+    padding: 0;
+    border-radius: 16px;
+    border: 1px solid var(--cyan);
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.82);
+    overflow: hidden;
+  }
+  dialog.lcd-dlg[open] { display: flex; flex-direction: column; }
+  dialog.lcd-dlg::backdrop { background: rgba(6, 5, 10, 0.82); backdrop-filter: blur(6px); }
+  .lcd-dlg-body {
+    padding: 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center;
+  }
+  .lcd-dlg-body img {
+    width: min(384px, calc(100vw - 68px));
+    height: min(384px, calc(100vw - 68px));
+    object-fit: contain;
+    image-rendering: pixelated;
+    border-radius: 12px;
+    background: #000;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--line);
+  }
+  .lcd-dlg-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+
+  /* Back to Top Floating Button */
+  button.top-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 42;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--conn-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+  }
+  button.top-btn.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  button.top-btn:hover { background: var(--cyan); color: #0b1015; }
+
+  /* Mobile Polish & Zero Horizontal Overflow */
+  .jiant-tbl-wrap { overflow-x: auto; max-width: 100%; }
+  .brand { min-width: 0; max-width: 100%; }
+  .conn-left { min-width: 0; }
+  .conn-left > div { min-width: 0; }
+  .chk-cli pre { max-width: 100%; }
+  @media (max-width: 560px) {
+    .wrap { padding: 14px 12px 72px; }
+    .conn-bar { position: static; padding: 11px 12px; gap: 10px; }
+    .conn-right { width: 100%; justify-content: space-between; }
+    .conn-right select.model-pick { flex: 1; min-width: 0; }
+    nav.tabs { gap: 6px; padding-bottom: 10px; }
+    nav.tabs button.tab { padding: 7px 11px; font-size: 12.5px; gap: 5px; }
+    .toolbar-right { width: 100%; }
+    input.search-box { width: 100%; flex: 1 1 180px; min-width: 0; }
+    select.sort-pick { flex: 1 1 150px; min-width: 0; }
+    .pill-link, button.theme-btn { padding: 6px 10px; font-size: 12px; }
+    .card-body { padding: 13px 14px 15px; }
+    .card-actions { gap: 6px; }
+    button.btn, a.btn { padding: 8px 12px; font-size: 12.5px; }
+    button.top-btn { right: 12px; bottom: 14px; padding: 8px 12px; font-size: 12px; }
+  }
+
+  /* Light Mode Contrast Refinements */
+  :root[data-theme="light"] .card-screen {
+    background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent, var(--cyan)) 16%, #1e1929), #14111c 74%);
+  }
+  :root[data-theme="light"] .prog-log,
+  :root[data-theme="light"] .chk-cli pre,
+  :root[data-theme="light"] pre.mt-log {
+    background: #1b1724;
+    color: #e2f5f7;
+  }
+  :root[data-theme="light"] .mt-kb { background: #dcd5e8; border-color: var(--line); }
+  :root[data-theme="light"] .cmp-col-img { background: #181422; }
+  :root[data-theme="light"] .badge.rasta { color: #0e7490; background: rgba(8, 145, 178, 0.12); border-color: rgba(8, 145, 178, 0.35); }
+  :root[data-theme="light"] button.btn.audio-btn { color: #0e7490; border-color: rgba(8, 145, 178, 0.4); }
+  :root[data-theme="light"] button.btn.audio-btn.playing { color: var(--fg); background: rgba(8, 145, 178, 0.14); }
+  :root[data-theme="light"] .panel-svg { background: #1a1524; }
+
   /* Tools Catalog Layout */
   .tool-cat { margin-bottom: 26px; }
   .tool-cat h3 { margin: 0 0 12px; font-size: 17px; color: var(--cyan); }
   .tool-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
     gap: 14px;
   }
   .tool-card {
@@ -1696,13 +1804,13 @@
 
   <nav class="tabs" role="tablist" aria-label="Hub sections">
     <button class="tab active" data-tab="firmwares" role="tab" aria-selected="true" type="button">
-      🎹 Firmwares <span id="tabFwCount" class="tcount">19</span>
+      🎹 Firmwares <span id="tabFwCount" class="tcount">80</span>
     </button>
     <button class="tab" data-tab="feed" role="tab" aria-selected="false" type="button">
-      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">New</span>
+      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">22</span>
     </button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false" type="button">
-      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">17</span>
+      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">18</span>
     </button>
     <button class="tab" data-tab="checker" role="tab" aria-selected="false" type="button">
       🛡 Hardware Checker <span class="tcount">Local</span>
@@ -1739,7 +1847,7 @@
     <details class="jiant-cmp">
       <summary>Why are there two JIANT FM builds? (v0.9.18 Full Flash vs V10.8.96 BIO RAM-Only)</summary>
       <p style="margin:10px 0 0;color:var(--muted)">Because the SMK-37 reserves upper flash for factory calibration (<code>trimdat</code>), BTIF, stock <code>USR</code> resources, and <code>key_mac</code>, it has ~30 KB less free code space than the FM-1. JIANT's newer <code>V10.8.96 BIO</code> only fits on the SMK-37 in RAM-only mode (without flash saving or the song generator), so we offer <strong>both</strong>:</p>
-      <table>
+      <div class="jiant-tbl-wrap"><table>
         <thead>
           <tr><th>Feature</th><th>JIANT FM v0.9.18 (Full Flash · <code>smk37</code>)</th><th>JIANT FM V10.8.96 BIO (RAM-Only · <code>smk37-v10</code>)</th></tr>
         </thead>
@@ -1750,13 +1858,15 @@
           <tr><td>WebMIDI OTA Switching</td><td><strong>Yes</strong> — switch firmwares over WebMIDI anytime</td><td><strong>No</strong> — requires <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">m-bootloader</a> (<code>SEQ PLAY</code> → MIDI mode) or <code>OCTAVE-</code>+<code>OCTAVE+</code> (5s)</td></tr>
           <tr><td>Supported Models</td><td>Pro, Elite &amp; MKE-P37</td><td>Pro, Elite &amp; MKE-P37</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </details>
 
     <div class="section-bar">
       <h2>Ready to Install <span id="readyCount" class="badge live">Loading...</span></h2>
       <div class="toolbar-right">
-        <input id="fwSearch" class="search-box" type="search" placeholder="Search firmwares..." aria-label="Search firmwares">
+        <input id="fwSearch" class="search-box" type="search" placeholder="Search firmwares... ( / )" aria-label="Search firmwares">
+        <button id="btnModelOnly" class="chip" type="button" title="Hide firmwares that do not support your selected target model">✓ Compatible Only</button>
+        <button id="btnSurprise" class="btn" type="button" style="padding:6px 12px;font-size:12.5px" title="Jump to a random firmware and play one of its audio demos">🎲 Surprise Me</button>
         <select id="fwSort" class="sort-pick" aria-label="Sort firmwares">
           <option value="default">Sort: Featured</option>
           <option value="fresh">Sort: New &amp; Updated first</option>
@@ -2174,6 +2284,24 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
   <div id="cmpBody" class="cmp-body"></div>
 </dialog>
 
+<dialog id="lcdDlg" class="lcd-dlg" aria-label="Enlarged 240x240 LCD Screen Preview">
+  <div class="sim-dlg-head">
+    <div class="sim-dlg-title">
+      <span id="lcdDlgTitle" class="st-name">LCD Preview</span>
+    </div>
+    <div class="sim-dlg-acts">
+      <button id="lcdDlgClose" class="btn" type="button" style="padding:5px 11px">✕ Close</button>
+    </div>
+  </div>
+  <div class="lcd-dlg-body">
+    <img id="lcdDlgImg" src="" alt="Enlarged LCD preview">
+    <div id="lcdDlgSub" style="font-size:13px;color:var(--muted)"></div>
+    <div id="lcdDlgActs" class="lcd-dlg-acts"></div>
+  </div>
+</dialog>
+
+<button id="btnTop" class="top-btn" type="button" title="Scroll back to top" aria-label="Back to top">↑ Top</button>
+
 <script type="module">
 import { logicalImage, productOf } from "./js/fm1pkg.js";
 import { Updater } from "./js/fm1ota.js";
@@ -2332,6 +2460,7 @@ if ($btnInstallApp) {
   });
 }
 let searchQuery = "";
+let modelOnly = false;
 let sortBy = "default";
 let viewMode = "grid";
 let favorites = new Set();
@@ -2631,6 +2760,101 @@ $cmpClearBtn.addEventListener("click", clearCompare);
 $cmpDlgClear.addEventListener("click", clearCompare);
 $cmpDlgClose.addEventListener("click", () => $cmpDlg.close());
 $cmpDlg.addEventListener("click", (e) => { if (e.target === $cmpDlg) $cmpDlg.close(); });
+
+// --- LCD Click-to-Zoom Lightbox, Surprise Me, Model Filter, Back-to-Top & Keyboard Shortcuts ---
+const $lcdDlg = document.getElementById("lcdDlg");
+const $lcdDlgTitle = document.getElementById("lcdDlgTitle");
+const $lcdDlgImg = document.getElementById("lcdDlgImg");
+const $lcdDlgSub = document.getElementById("lcdDlgSub");
+const $lcdDlgActs = document.getElementById("lcdDlgActs");
+const $lcdDlgClose = document.getElementById("lcdDlgClose");
+const $btnTop = document.getElementById("btnTop");
+const $btnSurprise = document.getElementById("btnSurprise");
+const $btnModelOnly = document.getElementById("btnModelOnly");
+
+function openLcdLightbox(fw) {
+  if (!$lcdDlg || !fw || !fw.image) return;
+  $lcdDlgTitle.textContent = `${fw.name} ${fw.version}`;
+  $lcdDlgImg.src = fw.image;
+  $lcdDlgImg.alt = `${fw.name} 240x240 LCD preview`;
+  $lcdDlgSub.textContent = fw.summary || "";
+  $lcdDlgActs.innerHTML = "";
+  const curModel = $model.value;
+  if (fw.packages && fw.packages[curModel]) {
+    const ib = document.createElement("button");
+    ib.type = "button";
+    ib.className = "btn primary";
+    ib.textContent = `Install (${MODEL_NAMES[curModel]})`;
+    ib.onclick = () => { $lcdDlg.close(); fw.ramOnly ? openRamWarn(fw, true) : installFirmware(fw); };
+    $lcdDlgActs.appendChild(ib);
+  }
+  if (fw.audio) $lcdDlgActs.appendChild(buildAudioControl(fw));
+  if (getSimUrl(fw)) {
+    const sb = document.createElement("button");
+    sb.type = "button";
+    sb.className = "btn sim-btn";
+    sb.textContent = "🎮 Play Here";
+    sb.onclick = () => { $lcdDlg.close(); openSimModal(fw); };
+    $lcdDlgActs.appendChild(sb);
+  }
+  syncAudioButtons();
+  $lcdDlg.showModal();
+}
+if ($lcdDlgClose) $lcdDlgClose.addEventListener("click", () => $lcdDlg.close());
+if ($lcdDlg) $lcdDlg.addEventListener("click", (e) => { if (e.target === $lcdDlg) $lcdDlg.close(); });
+
+if ($btnTop) {
+  window.addEventListener("scroll", () => {
+    $btnTop.classList.toggle("show", window.scrollY > 480);
+  }, { passive: true });
+  $btnTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+function syncModelOnlyButton() {
+  if (!$btnModelOnly) return;
+  $btnModelOnly.classList.toggle("on", modelOnly);
+  $btnModelOnly.textContent = modelOnly ? `✓ ${MODEL_NAMES[$model.value]} Only` : "✓ Compatible Only";
+}
+if ($btnModelOnly) {
+  $btnModelOnly.addEventListener("click", () => {
+    modelOnly = !modelOnly;
+    syncModelOnlyButton();
+    renderFirmwares();
+  });
+}
+
+if ($btnSurprise) {
+  $btnSurprise.addEventListener("click", () => {
+    if (!catalog) return;
+    const pool = catalog.firmwares.filter((f) => f.ready && (!modelOnly || (f.packages && f.packages[$model.value])));
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    jumpToFirmware(pick.id);
+    if (pick.audio) playFirmwareTake(pick, pickNextTakeIdx(pick, true));
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if (e.key === "/" && !inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    const isFeed = document.getElementById("panel-feed").classList.contains("active");
+    const target = isFeed ? $feedSearch : $fwSearch;
+    if (target) { target.focus(); target.select(); }
+  } else if (e.key === "Escape" && inInput && (document.activeElement === $fwSearch || document.activeElement === $feedSearch)) {
+    if (document.activeElement === $fwSearch && $fwSearch.value) {
+      $fwSearch.value = "";
+      searchQuery = "";
+      renderFirmwares();
+    } else if (document.activeElement === $feedSearch && $feedSearch.value) {
+      $feedSearch.value = "";
+      feedSearchQuery = "";
+      renderFeed();
+    }
+    document.activeElement.blur();
+  }
+});
 
 // --- Persist Favorites, View Mode & Theme ---
 try {
@@ -3149,6 +3373,8 @@ function makeCard(fw) {
     linkBtn.classList.add("copied");
     setTimeout(() => { linkBtn.textContent = "🔗"; linkBtn.classList.remove("copied"); }, 1400);
   });
+  const screenImg = el.querySelector(".card-screen img");
+  if (screenImg) screenImg.addEventListener("click", () => openLcdLightbox(fw));
   el.querySelector(".cmp-btn").addEventListener("click", () => toggleCompare(fw.id));
   el.querySelector(".fav-btn").addEventListener("click", () => toggleFav(fw.id));
 
@@ -3275,7 +3501,10 @@ function renderFirmwares() {
   const vibeEntry = activeVibe ? VIBES.find((v) => v[0] === activeVibe) : null;
   const vibeSet = vibeEntry ? new Set(vibeEntry[2]) : null;
   const q = searchQuery.trim().toLowerCase();
+  const curModel = $model.value;
+  syncModelOnlyButton();
   let filtered = byOrigin.filter((f) => {
+    if (modelOnly && !(f.packages && f.packages[curModel])) return false;
     if (vibeSet && !vibeSet.has(f.id)) return false;
     if (activeCat === "__fresh__" && !(f.badge === "new" || f.badge === "updated")) return false;
     if (activeCat === "__fav__" && !favorites.has(f.id)) return false;
