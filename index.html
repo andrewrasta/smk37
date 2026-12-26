@@ -765,7 +765,11 @@
     box-shadow: 0 0 10px rgba(66, 245, 245, 0.45);
   }
 
-  /* Inline Audio Preview Button + Animated Mini EQ */
+  /* Inline Multi-Sound Audio Preview Control + Animated Mini EQ */
+  .audio-grp {
+    display: inline-flex;
+    align-items: stretch;
+  }
   button.btn.audio-btn {
     display: inline-flex;
     align-items: center;
@@ -773,8 +777,29 @@
     background: var(--surface2);
     border-color: rgba(66, 245, 245, 0.38);
     color: var(--cyan);
-    padding: 8px 13px;
+    padding: 8px 12px;
     font-size: 13px;
+  }
+  .audio-grp.multi button.btn.audio-btn {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 0;
+  }
+  button.btn.audio-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface2);
+    border-color: rgba(66, 245, 245, 0.38);
+    color: var(--fg-soft);
+    padding: 8px 9px;
+    font-size: 13px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  button.btn.audio-next:hover:not(:disabled) {
+    color: var(--cyan);
+    background: rgba(66, 245, 245, 0.14);
   }
   button.btn.audio-btn::after {
     content: "";
@@ -783,13 +808,18 @@
     height: 3px;
     width: var(--prog, 0%);
     background: linear-gradient(90deg, var(--cyan), var(--pink));
-    transition: width 0.12s linear;
+    transition: width 0.1s linear;
   }
   button.btn.audio-btn.playing {
     background: rgba(66, 245, 245, 0.14);
     border-color: var(--cyan);
     color: var(--fg);
     box-shadow: 0 0 14px rgba(66, 245, 245, 0.25);
+  }
+  button.btn.audio-btn .aud-tag {
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 650;
   }
   .eq-mini {
     display: inline-flex;
@@ -2311,28 +2341,88 @@ let feedSearchQuery = "";
 let pulseLoaded = false;
 let pendingRamFw = null;
 
-// --- Global Audio Preview Player (single active MP3 preview) ---
+// --- Global Multi-Take Audio Preview Player (plays random / selectable presets from each firmware) ---
 const previewAudio = new Audio();
 previewAudio.preload = "none";
 let playingAudioId = null;
+let playingTakeIdx = 0;
+let playingTakeRange = null; // [startSec, endSec, label, total]
+let audioPlaySeq = 0;
+const lastTakeByFw = new Map();
 
+function getFwTakes(fw) {
+  if (fw && Array.isArray(fw.audioTakes) && fw.audioTakes.length) return fw.audioTakes;
+  return [[0, 999, "Demo"]];
+}
+function pickNextTakeIdx(fw, forceDifferent = true) {
+  const takes = getFwTakes(fw);
+  if (takes.length <= 1) return 0;
+  const prev = lastTakeByFw.has(fw.id) ? lastTakeByFw.get(fw.id) : -1;
+  const choices = [];
+  for (let i = 0; i < takes.length; i++) {
+    if (!forceDifferent || i !== prev) choices.push(i);
+  }
+  const pick = choices[Math.floor(Math.random() * choices.length)];
+  lastTakeByFw.set(fw.id, pick);
+  return pick;
+}
 function syncAudioButtons() {
-  const pct = (previewAudio.duration && isFinite(previewAudio.duration))
-    ? Math.min(100, (previewAudio.currentTime / previewAudio.duration) * 100)
-    : 0;
+  let pct = 0;
+  if (playingTakeRange && !previewAudio.paused) {
+    const [s0, s1] = playingTakeRange;
+    const dur = Math.max(0.2, Math.min(s1, isFinite(previewAudio.duration) ? previewAudio.duration : s1) - s0);
+    pct = Math.max(0, Math.min(100, ((previewAudio.currentTime - s0) / dur) * 100));
+  }
   document.querySelectorAll("button.audio-btn[data-audio-id]").forEach((btn) => {
     const on = btn.dataset.audioId === playingAudioId && !previewAudio.paused;
     btn.classList.toggle("playing", on);
     btn.style.setProperty("--prog", on ? `${pct.toFixed(1)}%` : "0%");
-    btn.innerHTML = on
-      ? `<span class="eq-mini"><i></i><i></i><i></i></span> Stop`
-      : `🔊 Listen`;
+    if (on && playingTakeRange) {
+      const [, , label, total] = playingTakeRange;
+      const shortLbl = total > 1 ? `${playingTakeIdx + 1}/${total} ${label}` : label;
+      btn.innerHTML = `<span class="eq-mini"><i></i><i></i><i></i></span> Stop <span class="aud-tag">${shortLbl}</span>`;
+    } else {
+      const n = Number(btn.dataset.takes || "1");
+      btn.innerHTML = n > 1 ? `🔊 Listen <span class="aud-tag">(${n})</span>` : `🔊 Listen`;
+    }
   });
 }
 function stopAudioPreview() {
   previewAudio.pause();
-  previewAudio.currentTime = 0;
   playingAudioId = null;
+  playingTakeRange = null;
+  syncAudioButtons();
+}
+function playFirmwareTake(fw, takeIdx) {
+  if (!fw || !fw.audio) return;
+  const seq = ++audioPlaySeq;
+  const takes = getFwTakes(fw);
+  const idx = ((takeIdx % takes.length) + takes.length) % takes.length;
+  const [s0, s1, label] = takes[idx];
+  lastTakeByFw.set(fw.id, idx);
+  playingAudioId = fw.id;
+  playingTakeIdx = idx;
+  playingTakeRange = [s0, s1, label || `Sound ${idx + 1}`, takes.length];
+
+  const targetSrc = new URL(fw.audio, location.href).href;
+  const startAt = () => {
+    if (seq !== audioPlaySeq) return;
+    try { previewAudio.currentTime = s0; } catch (_) {}
+    previewAudio.play().then(() => { if (seq === audioPlaySeq) syncAudioButtons(); }).catch(() => {
+      if (seq === audioPlaySeq) {
+        playingAudioId = null;
+        playingTakeRange = null;
+        syncAudioButtons();
+      }
+    });
+  };
+  if (previewAudio.src !== targetSrc) {
+    previewAudio.src = targetSrc;
+    previewAudio.addEventListener("loadedmetadata", startAt, { once: true });
+    previewAudio.load();
+  } else {
+    startAt();
+  }
   syncAudioButtons();
 }
 function toggleAudioPreview(fw) {
@@ -2341,17 +2431,47 @@ function toggleAudioPreview(fw) {
     stopAudioPreview();
     return;
   }
-  playingAudioId = fw.id;
-  previewAudio.src = fw.audio;
-  previewAudio.currentTime = 0;
-  previewAudio.play().then(syncAudioButtons).catch(() => {
-    playingAudioId = null;
-    syncAudioButtons();
-  });
-  syncAudioButtons();
+  playFirmwareTake(fw, pickNextTakeIdx(fw, true));
 }
-previewAudio.addEventListener("timeupdate", syncAudioButtons);
-previewAudio.addEventListener("ended", () => { playingAudioId = null; syncAudioButtons(); });
+function shuffleAudioPreview(fw) {
+  if (!fw || !fw.audio) return;
+  playFirmwareTake(fw, pickNextTakeIdx(fw, true));
+}
+function buildAudioControl(fw) {
+  const takes = getFwTakes(fw);
+  const wrap = document.createElement("span");
+  wrap.className = "audio-grp" + (takes.length > 1 ? " multi" : "");
+  const btn = document.createElement("button");
+  btn.className = "btn audio-btn";
+  btn.type = "button";
+  btn.dataset.audioId = fw.id;
+  btn.dataset.takes = String(takes.length);
+  btn.title = takes.length > 1
+    ? `Play a random sound from ${takes.length} recorded presets/engines of ${fw.name}`
+    : `Play real WASM-recorded audio preview of ${fw.name}`;
+  btn.innerHTML = takes.length > 1 ? `🔊 Listen <span class="aud-tag">(${takes.length})</span>` : "🔊 Listen";
+  btn.onclick = () => toggleAudioPreview(fw);
+  wrap.appendChild(btn);
+  if (takes.length > 1) {
+    const next = document.createElement("button");
+    next.className = "btn audio-next";
+    next.type = "button";
+    next.title = `Randomize / switch to another preset sound from ${fw.name}`;
+    next.setAttribute("aria-label", `Play different sound from ${fw.name}`);
+    next.textContent = "🎲";
+    next.onclick = () => shuffleAudioPreview(fw);
+    wrap.appendChild(next);
+  }
+  return wrap;
+}
+previewAudio.addEventListener("timeupdate", () => {
+  if (playingTakeRange && !previewAudio.paused && previewAudio.currentTime >= playingTakeRange[1] - 0.03) {
+    stopAudioPreview();
+    return;
+  }
+  syncAudioButtons();
+});
+previewAudio.addEventListener("ended", stopAudioPreview);
 previewAudio.addEventListener("pause", syncAudioButtons);
 
 // --- Embedded Live Simulator Modal ---
@@ -2492,13 +2612,7 @@ function renderCompareModal() {
       acts.appendChild(ib);
     }
     if (fw.audio) {
-      const ab = document.createElement("button");
-      ab.className = "btn audio-btn";
-      ab.type = "button";
-      ab.dataset.audioId = fw.id;
-      ab.textContent = "🔊 Listen";
-      ab.onclick = () => toggleAudioPreview(fw);
-      acts.appendChild(ab);
+      acts.appendChild(buildAudioControl(fw));
     }
     if (getSimUrl(fw)) {
       const sb = document.createElement("button");
@@ -2996,7 +3110,7 @@ function makeCard(fw) {
     : "";
   const upSlug = (fw.upstream || "").replace(/^https?:\/\/github\.com\//i, "");
   const upAuthor = upSlug.split("/")[0];
-  const starStr = (upInfo && upInfo.stars >= 5) ? ` · ★ ${upInfo.stars}` : "";
+  const starStr = (upInfo && upInfo.stars >= 5) ? ` · <span style="white-space:nowrap">★ ${upInfo.stars}</span>` : "";
   const authorHtml = fw.upstream && upAuthor
     ? `<div style="font-size:12.5px;color:var(--muted);margin-top:2px">by <a href="${fw.upstream}" target="_blank" rel="noopener">@${upAuthor}</a>${starStr}</div>`
     : "";
@@ -3058,14 +3172,7 @@ function makeCard(fw) {
   act.appendChild(btn);
 
   if (fw.audio) {
-    const audioBtn = document.createElement("button");
-    audioBtn.className = "btn audio-btn";
-    audioBtn.type = "button";
-    audioBtn.dataset.audioId = fw.id;
-    audioBtn.title = "Play real WASM-recorded synth audio preview";
-    audioBtn.innerHTML = "🔊 Listen";
-    audioBtn.onclick = () => toggleAudioPreview(fw);
-    act.appendChild(audioBtn);
+    act.appendChild(buildAudioControl(fw));
   }
 
   if (fw.ramOnly) {
@@ -3417,13 +3524,7 @@ function renderFeed() {
       jmp.onclick = () => jumpToFirmware(linkedFw.id);
       acts.appendChild(jmp);
       if (linkedFw.audio) {
-        const ab = document.createElement("button");
-        ab.type = "button";
-        ab.className = "btn audio-btn";
-        ab.dataset.audioId = linkedFw.id;
-        ab.textContent = "🔊 Listen";
-        ab.onclick = () => toggleAudioPreview(linkedFw);
-        acts.appendChild(ab);
+        acts.appendChild(buildAudioControl(linkedFw));
       }
       if (getSimUrl(linkedFw)) {
         const sb = document.createElement("button");

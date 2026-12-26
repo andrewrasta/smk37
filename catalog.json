@@ -35,7 +35,24 @@
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
       "note": "Full Flash Saves + Song Generator (GEN) + WebMIDI OTA switching. Recommended for everyday hardware use.",
       "origin": "rasta",
-      "audio": "./audio/jiant.mp3"
+      "audio": "./audio/jiant.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "jiant-v10",
@@ -53,7 +70,7 @@
       "releaseUrl": "https://github.com/andrewrasta/JIANT/releases/tag/V10.8.96-smk37.1",
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
       "summary": "Latest JIANT BIO Synthetic System: Mitosis boot, round UI (thermal-ball knobs, tube faders, wandering creatures), RADIO ONDA, LIFE FX, WAVE, PADS, GLOBAL ENVELOPE, DJ FILTER, and TRS MIDI OUT (Pro, Elite & MKE-P37).",
-      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA â€” requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
+      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA — requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
       "controls": {
         "keys": "37 velocity keys (Rhythmer layout, full key path + sustain pedal)",
         "pads": "16 velocity RGB pads (KNOB BANK toggles PLAY <-> STEPS)",
@@ -67,7 +84,24 @@
       },
       "image": "img/jiant-v10.png",
       "origin": "rasta",
-      "audio": "./audio/jiant-v10.mp3"
+      "audio": "./audio/jiant-v10.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "clipper",
@@ -96,7 +130,24 @@
       "image": "img/clipper.png",
       "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/",
       "origin": "rasta",
-      "audio": "./audio/clipper.mp3"
+      "audio": "./audio/clipper.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "loom",
@@ -124,7 +175,19 @@
       },
       "image": "img/loom.png",
       "origin": "rasta",
-      "audio": "./audio/loom.mp3"
+      "audio": "./audio/loom.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ]
+      ]
     },
     {
       "id": "grimm",
@@ -154,7 +217,24 @@
       "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v3.0-smk37.1",
       "editor": "https://grimmbient.github.io/grimm/editor.html",
       "origin": "rasta",
-      "audio": "./audio/grimm.mp3"
+      "audio": "./audio/grimm.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "hortator",
@@ -210,7 +290,24 @@
       "image": "img/sloopdx.png",
       "editor": "https://dx7.designburgapps.com/webapp/editor/",
       "origin": "rasta",
-      "audio": "./audio/sloopdx.mp3"
+      "audio": "./audio/sloopdx.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "hyp1",
@@ -238,7 +335,24 @@
       "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1",
       "origin": "rasta",
-      "audio": "./audio/hyp1.mp3"
+      "audio": "./audio/hyp1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm106",
@@ -266,7 +380,24 @@
       "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v1.02-smk37.1",
       "origin": "rasta",
-      "audio": "./audio/fm106.mp3"
+      "audio": "./audio/fm106.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "golana",
@@ -294,7 +425,24 @@
       "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.3-smk37.1",
       "origin": "rasta",
-      "audio": "./audio/golana.mp3"
+      "audio": "./audio/golana.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fimba",
@@ -323,7 +471,24 @@
       "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.7.0-smk37.1",
       "origin": "rasta",
-      "audio": "./audio/fimba.mp3"
+      "audio": "./audio/fimba.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "cs1",
@@ -351,7 +516,24 @@
       "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1",
       "origin": "rasta",
-      "audio": "./audio/cs1.mp3"
+      "audio": "./audio/cs1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "jangada",
@@ -380,7 +562,24 @@
       "image": "img/jangada.png",
       "editor": "https://zednaked.github.io/jangada/webapp/editor/",
       "origin": "rasta",
-      "audio": "./audio/jangada.mp3"
+      "audio": "./audio/jangada.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "tribe",
@@ -408,7 +607,24 @@
       },
       "image": "img/tribe.png",
       "origin": "rasta",
-      "audio": "./audio/tribe.mp3"
+      "audio": "./audio/tribe.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "x0x-rmx",
@@ -436,7 +652,24 @@
       },
       "image": "img/x0x-rmx.png",
       "origin": "rasta",
-      "audio": "./audio/x0x-rmx.mp3"
+      "audio": "./audio/x0x-rmx.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.09,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "lcd4",
@@ -464,7 +697,24 @@
       },
       "image": "img/lcd4.png",
       "origin": "rasta",
-      "audio": "./audio/lcd4.mp3"
+      "audio": "./audio/lcd4.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "pigeon",
@@ -518,7 +768,20 @@
       "fork": "https://github.com/andrewrasta/opn-1",
       "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/opn1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.28,
+          "Preset 2 · Arp"
+        ],
+        [
+          3.42,
+          6.91,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "sid1",
@@ -546,7 +809,24 @@
       "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
       "origin": "rasta",
-      "audio": "./audio/sid1.mp3"
+      "audio": "./audio/sid1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "min1",
@@ -573,7 +853,24 @@
         "mke": "./firmware/min1-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/min1.mp3"
+      "audio": "./audio/min1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "bop1",
@@ -600,7 +897,24 @@
         "mke": "./firmware/bop1-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/bop1.mp3"
+      "audio": "./audio/bop1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "noizdemons",
@@ -628,7 +942,24 @@
         "mke": "./firmware/noizdemons-666.1-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/noizdemons.mp3"
+      "audio": "./audio/noizdemons.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "analogbeast",
@@ -655,7 +986,24 @@
         "mke": "./firmware/analogbeast-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/analogbeast.mp3"
+      "audio": "./audio/analogbeast.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "gnomad",
@@ -682,7 +1030,24 @@
         "mke": "./firmware/gnomad-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/gnomad.mp3"
+      "audio": "./audio/gnomad.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm1chord",
@@ -709,7 +1074,24 @@
         "mke": "./firmware/fm1chord-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/fm1chord.mp3"
+      "audio": "./audio/fm1chord.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "spampy",
@@ -737,7 +1119,24 @@
         "mke": "./firmware/spampy-2.0-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/spampy.mp3"
+      "audio": "./audio/spampy.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "h1",
@@ -764,7 +1163,24 @@
         "mke": "./firmware/h1-smk37-mke.fwsc"
       },
       "origin": "rasta",
-      "audio": "./audio/h1.mp3"
+      "audio": "./audio/h1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "mc-1",
@@ -790,7 +1206,25 @@
         "pro": "./firmware/mc-1-1.2.0-smk37.fwsc",
         "elite": "./firmware/mc-1-1.2.0-smk37-elite.fwsc",
         "mke": "./firmware/mc-1-1.2.0-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/mc-1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.28,
+          "Chords"
+        ],
+        [
+          3.42,
+          6.71,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.85,
+          10.13,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm1-quest",
@@ -818,7 +1252,24 @@
         "elite": "./firmware/fm1-quest-0.9-smk37-elite.fwsc",
         "mke": "./firmware/fm1-quest-0.9-smk37-mke.fwsc"
       },
-      "audio": "./audio/fm1-quest.mp3"
+      "audio": "./audio/fm1-quest.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "purplemonkey",
@@ -846,7 +1297,24 @@
         "elite": "./firmware/purplemonkey-0.12-smk37-elite.fwsc",
         "mke": "./firmware/purplemonkey-0.12-smk37-mke.fwsc"
       },
-      "audio": "./audio/purplemonkey.mp3"
+      "audio": "./audio/purplemonkey.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "coralflower",
@@ -874,7 +1342,24 @@
         "elite": "./firmware/coralflower-8.1-smk37-elite.fwsc",
         "mke": "./firmware/coralflower-8.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/coralflower.mp3"
+      "audio": "./audio/coralflower.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fumi1",
@@ -901,7 +1386,24 @@
         "elite": "./firmware/fumi-1-1.1.0-smk37-elite.fwsc",
         "mke": "./firmware/fumi-1-1.1.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/fumi1.mp3"
+      "audio": "./audio/fumi1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "ctl1",
@@ -928,7 +1430,24 @@
         "elite": "./firmware/ctl-1.1.1-smk37-elite.fwsc",
         "mke": "./firmware/ctl-1.1.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/ctl1.mp3"
+      "audio": "./audio/ctl1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm1-move",
@@ -955,7 +1474,24 @@
         "elite": "./firmware/fm1-move-0.3.1-smk37-elite.fwsc",
         "mke": "./firmware/fm1-move-0.3.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/fm1-move.mp3"
+      "audio": "./audio/fm1-move.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "zp12",
@@ -1009,7 +1545,24 @@
         "elite": "./firmware/unholyunion-0.2.4-smk37-elite.fwsc",
         "mke": "./firmware/unholyunion-0.2.4-smk37-mke.fwsc"
       },
-      "audio": "./audio/unholy-union.mp3"
+      "audio": "./audio/unholy-union.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "estampie",
@@ -1036,7 +1589,24 @@
         "elite": "./firmware/estampie-0.4.0-smk37-elite.fwsc",
         "mke": "./firmware/estampie-0.4.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/estampie.mp3"
+      "audio": "./audio/estampie.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "argo",
@@ -1063,7 +1633,24 @@
         "elite": "./firmware/argo-1.9.1-smk37-elite.fwsc",
         "mke": "./firmware/argo-1.9.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/argo.mp3"
+      "audio": "./audio/argo.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm1doom",
@@ -1091,7 +1678,24 @@
         "elite": "./firmware/fm1doom-1.0-smk37-elite.fwsc",
         "mke": "./firmware/fm1doom-1.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/fm1doom.mp3"
+      "audio": "./audio/fm1doom.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "bytemania",
@@ -1119,7 +1723,24 @@
         "elite": "./firmware/bytemania-1.0-smk37-elite.fwsc",
         "mke": "./firmware/bytemania-1.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/bytemania.mp3"
+      "audio": "./audio/bytemania.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "monk1",
@@ -1147,7 +1768,24 @@
         "elite": "./firmware/monk-1.0-smk37-elite.fwsc",
         "mke": "./firmware/monk-1.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/monk1.mp3"
+      "audio": "./audio/monk1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "gammawave",
@@ -1175,7 +1813,24 @@
         "elite": "./firmware/gammawave-1.2.1-smk37-elite.fwsc",
         "mke": "./firmware/gammawave-1.2.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/gammawave.mp3"
+      "audio": "./audio/gammawave.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "glitchbox",
@@ -1203,7 +1858,24 @@
         "elite": "./firmware/glitchbox-1.5.1-smk37-elite.fwsc",
         "mke": "./firmware/glitchbox-1.5.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/glitchbox.mp3"
+      "audio": "./audio/glitchbox.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "reggae-os",
@@ -1231,7 +1903,24 @@
         "elite": "./firmware/reggae-os-1.6.1-smk37-elite.fwsc",
         "mke": "./firmware/reggae-os-1.6.1-smk37-mke.fwsc"
       },
-      "audio": "./audio/reggae-os.mp3"
+      "audio": "./audio/reggae-os.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "erik37",
@@ -1258,7 +1947,24 @@
         "elite": "./firmware/community/erik37-smk37-elite.fwsc",
         "mke": "./firmware/community/erik37-smk37-mke.fwsc"
       },
-      "audio": "./audio/erik37.mp3"
+      "audio": "./audio/erik37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "snoop37",
@@ -1285,7 +1991,24 @@
         "elite": "./firmware/community/snoop37-smk37-elite.fwsc",
         "mke": "./firmware/community/snoop37-smk37-mke.fwsc"
       },
-      "audio": "./audio/snoop37.mp3"
+      "audio": "./audio/snoop37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "ghoulbox",
@@ -1312,7 +2035,24 @@
         "elite": "./firmware/community/ghoulbox-smk37-elite.fwsc",
         "mke": "./firmware/community/ghoulbox-smk37-mke.fwsc"
       },
-      "audio": "./audio/ghoulbox.mp3"
+      "audio": "./audio/ghoulbox.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "makkuro37",
@@ -1339,7 +2079,24 @@
         "elite": "./firmware/community/makkuro37-smk37-elite.fwsc",
         "mke": "./firmware/community/makkuro37-smk37-mke.fwsc"
       },
-      "audio": "./audio/makkuro37.mp3"
+      "audio": "./audio/makkuro37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "vector37",
@@ -1366,7 +2123,24 @@
         "elite": "./firmware/community/vector37-smk37-elite.fwsc",
         "mke": "./firmware/community/vector37-smk37-mke.fwsc"
       },
-      "audio": "./audio/vector37.mp3"
+      "audio": "./audio/vector37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "speak37",
@@ -1393,7 +2167,24 @@
         "elite": "./firmware/community/speak37-smk37-elite.fwsc",
         "mke": "./firmware/community/speak37-smk37-mke.fwsc"
       },
-      "audio": "./audio/speak37.mp3"
+      "audio": "./audio/speak37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "polly",
@@ -1420,7 +2211,24 @@
         "elite": "./firmware/community/polly-smk37-elite.fwsc",
         "mke": "./firmware/community/polly-smk37-mke.fwsc"
       },
-      "audio": "./audio/polly.mp3"
+      "audio": "./audio/polly.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "aisling",
@@ -1446,7 +2254,24 @@
       "packages": {
         "elite": "./firmware/community/aisling-smk37-elite.fwsc"
       },
-      "audio": "./audio/aisling.mp3"
+      "audio": "./audio/aisling.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "jamesos",
@@ -1499,7 +2324,24 @@
         "elite": "./firmware/community/fm1-dock-1.2.0-klingklang-smk37-elite.fwsc",
         "mke": "./firmware/community/fm1-dock-1.2.0-klingklang-smk37-mke.fwsc"
       },
-      "audio": "./audio/klingklang.mp3"
+      "audio": "./audio/klingklang.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm1dock",
@@ -1527,7 +2369,24 @@
         "elite": "./firmware/community/fm1-dock-1.2.0-smk37-elite.fwsc",
         "mke": "./firmware/community/fm1-dock-1.2.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/fm1dock.mp3"
+      "audio": "./audio/fm1dock.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "esper",
@@ -1554,7 +2413,24 @@
         "elite": "./firmware/community/esper-smk37-elite.fwsc",
         "mke": "./firmware/community/esper-smk37-mke.fwsc"
       },
-      "audio": "./audio/esper.mp3"
+      "audio": "./audio/esper.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fmel1",
@@ -1581,7 +2457,24 @@
         "elite": "./firmware/community/fmel1-smk37-elite.fwsc",
         "mke": "./firmware/community/fmel1-smk37-mke.fwsc"
       },
-      "audio": "./audio/fmel1.mp3"
+      "audio": "./audio/fmel1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "melodee",
@@ -1608,7 +2501,24 @@
         "elite": "./firmware/community/melodee-smk37-elite.fwsc",
         "mke": "./firmware/community/melodee-smk37-mke.fwsc"
       },
-      "audio": "./audio/melodee.mp3"
+      "audio": "./audio/melodee.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fm1dock-digital",
@@ -1636,7 +2546,24 @@
         "elite": "./firmware/community/fm1-dock-1.2.0-digital-smk37-elite.fwsc",
         "mke": "./firmware/community/fm1-dock-1.2.0-digital-smk37-mke.fwsc"
       },
-      "audio": "./audio/fm1dock-digital.mp3"
+      "audio": "./audio/fm1dock-digital.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "skiff",
@@ -1663,7 +2590,24 @@
         "elite": "./firmware/community/skiff-2.7.2-smk37-elite.fwsc",
         "mke": "./firmware/community/skiff-2.7.2-smk37-mke.fwsc"
       },
-      "audio": "./audio/skiff.mp3"
+      "audio": "./audio/skiff.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "obervave",
@@ -1690,7 +2634,24 @@
         "elite": "./firmware/community/obervave-3.8-smk37-elite.fwsc",
         "mke": "./firmware/community/obervave-3.8-smk37-mke.fwsc"
       },
-      "audio": "./audio/obervave.mp3"
+      "audio": "./audio/obervave.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fmini-1",
@@ -1717,7 +2678,24 @@
         "elite": "./firmware/community/fmini-1-2.6.0-smk37-elite.fwsc",
         "mke": "./firmware/community/fmini-1-2.6.0-smk37-mke.fwsc"
       },
-      "audio": "./audio/fmini-1.mp3"
+      "audio": "./audio/fmini-1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "shineon",
@@ -1744,7 +2722,24 @@
         "elite": "./firmware/community/shineon-3.5.2-smk37-elite.fwsc",
         "mke": "./firmware/community/shineon-3.5.2-smk37-mke.fwsc"
       },
-      "audio": "./audio/shineon.mp3"
+      "audio": "./audio/shineon.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "orbit",
@@ -1771,7 +2766,24 @@
         "elite": "./firmware/community/orbit-0.7.0-elite.fwsc",
         "mke": "./firmware/community/orbit-0.7.0-mke.fwsc"
       },
-      "audio": "./audio/orbit.mp3"
+      "audio": "./audio/orbit.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "choralroot",
@@ -1798,7 +2810,24 @@
         "elite": "./firmware/community/choralroot-0.24-beta3-elite.fwsc",
         "mke": "./firmware/community/choralroot-0.24-beta3-mke.fwsc"
       },
-      "audio": "./audio/choralroot.mp3"
+      "audio": "./audio/choralroot.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "frodhes",
@@ -1825,7 +2854,24 @@
         "elite": "./firmware/community/frodhes-1.0.1-smk37-elite.fwsc",
         "mke": "./firmware/community/frodhes-1.0.1-mke-p37.fwsc"
       },
-      "audio": "./audio/frodhes.mp3"
+      "audio": "./audio/frodhes.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "amb-1",
@@ -1852,7 +2898,24 @@
         "elite": "./firmware/community/amb-1.1-elite.fwsc",
         "mke": "./firmware/community/amb-1.1-mke.fwsc"
       },
-      "audio": "./audio/amb-1.mp3"
+      "audio": "./audio/amb-1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "dub-1",
@@ -1879,7 +2942,24 @@
         "elite": "./firmware/community/dub-1.0.0-elite.fwsc",
         "mke": "./firmware/community/dub-1.0.0-mke.fwsc"
       },
-      "audio": "./audio/dub-1.mp3"
+      "audio": "./audio/dub-1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "zen-1",
@@ -1906,7 +2986,24 @@
         "elite": "./firmware/community/zen-1.0.2-elite.fwsc",
         "mke": "./firmware/community/zen-1.0.2-mke.fwsc"
       },
-      "audio": "./audio/zen-1.mp3"
+      "audio": "./audio/zen-1.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "x0x37",
@@ -1933,7 +3030,24 @@
         "elite": "./firmware/community/x0x37-0.2-elite.fwsc",
         "mke": "./firmware/community/x0x37-0.2-mke.fwsc"
       },
-      "audio": "./audio/x0x37.mp3"
+      "audio": "./audio/x0x37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.09,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "fomni37",
@@ -1960,7 +3074,24 @@
         "elite": "./firmware/community/fomni37-0.2-elite.fwsc",
         "mke": "./firmware/community/fomni37-0.2-mke.fwsc"
       },
-      "audio": "./audio/fomni37.mp3"
+      "audio": "./audio/fomni37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "sloop3",
@@ -1987,7 +3118,24 @@
         "pro": "./firmware/community/sloop3-3.4.4-smk37.fwsc",
         "elite": "./firmware/community/sloop3-3.4.4-smk37-elite.fwsc"
       },
-      "audio": "./audio/sloop3.mp3"
+      "audio": "./audio/sloop3.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "stage37",
@@ -2014,7 +3162,24 @@
         "pro": "./firmware/community/stage37-1.2.2-smk37-pro.fwsc",
         "elite": "./firmware/community/stage37-1.2.2-smk37-elite.fwsc"
       },
-      "audio": "./audio/stage37.mp3"
+      "audio": "./audio/stage37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "aura",
@@ -2040,7 +3205,24 @@
       "packages": {
         "pro": "./firmware/community/aura-2.6.8-smk37-pro.fwsc"
       },
-      "audio": "./audio/aura.mp3"
+      "audio": "./audio/aura.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "smk37-mpc",
@@ -2090,7 +3272,24 @@
         "faders": "4 faders for live mix & modulation levels",
         "wheels": "Pitch Bend + Mod Wheel expression"
       },
-      "audio": "./audio/rainfm.mp3"
+      "audio": "./audio/rainfm.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "loupe",
@@ -2117,7 +3316,24 @@
         "faders": "4 faders mix loop track levels live",
         "wheels": "Pitch Bend + Mod Wheel expression"
       },
-      "audio": "./audio/loupe.mp3"
+      "audio": "./audio/loupe.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "livenperf",
@@ -2143,7 +3359,24 @@
         "faders": "4 faders for real-time stage mixing & FX sends",
         "wheels": "Pitch Bend + Mod Wheel expression"
       },
-      "audio": "./audio/livenperf.mp3"
+      "audio": "./audio/livenperf.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "openvalive",
@@ -2169,7 +3402,24 @@
         "faders": "4 faders shape synth & drum mix live",
         "wheels": "Pitch Bend + Mod Wheel filter/vibrato modulation"
       },
-      "audio": "./audio/openvalive.mp3"
+      "audio": "./audio/openvalive.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     },
     {
       "id": "smksynth",
@@ -2195,7 +3445,24 @@
         "faders": "4 faders control synth/drum mix & analog filter macros",
         "wheels": "Pitch Bend + Mod Wheel expression"
       },
-      "audio": "./audio/smksynth.mp3"
+      "audio": "./audio/smksynth.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.17,
+          "Chords"
+        ],
+        [
+          3.31,
+          6.66,
+          "Preset 2 · Arp"
+        ],
+        [
+          6.8,
+          10.29,
+          "Engine · Lead"
+        ]
+      ]
     }
   ]
 }

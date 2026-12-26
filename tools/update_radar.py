@@ -53,34 +53,43 @@ def parse_gh_slug(url: str) -> str | None:
     return m.group(1).removesuffix(".git")
 
 
-def parse_ver_tuple(s: str) -> tuple[int, ...] | None:
+def parse_ver_tuple(s: str) -> tuple[tuple[int, ...] | None, bool]:
     if not s:
-        return None
-    # Strip leading non-digits like 'v', 'V', 'release-', etc.
-    cleaned = re.sub(r"^(?:release[-_]?|ver[-_]?|v)", "", s.strip(), flags=re.I)
-    # Strip trailing port suffixes like '-smk37.1'
-    cleaned = re.split(r"[-+]smk37", cleaned, maxsplit=1, flags=re.I)[0]
+        return None, False
+    raw = s.strip()
+    is_pre = bool(re.search(r"(?:^|[-_.])(alpha|beta|rc|pre|dev)(?:[-_.]?\d*)?$", raw, re.I))
+    # Strip known prefixes like 'smk37-', 'fumi-', 'release-', 'ver-', 'v'
+    cleaned = re.sub(r"^(?:smk37[-_]?|fm1[-_]?|release[-_]?|ver[-_]?|fumi[-_]?)+", "", raw, flags=re.I)
+    cleaned = re.sub(r"^v(?=\d)", "", cleaned, flags=re.I)
+    # Strip trailing port or prerelease suffixes before extracting numeric components
+    cleaned = re.split(r"[-+](?:smk37|alpha|beta|rc|pre|dev)", cleaned, maxsplit=1, flags=re.I)[0]
     nums = re.findall(r"\d+", cleaned)
     if not nums:
-        return None
-    return tuple(int(n) for n in nums[:4])
+        return None, is_pre
+    return tuple(int(n) for n in nums[:4]), is_pre
 
 
 def is_newer_version(latest_tag: str, current_ver: str) -> bool:
     if not latest_tag or not current_ver:
         return False
-    lt = parse_ver_tuple(latest_tag)
-    cv = parse_ver_tuple(current_ver)
+    lt, lt_pre = parse_ver_tuple(latest_tag)
+    cv, cv_pre = parse_ver_tuple(current_ver)
     if not lt or not cv:
         return False
-    # Ignore unrelated date-stamped tags like 20261220 compared to 1.2.0
+    # Ignore unrelated date-stamped tags (e.g. 20261220) or single-integer build numbers (e.g. quest-43 vs 0.9)
     if lt[0] >= 2000 and cv[0] < 100:
+        return False
+    if len(lt) == 1 and len(cv) >= 2 and lt[0] > 10:
         return False
     # Pad tuples to same length
     n = max(len(lt), len(cv))
     lt_p = lt + (0,) * (n - len(lt))
     cv_p = cv + (0,) * (n - len(cv))
-    return lt_p > cv_p
+    if lt_p > cv_p:
+        return True
+    if lt_p == cv_p and cv_pre and not lt_pre:
+        return True
+    return False
 
 
 def load_existing(path: Path) -> dict:

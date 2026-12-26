@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T12:16:28Z",
+  "generatedAt": "2026-12-26T13:24:40Z",
   "checkedRepos": 72,
-  "updatesAvailable": 12,
+  "updatesAvailable": 9,
   "firmwares": {
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
@@ -172,7 +172,7 @@
       "latestTag": "v0.5.0-beta.1",
       "latestDate": "2026-10-21",
       "latestUrl": "https://github.com/TheShrimpBlimp/pigeon/releases/tag/v0.5.0-beta.1",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "opn1": {
       "repo": "putchdev/opn-1",
@@ -292,7 +292,7 @@
       "latestTag": "quest-43",
       "latestDate": "2026-11-02",
       "latestUrl": "https://github.com/hericdk/fm1-quest/releases/tag/quest-43",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "purplemonkey": {
       "repo": "Quixotic7/PurpleMonkeyFM1",
@@ -512,7 +512,7 @@
       "latestTag": "smk37-v0.4.1",
       "latestDate": "2026-10-13",
       "latestUrl": "https://github.com/genkigenki/fm1-polly/releases/tag/smk37-v0.4.1",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "aisling": {
       "repo": "stephencummins/smk37-aisling",

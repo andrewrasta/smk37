@@ -1,14 +1,46 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T12:16:28Z",
+  "generatedAt": "2026-12-26T13:24:40Z",
   "items": [
+    {
+      "full_name": "leonardoMirabal/frodhes",
+      "html_url": "https://github.com/leonardoMirabal/frodhes",
+      "description": "Physically modelled electric piano, vibraphone and marimba for the M-VAVE FM-1, SMK-37 and MKE-P37 keyboards, plus Ableton Move, and a CLAP/VST3/AU plugin for macOS, Windows and Linux. No samples. Eff",
+      "stargazers_count": 22,
+      "language": "C",
+      "pushed_at": "2026-12-26T12:29:15Z"
+    },
+    {
+      "full_name": "TexasRADIO/smk37-elite-firmware",
+      "html_url": "https://github.com/TexasRADIO/smk37-elite-firmware",
+      "description": "Telegram 101 by Big Beat Studio: a 101 lead, Dillo acid bass and an 808 on SMK-37 Elite, Pro and MKE-P37.",
+      "stargazers_count": 2,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-26T12:18:20Z"
+    },
+    {
+      "full_name": "andrewrasta/smk37",
+      "html_url": "https://github.com/andrewrasta/smk37",
+      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
+      "stargazers_count": 2,
+      "language": "HTML",
+      "pushed_at": "2026-12-26T12:17:17Z"
+    },
     {
       "full_name": "marius-tarceatu/loupe",
       "html_url": "https://github.com/marius-tarceatu/loupe",
       "description": "A looper for the M-Vave Smk-37",
       "stargazers_count": 4,
       "language": "C",
-      "pushed_at": "2026-12-26T11:54:46Z"
+      "pushed_at": "2026-12-26T12:49:05Z"
+    },
+    {
+      "full_name": "joakimeriksson/fm1-dock",
+      "html_url": "https://github.com/joakimeriksson/fm1-dock",
+      "description": "One FM-1 firmware, installed once: synths as modules in flash slots, deployed over MIDI (based on Dinghy, GPL-3.0)",
+      "stargazers_count": 94,
+      "language": "C",
+      "pushed_at": "2026-12-26T11:40:21Z"
     },
     {
       "full_name": "benny-sparra/fm1-dx7-patch-importer",
@@ -27,22 +59,6 @@
       "pushed_at": "2026-12-26T08:45:51Z"
     },
     {
-      "full_name": "joakimeriksson/fm1-dock",
-      "html_url": "https://github.com/joakimeriksson/fm1-dock",
-      "description": "One FM-1 firmware, installed once: synths as modules in flash slots, deployed over MIDI (based on Dinghy, GPL-3.0)",
-      "stargazers_count": 94,
-      "language": "C",
-      "pushed_at": "2026-12-26T11:40:21Z"
-    },
-    {
-      "full_name": "andrewrasta/smk37",
-      "html_url": "https://github.com/andrewrasta/smk37",
-      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
-      "stargazers_count": 2,
-      "language": "HTML",
-      "pushed_at": "2026-12-26T00:54:38Z"
-    },
-    {
       "full_name": "andrewrasta/fm1-monk",
       "html_url": "https://github.com/andrewrasta/fm1-monk",
       "description": "M-Vave SMK-37 (Pro, Elite, MKE-P37) port of MONK-1 — Twelve Gregorian vocal formant singers inspired by MonkSynth by @charlesvestal (16★) — expressive cathedral choir harmonies, vowel morphing, sacred",
@@ -57,22 +73,6 @@
       "stargazers_count": 0,
       "language": "C",
       "pushed_at": "2026-12-26T00:15:13Z"
-    },
-    {
-      "full_name": "andrewrasta/fm1doom",
-      "html_url": "https://github.com/andrewrasta/fm1doom",
-      "description": "M-Vave SMK-37 (Pro, Elite, MKE-P37) port of SMK-37 DOOM — Playable DOOM (FreeDM MAP12) running natively on the SMK-37's 240x240 IPS LCD with live I2S sound effects by @zvenson — walk, strafe, turn wit",
-      "stargazers_count": 0,
-      "language": "C",
-      "pushed_at": "2026-12-26T00:15:03Z"
-    },
-    {
-      "full_name": "andrewrasta/FM-1-Unholy-Union",
-      "html_url": "https://github.com/andrewrasta/FM-1-Unholy-Union",
-      "description": "M-Vave SMK-37 Pro / Elite / MKE-P37 port of FM-1 Unholy Union (generative dark ambient drone synth)",
-      "stargazers_count": 0,
-      "language": "C",
-      "pushed_at": "2026-12-26T00:14:16Z"
     }
   ]
 }
