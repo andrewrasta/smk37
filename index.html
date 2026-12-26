@@ -1864,8 +1864,8 @@
       <p>Open-source <strong>M-Vave SMK-37 Pro, Elite &amp; MKE-P37</strong> firmware ports, one-click WebMIDI flashing, live browser simulation, community radar, and tools.</p>
     </div>
     <div class="hero-links">
-      <a class="pill-link" href="https://andrewrasta.github.io/fm1-emu/smk37/?remote=1" target="_blank" rel="noopener" title="Drive your physical SMK-37 running RemoteFM1 from any Hub firmware without flashing">📡 Remote Play (No-Flash)</a>
-      <a class="pill-link" href="https://andrewrasta.github.io/fm1-emu/smk37/" target="_blank" rel="noopener">▶ SMK-37 Simulator</a>
+      <a class="pill-link" href="./sim/?remote=1" target="_blank" rel="noopener" title="Drive your physical SMK-37 running RemoteFM1 from any Hub firmware without flashing">📡 Remote Play (No-Flash)</a>
+      <a class="pill-link" href="./sim/" target="_blank" rel="noopener">▶ SMK-37 Simulator</a>
       <a class="pill-link" href="#panelMap" id="panelMapJump">🎛 Panel Map</a>
       <a class="pill-link" href="#faq" id="faqJump">❓ FAQ &amp; Rescue</a>
       <a class="pill-link" href="https://github.com/andrewrasta/smk37" target="_blank" rel="noopener">Hub Source</a>
@@ -2845,8 +2845,8 @@ const $simFrame = document.getElementById("simFrame");
 function getSimUrl(fw) {
   const simPkg = (fw.packages && (fw.packages.pro || fw.packages.elite || fw.packages.mke)) || "";
   if (!simPkg) return "";
-  const proUrl = new URL(simPkg, location.href).href;
-  return `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
+  const simBase = new URL("./sim/", location.href).href;
+  return `${simBase}?fw=${encodeURIComponent(fw.id)}`;
 }
 function openSimModal(fw) {
   const url = getSimUrl(fw);

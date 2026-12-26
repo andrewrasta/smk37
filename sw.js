@@ -1,5 +1,5 @@
 // SMK-37 Firmware Hub — Lightweight Offline PWA Service Worker
-const CACHE_NAME = "smk37-hub-v5";
+const CACHE_NAME = "smk37-hub-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -38,6 +38,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes("/sim/")) return;
 
   // Network-first for HTML & JSON so catalog/radar updates show immediately when online
   const isFreshData = url.pathname.endsWith("/") ||

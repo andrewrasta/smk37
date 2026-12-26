@@ -17,7 +17,7 @@
       "featured": true,
       "title": "Hardware 3.5mm TRS MIDI OUT (PC7) for MPC Standalone + Remote Play (No-Flash) Bridge",
       "author": "andrewrasta / Quixotic7",
-      "url": "https://andrewrasta.github.io/fm1-emu/smk37/?remote=1",
+      "url": "https://andrewrasta.github.io/smk37/sim/?remote=1",
       "fwId": "coralflower",
       "highlight": "Play CoralFlower 8.1, FM1Chord 1.0, OXIDE 1.4, Elements 1.0.3, LOOM-8 0.44, BIGORNA 125 & Contagion 1.2 directly into Akai MPC or hardware synths over the SMK-37's 3.5mm TRS MIDI OUT jack (no computer needed!). Or flash RemoteFM1 0.4.1 once and hot-swap all 94 Hub firmwares live on your real SMK-37 screen & controls with zero flashing."
     },
