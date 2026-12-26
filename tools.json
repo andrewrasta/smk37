@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-26",
   "categories": [
     {
       "name": "Recovery, Bootloader & Flashing",
@@ -19,7 +19,7 @@
           "desc": "Open-source (MIT) replacement bootloader for SMK-37 Pro/Elite. Adds SEQ PLAY Recovery Menu, firmware-independent WebMIDI flashing (MIDI mode), SEQ REC Download mode, and automatic trimdat calibration guard."
         },
         {
-          "name": "M-Flasher",
+          "name": "M-Flasher (v0.13.0)",
           "author": "jvitkauskas",
           "url": "https://github.com/jvitkauskas/m-flasher",
           "badge": "Backup / Restore",
@@ -49,10 +49,10 @@
           "author": "joakimeriksson / andrewrasta",
           "url": "https://andrewrasta.github.io/fm1-emu/smk37/",
           "badge": "WebAssembly",
-          "desc": "Run all 18+ real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
+          "desc": "Run all 75 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
         },
         {
-          "name": "fm1-emu (AU / VST3 / CLAP Plugin)",
+          "name": "fm1-emu (v0.6.1 · AU / VST3 / CLAP)",
           "author": "joakimeriksson",
           "url": "https://github.com/joakimeriksson/fm1-emu/releases/latest",
           "badge": "DAW Plugin",
@@ -97,6 +97,13 @@
           "url": "https://github.com/benny-sparra/fm1-dx7-patch-importer",
           "badge": "DX7 Librarian",
           "desc": "Browser editor and DX7 SysEx bank librarian for FM-1 / SMK-37 FM6-compatible firmwares."
+        },
+        {
+          "name": "smk37-live (MIDI Visualizer)",
+          "author": "carlos-burelo",
+          "url": "https://github.com/carlos-burelo/smk37-live",
+          "badge": "Visualizer",
+          "desc": "Real-time browser MIDI visualizer & internal synth for the M-VAVE SMK-37 Pro showing keys, pads, knobs, and note flow live."
         }
       ]
     },

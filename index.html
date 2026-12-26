@@ -962,6 +962,57 @@
   .card-links { display: flex; gap: 12px; font-size: 12.5px; margin-left: auto; flex-wrap: wrap; }
 
   /* Feed Layout */
+  .badge.tag-hub {
+    color: #0b1015;
+    border-color: transparent;
+    background: linear-gradient(135deg, #42f5f5, #a855f7);
+    font-weight: 800;
+  }
+  .pulse-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .pulse-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .pulse-title { display: flex; align-items: center; gap: 8px; font-weight: 750; font-size: 14.5px; }
+  .pulse-sub { font-size: 12px; color: var(--muted); }
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .pulse-card {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 11px 13px; border-radius: 11px;
+    background: var(--surface2); border: 1px solid var(--line);
+    color: var(--fg); font-size: 12.5px;
+    transition: border-color .16s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .pulse-card:hover {
+    border-color: var(--cyan); text-decoration: none;
+    transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  }
+  .pulse-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); }
+  .pulse-card strong { font-size: 13.5px; color: var(--fg); word-break: break-word; }
+  .pulse-card p {
+    margin: 0; color: var(--muted); font-size: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .feed-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .feed-group-label {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); padding: 8px 2px 2px; border-bottom: 1px solid var(--line);
+    margin-top: 6px;
+  }
+  .feed-group-label:first-child { margin-top: 0; }
   .feed-list { display: grid; gap: 12px; }
   .feed-item {
     background: var(--surface);
@@ -971,13 +1022,26 @@
     padding: 15px 18px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .feed-item:hover { border-color: color-mix(in srgb, var(--cyan) 50%, var(--line)); }
+  .feed-item.featured {
+    border-color: rgba(66, 245, 245, 0.42);
+    border-left: 4px solid var(--pink);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, #42f5f5), color-mix(in srgb, var(--surface) 92%, #a855f7));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   }
   .feed-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
   .feed-item h3 { margin: 0; font-size: 16.5px; }
   .feed-item h3 a { color: var(--fg); }
   .feed-item h3 a:hover { color: var(--cyan); }
   .feed-item p { margin: 0; font-size: 13.5px; color: var(--fg-soft); }
+  .feed-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+  .feed-actions .btn { padding: 6px 12px; font-size: 12.5px; }
+  .card.flash-focus {
+    box-shadow: 0 0 0 2px var(--cyan), 0 0 28px rgba(66, 245, 245, 0.45) !important;
+  }
 
   /* Tools Catalog Layout */
   .tool-cat { margin-bottom: 26px; }
@@ -1701,9 +1765,29 @@
   <section id="panel-feed" class="tab-panel">
     <div class="section-bar">
       <h2>SMK-37 Community Radar <span id="feedUpdated" class="badge hw">Updated</span></h2>
+      <div class="toolbar-right">
+        <input id="feedSearch" class="search-box" type="search" placeholder="Search radar news..." aria-label="Search radar news">
+      </div>
+    </div>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px">Live pulse &amp; curated highlights of the newest SMK-37 firmwares, updates, bootloaders, tools, and hardware mods across GitHub.</p>
+
+    <div class="pulse-box" id="livePulseBox">
+      <div class="pulse-head">
+        <div>
+          <div class="pulse-title">
+            <span id="pulseDot" class="dot ok" style="width:9px;height:9px"></span>
+            <span>Live GitHub Pulse — Recently Active SMK-37 Repos</span>
+          </div>
+          <div id="pulseSub" class="pulse-sub">Auto-discovers fresh SMK-37 pushes directly from GitHub API (cached 15 min)</div>
+        </div>
+        <button id="btnRefreshPulse" class="btn" type="button" style="padding:6px 12px;font-size:12.5px">↻ Refresh Live</button>
+      </div>
+      <div id="livePulseGrid" class="pulse-grid"></div>
+    </div>
+
+    <div class="feed-toolbar">
       <div id="feedFilters" class="filters"></div>
     </div>
-    <p style="margin:0 0 16px;color:var(--muted);font-size:13.5px">Curated highlights of the most valuable new SMK-37 firmwares, features, bootloaders, and hardware mods appearing across GitHub.</p>
     <div id="feedList" class="feed-list"></div>
   </section>
 
@@ -1831,7 +1915,7 @@ import { Updater } from "./js/fm1ota.js";
 import { auditFwscBytes, auditElfBytes, runLiveEmuTest } from "./js/hwcheck.js";
 
 const MODEL_NAMES = { pro: "SMK-37 Pro", elite: "SMK-37 Elite", mke: "MKE-P37" };
-const TAG_CLASS = { Firmware: "tag-fw", Feature: "tag-feat", Hardware: "tag-hw", Bootloader: "tag-boot", Tool: "tag-tool" };
+const TAG_CLASS = { Firmware: "tag-fw", Feature: "tag-feat", Hardware: "tag-hw", Bootloader: "tag-boot", Tool: "tag-tool", Hub: "tag-hub" };
 
 const $dot = document.getElementById("connDot");
 const $status = document.getElementById("connStatus");
@@ -1860,6 +1944,11 @@ const $radarViewAll = document.getElementById("radarViewAll");
 const $feedList = document.getElementById("feedList");
 const $feedFilters = document.getElementById("feedFilters");
 const $feedUpdated = document.getElementById("feedUpdated");
+const $feedSearch = document.getElementById("feedSearch");
+const $livePulseGrid = document.getElementById("livePulseGrid");
+const $pulseSub = document.getElementById("pulseSub");
+const $pulseDot = document.getElementById("pulseDot");
+const $btnRefreshPulse = document.getElementById("btnRefreshPulse");
 const $toolsRoot = document.getElementById("toolsRoot");
 const $toolsUpdated = document.getElementById("toolsUpdated");
 const $tabFwCount = document.getElementById("tabFwCount");
@@ -1893,6 +1982,8 @@ let viewMode = "grid";
 let favorites = new Set();
 let compareIds = [];
 let activeFeedTag = "all";
+let feedSearchQuery = "";
+let pulseLoaded = false;
 let pendingRamFw = null;
 
 // --- Global Audio Preview Player (single active MP3 preview) ---
@@ -2383,6 +2474,7 @@ function switchTab(name, pushHash = true) {
   if (pushHash && location.hash !== `#${target}`) {
     history.replaceState(null, "", `#${target}`);
   }
+  if (target === "feed" && !pulseLoaded) loadLivePulse(false);
 }
 document.querySelectorAll("nav.tabs button.tab").forEach((b) => {
   b.addEventListener("click", () => switchTab(b.dataset.tab));
@@ -2534,6 +2626,7 @@ async function installFirmware(fw) {
 function makeCard(fw) {
   const el = document.createElement("article");
   el.className = "card";
+  el.dataset.fwId = fw.id;
   el.style.setProperty("--accent", fw.accent || "#42f5f5");
   const isCommunity = fw.origin === "community";
   const dropBadge = fw.badge === "new"
@@ -2779,6 +2872,125 @@ function renderRadarStrip(items) {
   });
 }
 
+function jumpToFirmware(fwId) {
+  if (!catalog) return;
+  const fw = catalog.firmwares.find((f) => f.id === fwId);
+  if (!fw) return;
+  activeOrigin = "all";
+  activeCat = "all";
+  activeVibe = "";
+  searchQuery = "";
+  $fwSearch.value = "";
+  switchTab("firmwares");
+  renderFirmwares();
+  requestAnimationFrame(() => {
+    const card = $readyGrid.querySelector(`.card[data-fw-id="${CSS.escape(fwId)}"]`);
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("flash-focus");
+      setTimeout(() => card.classList.remove("flash-focus"), 1800);
+    }
+  });
+}
+
+function feedPeriodLabel(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr || "");
+  if (!m) return "Earlier";
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const mName = months[mo - 1] || "";
+  if (y === 2026 && mo === 12) return d >= 15 ? "Late December 2026" : "Early December 2026";
+  return `${mName} ${y}`;
+}
+
+function relativeTimeStr(iso) {
+  const diffMs = Date.now() - new Date(iso).getTime();
+  if (!isFinite(diffMs) || diffMs < 0) return iso.slice(0, 10);
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 60) return `${Math.max(1, mins)}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days < 30) return `${days}d ago`;
+  return iso.slice(0, 10);
+}
+
+function renderLivePulseItems(repos, fromCacheTime) {
+  if (!$livePulseGrid) return;
+  $livePulseGrid.innerHTML = "";
+  if (!repos || !repos.length) {
+    $livePulseGrid.innerHTML = `<div style="color:var(--muted);font-size:12.5px">No live items returned right now.</div>`;
+    return;
+  }
+  repos.forEach((r) => {
+    const a = document.createElement("a");
+    a.className = "pulse-card";
+    a.href = r.html_url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    const stars = r.stargazers_count ? `★ ${r.stargazers_count}` : "New";
+    const when = relativeTimeStr(r.pushed_at || r.updated_at || "");
+    const desc = r.description || "Open-source SMK-37 project on GitHub.";
+    a.innerHTML = `
+      <div class="pulse-card-top">
+        <span>${stars}${r.language ? " · " + r.language : ""}</span>
+        <span>pushed ${when}</span>
+      </div>
+      <strong>${r.full_name} ↗</strong>
+      <p>${desc.replace(/</g, "&lt;")}</p>
+    `;
+    $livePulseGrid.appendChild(a);
+  });
+  if ($pulseDot) $pulseDot.className = "dot ok";
+  if ($pulseSub) {
+    const ts = new Date(fromCacheTime || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    $pulseSub.textContent = `Live from GitHub Search API (synced ${ts} · auto-refreshes every 15 min)`;
+  }
+}
+
+async function loadLivePulse(force = false) {
+  if (!$livePulseGrid) return;
+  pulseLoaded = true;
+  const CACHE_KEY = "smk37_live_pulse_v1";
+  const TTL = 15 * 60 * 1000;
+  if (!force) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (cached && Array.isArray(cached.items) && (Date.now() - cached.ts) < TTL) {
+        renderLivePulseItems(cached.items, cached.ts);
+        return;
+      }
+    } catch (_) {}
+  }
+  if ($btnRefreshPulse) $btnRefreshPulse.disabled = true;
+  if ($pulseDot) $pulseDot.className = "dot warn";
+  if ($pulseSub) $pulseSub.textContent = "Checking GitHub for the freshest SMK-37 updates...";
+  try {
+    const url = "https://api.github.com/search/repositories?q=smk37+OR+smk-37&sort=updated&order=desc&per_page=14";
+    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+    const data = await res.json();
+    const seen = new Set();
+    const items = (data.items || [])
+      .filter((r) => !r.archived && r.full_name && !seen.has(r.full_name) && seen.add(r.full_name))
+      .slice(0, 6);
+    const now = Date.now();
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: now, items })); } catch (_) {}
+    renderLivePulseItems(items, now);
+  } catch (e) {
+    if ($pulseDot) $pulseDot.className = "dot";
+    if ($pulseSub) $pulseSub.textContent = `Live GitHub check paused (${e.message || "offline/rate-limited"}) — curated Radar feed below is always available.`;
+    if (!$livePulseGrid.children.length) {
+      $livePulseGrid.innerHTML = `<div style="color:var(--muted);font-size:12.5px">Click <strong>↻ Refresh Live</strong> later to query GitHub directly.</div>`;
+    }
+  } finally {
+    if ($btnRefreshPulse) $btnRefreshPulse.disabled = false;
+  }
+}
+
+if ($btnRefreshPulse) $btnRefreshPulse.addEventListener("click", () => loadLivePulse(true));
+if ($feedSearch) $feedSearch.addEventListener("input", (e) => { feedSearchQuery = e.target.value; renderFeed(); });
+
 function renderFeed() {
   if (!feedData) return;
   const items = feedData.items || [];
@@ -2791,29 +3003,80 @@ function renderFeed() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (activeFeedTag === t ? " on" : "");
-    b.textContent = t === "all" ? `All (${items.length})` : t;
+    const cnt = t === "all" ? items.length : items.filter((i) => i.tag === t).length;
+    b.textContent = t === "all" ? `All (${cnt})` : `${t} (${cnt})`;
     b.onclick = () => { activeFeedTag = t; renderFeed(); };
     $feedFilters.appendChild(b);
   });
 
+  const q = feedSearchQuery.trim().toLowerCase();
+  const visible = items.filter((i) => {
+    if (activeFeedTag !== "all" && i.tag !== activeFeedTag) return false;
+    if (!q) return true;
+    return `${i.title} ${i.highlight} ${i.author} ${i.tag} ${i.date}`.toLowerCase().includes(q);
+  });
+
   $feedList.innerHTML = "";
-  items
-    .filter((i) => activeFeedTag === "all" || i.tag === activeFeedTag)
-    .forEach((it) => {
-      const el = document.createElement("article");
-      el.className = "feed-item";
-      const cls = TAG_CLASS[it.tag] || "";
-      el.innerHTML = `
-        <div class="feed-meta">
-          <span class="badge ${cls}">${it.tag}</span>
-          <span>${it.date}</span>
-          <span>by <strong>${it.author}</strong></span>
-        </div>
-        <h3><a href="${it.url}" target="_blank" rel="noopener">${it.title} ↗</a></h3>
-        <p>${it.highlight}</p>
-      `;
-      $feedList.appendChild(el);
-    });
+  if (!visible.length) {
+    $feedList.innerHTML = `<p style="color:var(--muted);font-size:14px">No radar news items match your filter.</p>`;
+    return;
+  }
+
+  let lastPeriod = "";
+  visible.forEach((it) => {
+    const period = feedPeriodLabel(it.date);
+    if (period !== lastPeriod) {
+      lastPeriod = period;
+      const lbl = document.createElement("div");
+      lbl.className = "feed-group-label";
+      lbl.textContent = period;
+      $feedList.appendChild(lbl);
+    }
+    const el = document.createElement("article");
+    el.className = "feed-item" + (it.featured ? " featured" : "");
+    const cls = TAG_CLASS[it.tag] || "";
+    const linkedFw = (it.fwId && catalog) ? catalog.firmwares.find((f) => f.id === it.fwId) : null;
+    el.innerHTML = `
+      <div class="feed-meta">
+        ${it.featured ? `<span class="badge new-drop">★ Spotlight</span>` : ""}
+        <span class="badge ${cls}">${it.tag}</span>
+        <span>${it.date}</span>
+        <span>by <strong>${it.author}</strong></span>
+      </div>
+      <h3><a href="${it.url}" target="_blank" rel="noopener">${it.title} ↗</a></h3>
+      <p>${it.highlight}</p>
+    `;
+    if (linkedFw) {
+      const acts = document.createElement("div");
+      acts.className = "feed-actions";
+      const jmp = document.createElement("button");
+      jmp.type = "button";
+      jmp.className = "btn primary";
+      jmp.textContent = `🎹 View ${linkedFw.name} on Hub`;
+      jmp.onclick = () => jumpToFirmware(linkedFw.id);
+      acts.appendChild(jmp);
+      if (linkedFw.audio) {
+        const ab = document.createElement("button");
+        ab.type = "button";
+        ab.className = "btn audio-btn";
+        ab.dataset.audioId = linkedFw.id;
+        ab.textContent = "🔊 Listen";
+        ab.onclick = () => toggleAudioPreview(linkedFw);
+        acts.appendChild(ab);
+      }
+      if (getSimUrl(linkedFw)) {
+        const sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "btn sim-btn";
+        sb.textContent = "🎮 Play Here";
+        sb.onclick = () => openSimModal(linkedFw);
+        acts.appendChild(sb);
+      }
+      el.appendChild(acts);
+    }
+    $feedList.appendChild(el);
+  });
+  syncAudioButtons();
 }
 
 // --- Render Tools ---
@@ -3041,7 +3304,7 @@ function populateCheckerPresets() {
 }
 
 Promise.all([
-  fetch("./catalog.json").then((r) => r.json()).then((d) => { catalog = d; renderFirmwares(); populateCheckerPresets(); }),
+  fetch("./catalog.json").then((r) => r.json()).then((d) => { catalog = d; renderFirmwares(); populateCheckerPresets(); if (feedData) renderFeed(); }),
   fetch("./feed.json").then((r) => r.json()).then((d) => { feedData = d; renderFeed(); }),
   fetch("./tools.json").then((r) => r.json()).then((d) => { toolsData = d; renderTools(); })
 ]).catch((e) => console.error(e));
