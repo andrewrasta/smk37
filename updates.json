@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T00:54:01Z",
+  "generatedAt": "2026-12-26T12:16:28Z",
   "checkedRepos": 72,
-  "updatesAvailable": 11,
+  "updatesAvailable": 12,
   "firmwares": {
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
       "stars": 325,
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-26",
       "currentVersion": "v0.9.18",
       "latestTag": "",
       "latestDate": "",
@@ -17,7 +17,7 @@
     "jiant-v10": {
       "repo": "juanjiant-bit/JIANT",
       "stars": 325,
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-26",
       "currentVersion": "V10.8.96",
       "latestTag": "",
       "latestDate": "",
@@ -36,12 +36,12 @@
     },
     "loom": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 186,
-      "pushedAt": "2026-12-24",
+      "stars": 187,
+      "pushedAt": "2026-12-26",
       "currentVersion": "0.25",
-      "latestTag": "v0.43",
-      "latestDate": "2026-12-24",
-      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.43",
+      "latestTag": "v0.44",
+      "latestDate": "2026-12-26",
+      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.44",
       "hasUpdate": true
     },
     "grimm": {
@@ -56,7 +56,7 @@
     },
     "hortator": {
       "repo": "DeadActive/hortator",
-      "stars": 87,
+      "stars": 88,
       "pushedAt": "2026-11-11",
       "currentVersion": "1.0.1",
       "latestTag": "drum-v1.0.1",
@@ -66,7 +66,7 @@
     },
     "sloopdx": {
       "repo": "zvenson/dxsloop",
-      "stars": 30,
+      "stars": 31,
       "pushedAt": "2026-12-22",
       "currentVersion": "4.0.2",
       "latestTag": "v4.0.2",
@@ -266,7 +266,7 @@
     },
     "h1": {
       "repo": "jakehandy/h1",
-      "stars": 76,
+      "stars": 77,
       "pushedAt": "2026-11-27",
       "currentVersion": "0.4.0",
       "latestTag": "v0.4.0",
@@ -377,7 +377,7 @@
     "argo": {
       "repo": "echoe/argo_fm1",
       "stars": 7,
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-26",
       "currentVersion": "1.9.1",
       "latestTag": "v1.9.1",
       "latestDate": "2026-12-23",
@@ -657,7 +657,7 @@
     "frodhes": {
       "repo": "leonardoMirabal/frodhes",
       "stars": 22,
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-26",
       "currentVersion": "1.0.1",
       "latestTag": "v1.0.1",
       "latestDate": "2026-12-25",
@@ -717,16 +717,16 @@
     "sloop3": {
       "repo": "JFUnna-Ruan/sloop3-smk37",
       "stars": 1,
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-26",
       "currentVersion": "3.4.4",
-      "latestTag": "v3.4.4-smk37-2",
-      "latestDate": "2026-12-23",
-      "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.4.4-smk37-2",
-      "hasUpdate": false
+      "latestTag": "v3.5.2-smk37",
+      "latestDate": "2026-12-26",
+      "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.2-smk37",
+      "hasUpdate": true
     },
     "stage37": {
       "repo": "williamteclado/stage37",
-      "stars": 8,
+      "stars": 9,
       "pushedAt": "2026-12-25",
       "currentVersion": "1.2.2",
       "latestTag": "v1.2.2",
@@ -767,7 +767,7 @@
     "loupe": {
       "repo": "marius-tarceatu/loupe",
       "stars": 4,
-      "pushedAt": "2026-12-24",
+      "pushedAt": "2026-12-26",
       "currentVersion": "0.9-beta",
       "latestTag": "",
       "latestDate": "",
@@ -786,7 +786,7 @@
     },
     "openvalive": {
       "repo": "Tom-Rfid/OpenVALive_SMK-37",
-      "stars": 7,
+      "stars": 8,
       "pushedAt": "2026-12-22",
       "currentVersion": "0.3.7",
       "latestTag": "v0.3.7",

@@ -1,14 +1,46 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T00:54:01Z",
+  "generatedAt": "2026-12-26T12:16:28Z",
   "items": [
+    {
+      "full_name": "marius-tarceatu/loupe",
+      "html_url": "https://github.com/marius-tarceatu/loupe",
+      "description": "A looper for the M-Vave Smk-37",
+      "stargazers_count": 4,
+      "language": "C",
+      "pushed_at": "2026-12-26T11:54:46Z"
+    },
+    {
+      "full_name": "benny-sparra/fm1-dx7-patch-importer",
+      "html_url": "https://github.com/benny-sparra/fm1-dx7-patch-importer",
+      "description": "M-VAVE FM1 editor and librarian",
+      "stargazers_count": 83,
+      "language": "TypeScript",
+      "pushed_at": "2026-12-26T09:31:34Z"
+    },
+    {
+      "full_name": "JFUnna-Ruan/sloop3-smk37",
+      "html_url": "https://github.com/JFUnna-Ruan/sloop3-smk37",
+      "description": "Sloop 3 port to SMK-37",
+      "stargazers_count": 1,
+      "language": "HTML",
+      "pushed_at": "2026-12-26T08:45:51Z"
+    },
+    {
+      "full_name": "joakimeriksson/fm1-dock",
+      "html_url": "https://github.com/joakimeriksson/fm1-dock",
+      "description": "One FM-1 firmware, installed once: synths as modules in flash slots, deployed over MIDI (based on Dinghy, GPL-3.0)",
+      "stargazers_count": 94,
+      "language": "C",
+      "pushed_at": "2026-12-26T11:40:21Z"
+    },
     {
       "full_name": "andrewrasta/smk37",
       "html_url": "https://github.com/andrewrasta/smk37",
       "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
       "stargazers_count": 2,
       "language": "HTML",
-      "pushed_at": "2026-12-26T00:53:25Z"
+      "pushed_at": "2026-12-26T00:54:38Z"
     },
     {
       "full_name": "andrewrasta/fm1-monk",
@@ -41,38 +73,6 @@
       "stargazers_count": 0,
       "language": "C",
       "pushed_at": "2026-12-26T00:14:16Z"
-    },
-    {
-      "full_name": "joakimeriksson/fm1-dock",
-      "html_url": "https://github.com/joakimeriksson/fm1-dock",
-      "description": "One FM-1 firmware, installed once: synths as modules in flash slots, deployed over MIDI (based on Dinghy, GPL-3.0)",
-      "stargazers_count": 94,
-      "language": "C",
-      "pushed_at": "2026-12-26T00:12:13Z"
-    },
-    {
-      "full_name": "joakimeriksson/fm1-klingklang",
-      "html_url": "https://github.com/joakimeriksson/fm1-klingklang",
-      "description": "KLINGKLANG: Kling Klang-style synths (Minimoog, Vocoder, Polymoog, Robodrums), a pack and songs for fm1-dock on the FM-1 and SMK-37",
-      "stargazers_count": 3,
-      "language": "C",
-      "pushed_at": "2026-12-25T23:57:19Z"
-    },
-    {
-      "full_name": "leonardoMirabal/frodhes",
-      "html_url": "https://github.com/leonardoMirabal/frodhes",
-      "description": "Physically modelled electric piano, vibraphone and marimba for the M-VAVE FM-1, SMK-37 and MKE-P37 keyboards, plus Ableton Move, and a CLAP/VST3/AU plugin for macOS, Windows and Linux. No samples. Eff",
-      "stargazers_count": 22,
-      "language": "C",
-      "pushed_at": "2026-12-25T23:34:45Z"
-    },
-    {
-      "full_name": "williamteclado/stage37",
-      "html_url": "https://github.com/williamteclado/stage37",
-      "description": "Stage 37: firmware de palco, gratuito e aberto, para o M-VAVE SMK-37 Pro",
-      "stargazers_count": 8,
-      "language": "C",
-      "pushed_at": "2026-12-25T23:33:13Z"
     }
   ]
 }
