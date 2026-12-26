@@ -16,14 +16,42 @@
           "author": "jvitkauskas",
           "url": "https://github.com/jvitkauskas/m-bootloader",
           "badge": "Essential",
-          "desc": "Open-source (MIT) replacement bootloader for SMK-37 Pro/Elite. Adds SEQ PLAY Recovery Menu, firmware-independent WebMIDI flashing (MIDI mode), SEQ REC Download mode, and automatic trimdat calibration guard."
+          "desc": "Open-source (MIT) replacement bootloader for SMK-37 Pro/Elite. Adds SEQ PLAY Recovery Menu, SD card firmware & RAM-app loading, firmware-independent WebMIDI flashing (MIDI mode), SEQ REC Download mode, and automatic trimdat calibration guard."
+        },
+        {
+          "name": "m-apps (Instant RAM Apps for m-bootloader)",
+          "author": "jvitkauskas",
+          "url": "https://github.com/jvitkauskas/m-apps/releases/latest",
+          "badge": "RAM Apps",
+          "desc": "Instant Rust RAM apps (picker Wii-style launcher, mp3 player, slots switcher, share, tone, hello) runnable straight from an m-bootloader SD card or M-Flasher run-ram without touching flash."
         },
         {
           "name": "M-Flasher (v0.13.0)",
           "author": "jvitkauskas",
           "url": "https://github.com/jvitkauskas/m-flasher",
           "badge": "Backup / Restore",
-          "desc": "Fast cross-platform (Windows/macOS/Linux) GUI & CLI tool for full 1 MiB flash backups, restoring stock dumps, and installing m-bootloader in USB Download Mode."
+          "desc": "Fast cross-platform (Windows/macOS/Linux) GUI & CLI tool for full 1 MiB flash backups, restoring stock dumps, installing m-bootloader, and launching RAM apps via run-ram."
+        },
+        {
+          "name": "m-unbricker & Recovery Guides",
+          "author": "jvitkauskas",
+          "url": "https://github.com/jvitkauskas/m-unbricker",
+          "badge": "Emergency Rescue",
+          "desc": "Hardware unbricking toolkit and documentation for recovering completely stuck AC791N synths when normal USB UBOOT entry is unreachable."
+        },
+        {
+          "name": "cardputer-synth-rescue (M5Stack)",
+          "author": "community",
+          "url": "https://github.com/search?q=cardputer-synth-rescue&type=repositories",
+          "badge": "Pocket Rescue",
+          "desc": "Pocket M5Stack Cardputer utility for triggering USB rescue, sending recovery commands, and managing SMK-37 / FM-1 units on the road without a laptop."
+        },
+        {
+          "name": "flipper-fm1-recovery (Flipper Zero)",
+          "author": "community",
+          "url": "https://github.com/search?q=flipper-fm1-recovery&type=repositories",
+          "badge": "Flipper Zero",
+          "desc": "Flipper Zero companion app for pocket AC791N / FM-1 / SMK-37 recovery and diagnostics over USB / UART."
         },
         {
           "name": "SMK-37 Backup & Recovery Guide",
@@ -42,14 +70,14 @@
       ]
     },
     {
-      "name": "Emulators & DAW Plugins",
+      "name": "Emulators, DAW Plugins & VCV Rack",
       "items": [
         {
           "name": "SMK-37 Browser Simulator (Self-Hosted)",
           "author": "joakimeriksson / andrewrasta",
           "url": "https://andrewrasta.github.io/fm1-emu/smk37/",
           "badge": "WebAssembly",
-          "desc": "Run all 80 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
+          "desc": "Run all 89 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
         },
         {
           "name": "fm1-emu (v0.6.1 · AU / VST3 / CLAP)",
@@ -59,17 +87,38 @@
           "desc": "Load any SMK-37 or FM-1 .fwsc firmware directly inside Ableton, Logic, Reaper, FL Studio, or Bitwig as a native AU/VST3/CLAP instrument plugin."
         },
         {
+          "name": "FM1EXXL / EFM Rack (VCV Rack 2)",
+          "author": "community",
+          "url": "https://github.com/search?q=FM1EXXL+OR+%22EFM+Rack%22+fm1&type=repositories",
+          "badge": "VCV Rack 2",
+          "desc": "Run real AC791N / FM-1 / SMK-37 synth firmwares inside VCV Rack 2 with full CV/Gate modular patching, clock sync, and polyphonic audio routing."
+        },
+        {
           "name": "fmini-smk37-vst3",
           "author": "kederiku",
           "url": "https://github.com/kederiku/fmini-smk37-vst3",
           "badge": "Windows VST3",
           "desc": "Dedicated Windows x64 VST3 instrument wrapping the FMini-1 SMK-37 emulator with its native front panel."
+        },
+        {
+          "name": "fm1-room (Collaborative Online Jam)",
+          "author": "community",
+          "url": "https://github.com/search?q=fm1-room&type=repositories",
+          "badge": "Multiplayer",
+          "desc": "Browser-based synchronized online jam room for playing emulated & hardware FM-1 / SMK-37 synths live together with friends."
         }
       ]
     },
     {
       "name": "Calibration, Librarians & Companions",
       "items": [
+        {
+          "name": "Built-In DX7 .syx Patch Bank Sender & MIDI Tester",
+          "author": "andrewrasta",
+          "url": "https://andrewrasta.github.io/smk37/#tester",
+          "badge": "Built-In Studio",
+          "desc": "Inspect all 32 voices of any Yamaha DX7 .syx bank and transmit straight to your SMK-37 over WebMIDI, plus live velocity curve histogram and per-key/pad peak sensitivity heatmap."
+        },
         {
           "name": "smk37-calibration-inspector",
           "author": "FartyPants",
@@ -130,6 +179,20 @@
           "url": "https://github.com/genkigenki/fm1-to-smk37",
           "badge": "Dev Kit",
           "desc": "Hardware map, flash-safety allow-lists, input HAL, and porting playbook used to build every port on this hub."
+        },
+        {
+          "name": "smk-37-pro-docs (Hardware Reference)",
+          "author": "jonathaslacerda",
+          "url": "https://github.com/jonathaslacerda/smk-37-pro-docs",
+          "badge": "Docs",
+          "desc": "Community-maintained SMK-37 Pro documentation hub collecting guides, firmware links, MIDI specs, and troubleshooting tips."
+        },
+        {
+          "name": "Fune v0.0.4-alpha (Hügelton / Stock Bootloader)",
+          "author": "hugelton",
+          "url": "https://github.com/hugelton/Fune/releases/latest",
+          "badge": "Stock Bootloader",
+          "desc": "Hügelton's experimental new firmware release (note: currently requires M-VAVE's stock bootloader and refuses custom bootloaders/WASM, so it is tracked here rather than the m-bootloader catalog)."
         },
         {
           "name": "SMK37 OPEN V01 (Official M-VAVE)",

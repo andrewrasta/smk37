@@ -1,14 +1,14 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T14:29:11Z",
+  "generatedAt": "2026-12-26T16:43:55Z",
   "items": [
     {
-      "full_name": "andrewrasta/smk37",
-      "html_url": "https://github.com/andrewrasta/smk37",
-      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
-      "stargazers_count": 2,
-      "language": "HTML",
-      "pushed_at": "2026-12-26T13:26:19Z"
+      "full_name": "aarongrando/jamesos-plaits",
+      "html_url": "https://github.com/aarongrando/jamesos-plaits",
+      "description": "The Plaits sound engines as JamesOS runs them on the FM-1 and the SMK-37 Pro",
+      "stargazers_count": 3,
+      "language": "C++",
+      "pushed_at": "2026-12-26T16:37:04Z"
     },
     {
       "full_name": "marius-tarceatu/loupe",
@@ -16,7 +16,15 @@
       "description": "A looper for the M-Vave Smk-37",
       "stargazers_count": 4,
       "language": "C",
-      "pushed_at": "2026-12-26T12:49:05Z"
+      "pushed_at": "2026-12-26T15:26:46Z"
+    },
+    {
+      "full_name": "andrewrasta/smk37",
+      "html_url": "https://github.com/andrewrasta/smk37",
+      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
+      "stargazers_count": 2,
+      "language": "HTML",
+      "pushed_at": "2026-12-26T14:30:58Z"
     },
     {
       "full_name": "leonardoMirabal/frodhes",
@@ -32,7 +40,7 @@
       "description": "Telegram 101 by Big Beat Studio: a 101 lead, Dillo acid bass and an 808 on SMK-37 Elite, Pro and MKE-P37.",
       "stargazers_count": 2,
       "language": "JavaScript",
-      "pushed_at": "2026-12-26T12:18:20Z"
+      "pushed_at": "2026-12-26T16:34:10Z"
     },
     {
       "full_name": "joakimeriksson/fm1-dock",
@@ -65,14 +73,6 @@
       "stargazers_count": 0,
       "language": "C",
       "pushed_at": "2026-12-26T00:15:23Z"
-    },
-    {
-      "full_name": "andrewrasta/bytemania",
-      "html_url": "https://github.com/andrewrasta/bytemania",
-      "description": "M-Vave SMK-37 (Pro, Elite, MKE-P37) port of Bytemania — 1-bit algorithmic Bytebeat formula synthesizer by @llozd — live raster & scope visuals, on-device formula editor, random formula generator, MONO",
-      "stargazers_count": 0,
-      "language": "C",
-      "pushed_at": "2026-12-26T00:15:13Z"
     }
   ]
 }

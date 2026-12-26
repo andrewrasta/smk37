@@ -1,12 +1,42 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T14:29:11Z",
-  "checkedRepos": 72,
-  "updatesAvailable": 4,
+  "generatedAt": "2026-12-26T16:43:55Z",
+  "checkedRepos": 81,
+  "updatesAvailable": 1,
   "firmwares": {
+    "winampfm": {
+      "repo": "hericdk/winampFM",
+      "stars": 12,
+      "pushedAt": "2026-11-02",
+      "currentVersion": "0.12",
+      "latestTag": "",
+      "latestDate": "",
+      "latestUrl": "https://github.com/hericdk/winampFM",
+      "hasUpdate": false
+    },
+    "oxide": {
+      "repo": "toonvank/fm1-oxide",
+      "stars": 7,
+      "pushedAt": "2026-12-21",
+      "currentVersion": "1.4",
+      "latestTag": "v1.4",
+      "latestDate": "2026-12-20",
+      "latestUrl": "https://github.com/toonvank/fm1-oxide/releases/tag/v1.4",
+      "hasUpdate": false
+    },
+    "fm1gm": {
+      "repo": "jartificer/fm1-gm",
+      "stars": 17,
+      "pushedAt": "2026-11-08",
+      "currentVersion": "1.2.0",
+      "latestTag": "v1.2.0",
+      "latestDate": "2026-11-08",
+      "latestUrl": "https://github.com/jartificer/fm1-gm/releases/tag/v1.2.0",
+      "hasUpdate": false
+    },
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
-      "stars": 325,
+      "stars": 326,
       "pushedAt": "2026-12-26",
       "currentVersion": "v0.9.18",
       "latestTag": "",
@@ -16,7 +46,7 @@
     },
     "jiant-v10": {
       "repo": "juanjiant-bit/JIANT",
-      "stars": 325,
+      "stars": 326,
       "pushedAt": "2026-12-26",
       "currentVersion": "V10.8.96",
       "latestTag": "",
@@ -36,7 +66,7 @@
     },
     "loom": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 187,
+      "stars": 189,
       "pushedAt": "2026-12-26",
       "currentVersion": "0.25",
       "latestTag": "v0.44",
@@ -126,7 +156,7 @@
     },
     "jangada": {
       "repo": "zednaked/jangada",
-      "stars": 42,
+      "stars": 43,
       "pushedAt": "2026-11-01",
       "currentVersion": "1.0.1",
       "latestTag": "v1.0.1",
@@ -178,21 +208,21 @@
       "repo": "putchdev/opn-1",
       "stars": 3,
       "pushedAt": "2026-11-13",
-      "currentVersion": "2.0.0",
+      "currentVersion": "2.0.1",
       "latestTag": "v2.0.1",
       "latestDate": "2026-11-13",
       "latestUrl": "https://github.com/putchdev/opn-1/releases/tag/v2.0.1",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "sid1": {
       "repo": "putchdev/sid-1",
       "stars": 0,
       "pushedAt": "2026-11-13",
-      "currentVersion": "1.0.0",
+      "currentVersion": "1.0.1",
       "latestTag": "v1.0.1",
       "latestDate": "2026-11-13",
       "latestUrl": "https://github.com/putchdev/sid-1/releases/tag/v1.0.1",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "min1": {
       "repo": "Reytian/fm1-min1",
@@ -266,7 +296,7 @@
     },
     "h1": {
       "repo": "jakehandy/h1",
-      "stars": 77,
+      "stars": 78,
       "pushedAt": "2026-11-27",
       "currentVersion": "0.4.0",
       "latestTag": "v0.4.0",
@@ -318,15 +348,15 @@
       "repo": "cartesive/fumi-1",
       "stars": 23,
       "pushedAt": "2026-11-18",
-      "currentVersion": "1.1.0",
+      "currentVersion": "1.1.1",
       "latestTag": "fumi-1.1.1",
       "latestDate": "2026-11-18",
       "latestUrl": "https://github.com/cartesive/fumi-1/releases/tag/fumi-1.1.1",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "ctl1": {
       "repo": "charlesvestal/fm1-ctl",
-      "stars": 37,
+      "stars": 38,
       "pushedAt": "2026-11-29",
       "currentVersion": "1.1.1",
       "latestTag": "v1.1.1",
@@ -737,7 +767,7 @@
     "aura": {
       "repo": "ledixplugins/aura-smk37",
       "stars": 1,
-      "pushedAt": "2026-12-24",
+      "pushedAt": "2026-12-26",
       "currentVersion": "2.6.8",
       "latestTag": "v2.6.8",
       "latestDate": "2026-12-22",
@@ -802,6 +832,66 @@
       "latestTag": "v1.4.3",
       "latestDate": "2026-12-06",
       "latestUrl": "https://github.com/4t59m4f784-creator/SMKSYNTH/releases/tag/v1.4.3",
+      "hasUpdate": false
+    },
+    "organvave": {
+      "repo": "ruppert/organvave",
+      "stars": 10,
+      "pushedAt": "2026-12-23",
+      "currentVersion": "1.1.0",
+      "latestTag": "v.1.1.0",
+      "latestDate": "2026-12-08",
+      "latestUrl": "https://github.com/ruppert/organvave/releases/tag/v.1.1.0",
+      "hasUpdate": false
+    },
+    "sq80": {
+      "repo": "leonardolopezchavira/sq80-fm1",
+      "stars": 4,
+      "pushedAt": "2026-11-24",
+      "currentVersion": "0.14.0",
+      "latestTag": "v0.14.0",
+      "latestDate": "2026-11-19",
+      "latestUrl": "https://github.com/leonardolopezchavira/sq80-fm1/releases/tag/v0.14.0",
+      "hasUpdate": false
+    },
+    "sloop-pro": {
+      "repo": "isod89/sloop-pro",
+      "stars": 21,
+      "pushedAt": "2026-10-30",
+      "currentVersion": "2.8.4",
+      "latestTag": "v2.8.4",
+      "latestDate": "2026-10-30",
+      "latestUrl": "https://github.com/isod89/sloop-pro/releases/tag/v2.8.4",
+      "hasUpdate": false
+    },
+    "clipper-pro": {
+      "repo": "isod89/clipper-pro",
+      "stars": 10,
+      "pushedAt": "2026-10-30",
+      "currentVersion": "1.3",
+      "latestTag": "v1.3",
+      "latestDate": "2026-10-30",
+      "latestUrl": "https://github.com/isod89/clipper-pro/releases/tag/v1.3",
+      "hasUpdate": false
+    },
+    "amber37": {
+      "repo": "4t59m4f784-creator/AMBER37",
+      "stars": 6,
+      "pushedAt": "2026-12-21",
+      "currentVersion": "1.0.0-beta.1",
+      "latestTag": "",
+      "latestDate": "",
+      "latestUrl": "https://github.com/4t59m4f784-creator/AMBER37",
+      "hasUpdate": false
+    },
+    "telegram101": {
+      "repo": "TexasRADIO/smk37-elite-firmware",
+      "stars": 2,
+      "pushedAt": "2026-12-26",
+      "currentVersion": "872",
+      "latestTag": "build-872",
+      "latestDate": "2026-12-26",
+      "latestUrl": "https://github.com/TexasRADIO/smk37-elite-firmware/releases/tag/build-872",
       "hasUpdate": false
     }
   }

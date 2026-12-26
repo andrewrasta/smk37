@@ -7,6 +7,141 @@
   },
   "firmwares": [
     {
+      "id": "winampfm",
+      "name": "winampFM",
+      "version": "0.12",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#22c55e",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/winampfm.png",
+      "upstream": "https://github.com/hericdk/winampFM",
+      "fork": "https://github.com/andrewrasta/winampFM",
+      "releaseUrl": "https://github.com/andrewrasta/winampFM/releases/tag/v0.12-smk37.1",
+      "summary": "Nostalgic Winamp 2.x skin, spectrum analyzer & pixel visualizer wrapped over a dual-core SLOOP 2.8.4 4-track synth groovebox (157 presets, 33 drum kits, 2\u00d780 KiB user samples, 37 velocity keys, 16 RGB pads, 4-bank faders & wheels).",
+      "controls": {
+        "keys": "All 37 velocity keys play active synth track or drum lanes",
+        "pads": "16 RGB pads light up track steps, scale piano & live hits",
+        "faders": "4 Faders \u00d7 4 Banks (FADER BANK: Level / Pan / Reverb / Delay)",
+        "wheels": "Pitch bend & Mod vibrato + MIDI out \u00b7 PATCH cycles Winamp views"
+      },
+      "packages": {
+        "pro": "./firmware/winampfm-0.12-smk37.fwsc",
+        "elite": "./firmware/winampfm-0.12-smk37-elite.fwsc",
+        "mke": "./firmware/winampfm-0.12-smk37-mke.fwsc"
+      },
+      "audio": "./audio/winampfm.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "oxide",
+      "name": "OXIDE",
+      "version": "1.4",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#f59e0b",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/oxide.png",
+      "upstream": "https://github.com/toonvank/fm1-oxide",
+      "fork": "https://github.com/andrewrasta/fm1-oxide",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-oxide/releases/tag/v1.4-smk37.1",
+      "summary": "Self-playing generative piano & pipe organ feeding two independent aging magnetic tape loops (Tape A / B) with real-time oxide wear, reverse, freeze, room reverb, and full 37-key velocity sensitivity.",
+      "controls": {
+        "keys": "All 37 velocity-sensitive keys play expressive piano & pipe organ",
+        "pads": "ARP Auto-compose \u00b7 LFO Freeze \u00b7 FX Reverse \u00b7 PATCH Menu",
+        "faders": "K1 Master Volume \u00b7 K2-K8 Tape Wear, Loop Length, Tone & Room",
+        "wheels": "USB-MIDI + USB Audio stereo recording \u00b7 Safe SMK-37 VM save"
+      },
+      "packages": {
+        "pro": "./firmware/oxide-1.4-smk37.fwsc",
+        "elite": "./firmware/oxide-1.4-smk37-elite.fwsc",
+        "mke": "./firmware/oxide-1.4-smk37-mke.fwsc"
+      },
+      "audio": "./audio/oxide.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "fm1gm",
+      "name": "FM1-GM",
+      "version": "1.2.0",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#38bdf8",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/fm1gm.png",
+      "upstream": "https://github.com/jartificer/fm1-gm",
+      "fork": "https://github.com/andrewrasta/fm1-gm",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-gm/releases/tag/v1.2.0-smk37.1",
+      "summary": "Full 128-program General MIDI wavetable ROMpler (162 ADPCM samples, 175 keyzones) with drum kits, 16-track MIDI song sequencer, SysEx song librarian, and USB-MIDI + USB Audio out.",
+      "controls": {
+        "keys": "Keys F3-G5 play active GM channel & audition GM drum kits",
+        "pads": "PATCH/FX/SEQ/PLAY/REC switch 16-track pages & transport",
+        "faders": "K1 Master Volume \u00b7 K2-K4 Track & GM Program \u00b7 K5-K8 Mix/FX",
+        "wheels": "USB-MIDI + USB Audio stereo out \u00b7 26-sector song store"
+      },
+      "packages": {
+        "pro": "./firmware/fm1gm-1.2.0-smk37.fwsc",
+        "elite": "./firmware/fm1gm-1.2.0-smk37-elite.fwsc",
+        "mke": "./firmware/fm1gm-1.2.0-smk37-mke.fwsc"
+      },
+      "audio": "./audio/fm1gm.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
       "id": "jiant",
       "name": "JIANT FM (Full Flash)",
       "version": "v0.9.18",
@@ -45,12 +180,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -70,7 +205,7 @@
       "releaseUrl": "https://github.com/andrewrasta/JIANT/releases/tag/V10.8.96-smk37.1",
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
       "summary": "Latest JIANT BIO Synthetic System: Mitosis boot, round UI (thermal-ball knobs, tube faders, wandering creatures), RADIO ONDA, LIFE FX, WAVE, PADS, GLOBAL ENVELOPE, DJ FILTER, and TRS MIDI OUT (Pro, Elite & MKE-P37).",
-      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA — requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
+      "note": "RAM-only (saves lost on power-off), no GEN/RADIO generator, and no in-firmware WebMIDI OTA \u2014 requires m-bootloader or USB rescue to switch away. Great to try risk-free in SMK-37 Sim!",
       "controls": {
         "keys": "37 velocity keys (Rhythmer layout, full key path + sustain pedal)",
         "pads": "16 velocity RGB pads (KNOB BANK toggles PLAY <-> STEPS)",
@@ -94,12 +229,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -140,12 +275,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -185,7 +320,7 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ]
       ]
     },
@@ -227,12 +362,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -300,12 +435,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -345,12 +480,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -390,12 +525,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -435,12 +570,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -481,12 +616,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -526,12 +661,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -572,12 +707,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -617,12 +752,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -662,12 +797,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.09,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -707,12 +842,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -746,7 +881,7 @@
     {
       "id": "opn1",
       "name": "OPN-1",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "chiptune",
       "ready": true,
       "accent": "#3b82f6",
@@ -754,9 +889,9 @@
       "summary": "Sega Genesis / Mega Drive YM2612 (OPN2) 4-operator FM chiptune synthesizer.",
       "releaseTag": "v2.0.0-smk37.1",
       "packages": {
-        "pro": "./firmware/opn-1-smk37.fwsc",
-        "elite": "./firmware/opn-1-smk37-elite.fwsc",
-        "mke": "./firmware/opn-1-smk37-mke.fwsc"
+        "pro": "./firmware/opn1-2.0.1-smk37.fwsc",
+        "elite": "./firmware/opn1-2.0.1-smk37-elite.fwsc",
+        "mke": "./firmware/opn1-2.0.1-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -767,26 +902,27 @@
       "image": "./img/opn1.png",
       "fork": "https://github.com/andrewrasta/opn-1",
       "docs": "https://github.com/andrewrasta/opn-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.0-smk37.1",
+      "releaseUrl": "https://github.com/andrewrasta/opn-1/releases/tag/v2.0.1-smk37.1",
       "origin": "rasta",
       "audio": "./audio/opn1.mp3",
       "audioTakes": [
         [
           0,
           3.28,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           3.42,
           6.91,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
-      ]
+      ],
+      "badge": "updated"
     },
     {
       "id": "sid1",
       "name": "SID-1",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "chiptune",
       "ready": true,
       "accent": "#8b5cf6",
@@ -794,9 +930,9 @@
       "summary": "Commodore 64 MOS 6581/8580 SID chip synthesizer with ring mod, hard sync, and wavetable arps.",
       "releaseTag": "v1.0.0-smk37.1",
       "packages": {
-        "pro": "./firmware/sid-1-smk37.fwsc",
-        "elite": "./firmware/sid-1-smk37-elite.fwsc",
-        "mke": "./firmware/sid-1-smk37-mke.fwsc"
+        "pro": "./firmware/sid1-1.0.1-smk37.fwsc",
+        "elite": "./firmware/sid1-1.0.1-smk37-elite.fwsc",
+        "mke": "./firmware/sid1-1.0.1-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -807,7 +943,7 @@
       "image": "./img/sid1.png",
       "fork": "https://github.com/andrewrasta/sid-1",
       "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
+      "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.1-smk37.1",
       "origin": "rasta",
       "audio": "./audio/sid1.mp3",
       "audioTakes": [
@@ -819,14 +955,15 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
-      ]
+      ],
+      "badge": "updated"
     },
     {
       "id": "min1",
@@ -845,7 +982,7 @@
         "keys": "27-key chord & melody play (EASY or CHROMATIC mode)",
         "pads": "16 RGB pads mirror active chord/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/min1-smk37.fwsc",
@@ -863,12 +1000,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -889,7 +1026,7 @@
         "keys": "27-key instant play, beats, loops & melody",
         "pads": "16 RGB pads mirror active & dim step/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/bop1-smk37.fwsc",
@@ -907,12 +1044,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -929,12 +1066,12 @@
       "upstream": "https://github.com/SPIKE-the-Percussionist/noiz_demons",
       "fork": "https://github.com/andrewrasta/noiz_demons",
       "releaseUrl": "https://github.com/andrewrasta/noiz_demons/releases/tag/v666.1-smk37.1",
-      "summary": "Industrial & noise percussion groovebox fork of Golana/Felucca by @SPIKE-the-Percussionist — v666.1 VENOM default theme, Goetia sigils, aggressive rhythms, and gritty FM/noise engines.",
+      "summary": "Industrial & noise percussion groovebox fork of Golana/Felucca by @SPIKE-the-Percussionist \u2014 v666.1 VENOM default theme, Goetia sigils, aggressive rhythms, and gritty FM/noise engines.",
       "controls": {
         "keys": "27-key synth, drum pads & step-sequencer input",
         "pads": "16 RGB pads mirror active & dim step/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/noizdemons-666.1-smk37.fwsc",
@@ -952,12 +1089,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -978,7 +1115,7 @@
         "keys": "27-key synth, arp & sequencer keyboard",
         "pads": "16 RGB pads mirror active & dim step/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/analogbeast-smk37.fwsc",
@@ -996,12 +1133,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1022,7 +1159,7 @@
         "keys": "27-key performance & pattern keyboard",
         "pads": "16 RGB pads mirror active & dim step/key LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/gnomad-smk37.fwsc",
@@ -1040,12 +1177,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1061,12 +1198,12 @@
       "upstream": "https://github.com/math0ne/fm1-chord",
       "fork": "https://github.com/andrewrasta/fm1-chord",
       "releaseUrl": "https://github.com/andrewrasta/fm1-chord/releases/tag/v1.0-smk37.1",
-      "summary": "One-finger diatonic chord machine & multi-engine synthesizer by @math0ne — play rich voicings, inversions and progressions straight from the 27-key layout.",
+      "summary": "One-finger diatonic chord machine & multi-engine synthesizer by @math0ne \u2014 play rich voicings, inversions and progressions straight from the 27-key layout.",
       "controls": {
         "keys": "White keys trigger diatonic chords; black keys modifiers & hold",
         "pads": "16 RGB pads mirror chord & step LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/fm1chord-smk37.fwsc",
@@ -1084,12 +1221,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1106,12 +1243,12 @@
       "upstream": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949",
       "fork": "https://github.com/andrewrasta/SPAMPY-0.0-r949",
       "releaseUrl": "https://github.com/andrewrasta/SPAMPY-0.0-r949/releases/tag/v2.0-smk37.1",
-      "summary": "SPAMPY v2.0 dual-core SLOOP groovebox expansion by @Spampy-Droid — Neon 80s Testarossa & Synthwave Miami visuals, Kavinsky & Hip-Hop packs, 30 synthesized drum kits, arranger scenes, and built-in Neon arcade mini-games.",
+      "summary": "SPAMPY v2.0 dual-core SLOOP groovebox expansion by @Spampy-Droid \u2014 Neon 80s Testarossa & Synthwave Miami visuals, Kavinsky & Hip-Hop packs, 30 synthesized drum kits, arranger scenes, and built-in Neon arcade mini-games.",
       "controls": {
         "keys": "27-key multi-track synth, drums & arranger scenes",
         "pads": "16 RGB pads mirror track & step LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/spampy-2.0-smk37.fwsc",
@@ -1129,12 +1266,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1150,12 +1287,12 @@
       "upstream": "https://github.com/jakehandy/h1",
       "fork": "https://github.com/andrewrasta/h1",
       "releaseUrl": "https://github.com/andrewrasta/h1/releases/tag/v0.4.0-smk37.1",
-      "summary": "Sixteen full-screen animated instruments by @jakehandy — each a playable visual scene with dual-core DSP, loop recorder, step sequencer, arpeggiator, and metronome.",
+      "summary": "Sixteen full-screen animated instruments by @jakehandy \u2014 each a playable visual scene with dual-core DSP, loop recorder, step sequencer, arpeggiator, and metronome.",
       "controls": {
         "keys": "27-key expressive instrument & looper keyboard",
         "pads": "16 RGB pads mirror active & step LEDs",
         "faders": "Fader 4 & Knob K1 control Master Volume",
-        "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
+        "wheels": "Knobs K2\u2013K8 map to SELECT, ALGO, PRESET & K1\u2013K4"
       },
       "packages": {
         "pro": "./firmware/h1-smk37.fwsc",
@@ -1173,12 +1310,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1217,12 +1354,12 @@
         [
           3.42,
           6.71,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.85,
           10.13,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1240,7 +1377,7 @@
       "upstream": "https://github.com/hericdk/fm1-quest",
       "fork": "https://github.com/andrewrasta/fm1-quest",
       "releaseUrl": "https://github.com/andrewrasta/fm1-quest/releases/tag/v0.9-smk37.1",
-      "summary": "FM1 Quest v0.9 (quest-43) playable dark-fantasy RPG & dual-core SLOOP 2.8.4 groovebox by @hericdk — 3D Mage flight mode, 3D spinning CDs, Party stage, WAVE synth, scale arpeggio, and 33 drum kits.",
+      "summary": "FM1 Quest v0.9 (quest-43) playable dark-fantasy RPG & dual-core SLOOP 2.8.4 groovebox by @hericdk \u2014 3D Mage flight mode, 3D spinning CDs, Party stage, WAVE synth, scale arpeggio, and 33 drum kits.",
       "controls": {
         "keys": "37-key velocity keyboard + RPG navigation & battle controls",
         "pads": "16 RGB pads mirror sequencer steps & drum triggers",
@@ -1262,12 +1399,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1285,7 +1422,7 @@
       "upstream": "https://github.com/Quixotic7/PurpleMonkeyFM1",
       "fork": "https://github.com/andrewrasta/PurpleMonkeyFM1",
       "releaseUrl": "https://github.com/andrewrasta/PurpleMonkeyFM1/releases/tag/v0.12-smk37.1",
-      "summary": "Acid bassline & funk-mutation groovebox v0.12 by @Quixotic7 — 4 animated modular character rigs, 64 CZ-1 tones, 16 FM6 patches, live beat mutations, and rock-solid XIP-safe flash saving.",
+      "summary": "Acid bassline & funk-mutation groovebox v0.12 by @Quixotic7 \u2014 4 animated modular character rigs, 64 CZ-1 tones, 16 FM6 patches, live beat mutations, and rock-solid XIP-safe flash saving.",
       "controls": {
         "keys": "37-key velocity keyboard for acid bass, chords & synth leads",
         "pads": "16 RGB pads for funk pattern steps & drum kit triggers",
@@ -1307,12 +1444,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1330,7 +1467,7 @@
       "upstream": "https://github.com/FicusFicusov/CoralFlower",
       "fork": "https://github.com/andrewrasta/CoralFlower",
       "releaseUrl": "https://github.com/andrewrasta/CoralFlower/releases/tag/v8.1-smk37.1",
-      "summary": "CoralFlower v8.1 generative polyrhythmic ambient & organic floral synthesizer by @FicusFicusov — new Biotron mode, cooperative glitch-free background flash saving, drum machine & living botanical LCD art.",
+      "summary": "CoralFlower v8.1 generative polyrhythmic ambient & organic floral synthesizer by @FicusFicusov \u2014 new Biotron mode, cooperative glitch-free background flash saving, drum machine & living botanical LCD art.",
       "controls": {
         "keys": "37-key velocity keyboard for chords, bass & generative layers",
         "pads": "16 RGB pads mirror chord & step sequencer LEDs",
@@ -1352,19 +1489,19 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
     {
       "id": "fumi1",
       "name": "FuMi-1",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "origin": "rasta",
       "category": "synth",
       "accent": "#f43f5e",
@@ -1373,8 +1510,8 @@
       "image": "./img/fumi1.png",
       "upstream": "https://github.com/cartesive/fumi-1",
       "fork": "https://github.com/andrewrasta/fumi-1",
-      "releaseUrl": "https://github.com/andrewrasta/fumi-1/releases/tag/v1.1.0-smk37.1",
-      "summary": "Japanese Shigin conductor & traditional instrument synth inspired by the Suiko ST-50 by @cartesive — 21 Kanji-titled voices (Koto 琴, Shakuhachi, Shamisen) on a 6-op FM engine with Suiko just intonation, koto ornaments, paired trills, looper & plate reverb.",
+      "releaseUrl": "https://github.com/andrewrasta/fumi-1/releases/tag/v1.1.1-smk37.1",
+      "summary": "Japanese Shigin conductor & traditional instrument synth inspired by the Suiko ST-50 by @cartesive \u2014 21 Kanji-titled voices (Koto \u7434, Shakuhachi, Shamisen) on a 6-op FM engine with Suiko just intonation, koto ornaments, paired trills, looper & plate reverb.",
       "controls": {
         "keys": "37-key velocity keyboard across full FM polyphony",
         "pads": "16 RGB pads mirror function & preset indicators",
@@ -1382,9 +1519,9 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/fumi-1-1.1.0-smk37.fwsc",
-        "elite": "./firmware/fumi-1-1.1.0-smk37-elite.fwsc",
-        "mke": "./firmware/fumi-1-1.1.0-smk37-mke.fwsc"
+        "pro": "./firmware/fumi1-1.1.1-smk37.fwsc",
+        "elite": "./firmware/fumi1-1.1.1-smk37-elite.fwsc",
+        "mke": "./firmware/fumi1-1.1.1-smk37-mke.fwsc"
       },
       "audio": "./audio/fumi1.mp3",
       "audioTakes": [
@@ -1396,14 +1533,15 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
-      ]
+      ],
+      "badge": "updated"
     },
     {
       "id": "ctl1",
@@ -1418,7 +1556,7 @@
       "upstream": "https://github.com/charlesvestal/fm1-ctl",
       "fork": "https://github.com/andrewrasta/fm1-ctl",
       "releaseUrl": "https://github.com/andrewrasta/fm1-ctl/releases/tag/v1.1.1-smk37.1",
-      "summary": "Programmable USB-MIDI performance controller & chord/arp toolkit by @charlesvestal — custom CC pages, scale lock, chord triggers, and crisp DAW/hardware MIDI control.",
+      "summary": "Programmable USB-MIDI performance controller & chord/arp toolkit by @charlesvestal \u2014 custom CC pages, scale lock, chord triggers, and crisp DAW/hardware MIDI control.",
       "controls": {
         "keys": "37-key velocity MIDI controller with scale & chord modes",
         "pads": "16 RGB pads for CC toggles, scenes & triggers",
@@ -1440,12 +1578,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1462,7 +1600,7 @@
       "upstream": "https://github.com/Nicodesy06/FM1-MOVE",
       "fork": "https://github.com/andrewrasta/FM1-MOVE",
       "releaseUrl": "https://github.com/andrewrasta/FM1-MOVE/releases/tag/v0.3.1-smk37.1",
-      "summary": "Ableton Move-inspired 8-track clip-launching groovebox by @Nicodesy06 — live color-coded 16 RGB pad clip matrix, multi-engine synths & drums, scene launch, and step capture.",
+      "summary": "Ableton Move-inspired 8-track clip-launching groovebox by @Nicodesy06 \u2014 live color-coded 16 RGB pad clip matrix, multi-engine synths & drums, scene launch, and step capture.",
       "controls": {
         "keys": "37-key velocity keyboard for chromatic & chord recording",
         "pads": "16 RGB pads wired directly to Move clip/step colors",
@@ -1484,12 +1622,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1506,7 +1644,7 @@
       "upstream": "https://github.com/zvenson/zp12",
       "fork": "https://github.com/andrewrasta/zp12",
       "releaseUrl": "https://github.com/andrewrasta/zp12/releases/tag/v3.0-smk37.1",
-      "summary": "12-bit SP-1200 & DMX vintage drum machine / sampler by @zvenson — 27 baked 26 kHz punchy drum waves, per-pad pitch/decay/swing, song mode, and live 16 RGB pad triggering.",
+      "summary": "12-bit SP-1200 & DMX vintage drum machine / sampler by @zvenson \u2014 27 baked 26 kHz punchy drum waves, per-pad pitch/decay/swing, song mode, and live 16 RGB pad triggering.",
       "controls": {
         "keys": "37-key chromatic pitch play & kit mapping",
         "pads": "16 RGB pads mapped to drum lanes & step sequencer LEDs",
@@ -1551,7 +1689,7 @@
       "upstream": "https://github.com/actuallysparky/FM-1-Unholy-Union-generative-drone-firmware",
       "fork": "https://github.com/andrewrasta/FM-1-Unholy-Union",
       "releaseUrl": "https://github.com/andrewrasta/FM-1-Unholy-Union/releases/tag/v0.2.4-smk37.1",
-      "summary": "Generative dark ambient & drone synthesizer v0.2.4 by @actuallysparky — IMMACULATE PERMUTATION UI, explicit full-editor navigation, chaotic modulation webs, and stereo diffusion.",
+      "summary": "Generative dark ambient & drone synthesizer v0.2.4 by @actuallysparky \u2014 IMMACULATE PERMUTATION UI, explicit full-editor navigation, chaotic modulation webs, and stereo diffusion.",
       "controls": {
         "keys": "37-key keyboard to shift drone roots & harmonic overtones",
         "pads": "16 RGB pads mirror active drone voices & layers",
@@ -1573,12 +1711,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1595,7 +1733,7 @@
       "upstream": "https://github.com/ocean/estampie",
       "fork": "https://github.com/andrewrasta/estampie",
       "releaseUrl": "https://github.com/andrewrasta/estampie/releases/tag/v0.4.0-smk37.1",
-      "summary": "Mediæval illuminated-manuscript groovebox by @ocean — dual-core DSP, hurdy-gurdy crank on the SELECT encoder, historical voices & modal scales, and custom woodcut LCD art.",
+      "summary": "Medi\u00e6val illuminated-manuscript groovebox by @ocean \u2014 dual-core DSP, hurdy-gurdy crank on the SELECT encoder, historical voices & modal scales, and custom woodcut LCD art.",
       "controls": {
         "keys": "37-key velocity keyboard across modal scales & drones",
         "pads": "16 RGB pads mirror sequence steps & voice layers",
@@ -1617,12 +1755,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1639,7 +1777,7 @@
       "upstream": "https://github.com/echoe/argo_fm1",
       "fork": "https://github.com/andrewrasta/argo_fm1",
       "releaseUrl": "https://github.com/andrewrasta/argo_fm1/releases/tag/v1.9.1-smk37.1",
-      "summary": "Next-gen Felucca 1.9 fork by @echoe — 128-step sequences, dual-core DSP, DRUM-X & SWARM synth engines, per-track 16-step SLICER insert, expanded reverb, and Inter Tight UI.",
+      "summary": "Next-gen Felucca 1.9 fork by @echoe \u2014 128-step sequences, dual-core DSP, DRUM-X & SWARM synth engines, per-track 16-step SLICER insert, expanded reverb, and Inter Tight UI.",
       "controls": {
         "keys": "37-key velocity keyboard for polyphonic synth & drum play",
         "pads": "16 RGB pads mirror track/step/slicer state",
@@ -1661,12 +1799,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1684,7 +1822,7 @@
       "upstream": "https://github.com/zvenson/fm1doom",
       "fork": "https://github.com/andrewrasta/fm1doom",
       "releaseUrl": "https://github.com/andrewrasta/fm1doom/releases/tag/v1.0-smk37.1",
-      "summary": "Playable DOOM (FreeDM MAP12) running natively on the SMK-37's 240x240 IPS LCD with live I2S sound effects by @zvenson — walk, strafe, turn with Knob 1, fire on PLAY/C5, open doors on REC/D5!",
+      "summary": "Playable DOOM (FreeDM MAP12) running natively on the SMK-37's 240x240 IPS LCD with live I2S sound effects by @zvenson \u2014 walk, strafe, turn with Knob 1, fire on PLAY/C5, open doors on REC/D5!",
       "controls": {
         "keys": "F3/G3/A3/B3 walk & turn, F#3/G#3 strafe, C5 fire, D5 use, E5 run, C#5/D#5/F#5 weapons",
         "pads": "OCT-/+ strafe, PLAY fire, REC use, ARP automap, FX brightness",
@@ -1706,12 +1844,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1729,7 +1867,7 @@
       "upstream": "https://github.com/llozd/bytemania",
       "fork": "https://github.com/andrewrasta/bytemania",
       "releaseUrl": "https://github.com/andrewrasta/bytemania/releases/tag/v1.0-smk37.1",
-      "summary": "1-bit algorithmic Bytebeat formula synthesizer by @llozd — live raster & scope visuals, on-device formula editor, random formula generator, MONO/DUAL/POLY/MULTI modes, and 64 user formula slots.",
+      "summary": "1-bit algorithmic Bytebeat formula synthesizer by @llozd \u2014 live raster & scope visuals, on-device formula editor, random formula generator, MONO/DUAL/POLY/MULTI modes, and 64 user formula slots.",
       "controls": {
         "keys": "37-key pitch control (middle C = 8 kHz) or type formulas in EDIT mode",
         "pads": "SEL formula pick, ARP random formula, LFO voice mode, SEQ loop",
@@ -1751,12 +1889,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1774,7 +1912,7 @@
       "upstream": "https://github.com/charlesvestal/fm1-monk",
       "fork": "https://github.com/andrewrasta/fm1-monk",
       "releaseUrl": "https://github.com/andrewrasta/fm1-monk/releases/tag/v1.0-smk37.1",
-      "summary": "Twelve Gregorian vocal formant singers inspired by MonkSynth by @charlesvestal (16★) — expressive cathedral choir harmonies, vowel morphing, sacred reverb, and warm illuminated manuscript aesthetic.",
+      "summary": "Twelve Gregorian vocal formant singers inspired by MonkSynth by @charlesvestal (16\u2605) \u2014 expressive cathedral choir harmonies, vowel morphing, sacred reverb, and warm illuminated manuscript aesthetic.",
       "controls": {
         "keys": "37 velocity keys summon up to 12 resonant vocal formant singers",
         "pads": "Panel buttons switch choir modes, vowels, presets & FX",
@@ -1796,12 +1934,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1819,7 +1957,7 @@
       "upstream": "https://github.com/fvalente/GammaWave-FM1",
       "fork": "https://github.com/andrewrasta/GammaWave-FM1",
       "releaseUrl": "https://github.com/andrewrasta/GammaWave-FM1/releases/tag/v1.2.1-smk37.1",
-      "summary": "Dual-core Pocket GammaWave (GW-1) workstation by @fvalente (11★) — Solar Hearth wavetable physics, FFT spectrogram filter, 4-track TAKES tape deck, and 49-genre song generator (Trap ATL, UK Drill, Dark Trap, Rage).",
+      "summary": "Dual-core Pocket GammaWave (GW-1) workstation by @fvalente (11\u2605) \u2014 Solar Hearth wavetable physics, FFT spectrogram filter, 4-track TAKES tape deck, and 49-genre song generator (Trap ATL, UK Drill, Dark Trap, Rage).",
       "controls": {
         "keys": "37-key keyboard for Solar Hearth wavetables, bass & drum kits",
         "pads": "16 RGB pads mirror tracks, steps & TAKES reel slots",
@@ -1841,12 +1979,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1864,7 +2002,7 @@
       "upstream": "https://github.com/erikdevos/glitchbox",
       "fork": "https://github.com/andrewrasta/glitchbox",
       "releaseUrl": "https://github.com/andrewrasta/glitchbox/releases/tag/v1.5.1-smk37.1",
-      "summary": "Experimental glitch & stutter performance groovebox fork of Felucca by @erikdevos — beat-sliced textures, real-time buffer stutters, multi-engine synthesis, and punch-in chaos FX.",
+      "summary": "Experimental glitch & stutter performance groovebox fork of Felucca by @erikdevos \u2014 beat-sliced textures, real-time buffer stutters, multi-engine synthesis, and punch-in chaos FX.",
       "controls": {
         "keys": "37-key synth, glitch triggers & step sequencing",
         "pads": "16 RGB pads mirror sequence steps & stutter triggers",
@@ -1886,12 +2024,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1909,7 +2047,7 @@
       "upstream": "https://github.com/KemstheSage/reggae-os",
       "fork": "https://github.com/andrewrasta/reggae-os",
       "releaseUrl": "https://github.com/andrewrasta/reggae-os/releases/tag/v1.6.1-smk37.1",
-      "summary": "Hardware-first Reggae & Dub workstation by @KemstheSage — dual-core DSP, dub sirens, skank chords, heavy sub basslines, spring/tape dub delays, and Rasta-tuned sound design.",
+      "summary": "Hardware-first Reggae & Dub workstation by @KemstheSage \u2014 dual-core DSP, dub sirens, skank chords, heavy sub basslines, spring/tape dub delays, and Rasta-tuned sound design.",
       "controls": {
         "keys": "37-key skank chords, dub basslines & siren triggers",
         "pads": "16 RGB pads mirror dub steps, mutes & sirens",
@@ -1931,12 +2069,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1953,7 +2091,7 @@
       "image": "./img/erik37.png",
       "upstream": "https://github.com/genkigenki/erik37",
       "releaseUrl": "https://github.com/genkigenki/erik37/releases/tag/v1.3",
-      "summary": "Sampled concert grand piano built specifically for the M-Vave SMK-37 by @genkigenki — full 37-key velocity response, damper resonance, sympathetic strings, and warm room reverb.",
+      "summary": "Sampled concert grand piano built specifically for the M-Vave SMK-37 by @genkigenki \u2014 full 37-key velocity response, damper resonance, sympathetic strings, and warm room reverb.",
       "controls": {
         "keys": "37 velocity-sensitive keys across full piano range",
         "pads": "16 RGB pads mirror pedal / velocity / octave state",
@@ -1975,12 +2113,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -1997,7 +2135,7 @@
       "image": "./img/snoop37.png",
       "upstream": "https://github.com/genkigenki/sloop-fm1",
       "releaseUrl": "https://github.com/genkigenki/sloop-fm1/releases/tag/v2.8.5",
-      "summary": "The flagship dual-core SLOOP 5-track groovebox ported to M-Vave SMK-37 by @genkigenki (upstream by @isod89) — synth + drum engines, live FX, arranger, and native SMK-37 fader/pad support.",
+      "summary": "The flagship dual-core SLOOP 5-track groovebox ported to M-Vave SMK-37 by @genkigenki (upstream by @isod89) \u2014 synth + drum engines, live FX, arranger, and native SMK-37 fader/pad support.",
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + extended range)",
         "pads": "16 RGB pads for steps, scenes & triggers",
@@ -2019,12 +2157,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2041,7 +2179,7 @@
       "image": "./img/ghoulbox.png",
       "upstream": "https://github.com/genkigenki/Felucca",
       "releaseUrl": "https://github.com/genkigenki/Felucca/releases/tag/ghoulbox-smk37-v2.1",
-      "summary": "Reference Felucca / Ghoulbox multi-engine synthesizer & groovebox for M-Vave SMK-37 by @genkigenki (upstream Felucca by @kurogedelic) — the foundation of the entire SMK-37 ecosystem.",
+      "summary": "Reference Felucca / Ghoulbox multi-engine synthesizer & groovebox for M-Vave SMK-37 by @genkigenki (upstream Felucca by @kurogedelic) \u2014 the foundation of the entire SMK-37 ecosystem.",
       "controls": {
         "keys": "37 velocity keys with full octave shift",
         "pads": "16 RGB pads in screen-palette colors",
@@ -2063,12 +2201,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2085,7 +2223,7 @@
       "image": "./img/makkuro37.png",
       "upstream": "https://github.com/genkigenki/Makkuro37",
       "releaseUrl": "https://github.com/genkigenki/Makkuro37/releases/tag/v0.3",
-      "summary": "Atmospheric microtonal drone synthesizer built natively for the M-Vave SMK-37 by @genkigenki — deep harmonic textures, custom tunings, and hands-on fader sculpting.",
+      "summary": "Atmospheric microtonal drone synthesizer built natively for the M-Vave SMK-37 by @genkigenki \u2014 deep harmonic textures, custom tunings, and hands-on fader sculpting.",
       "controls": {
         "keys": "37-key microtonal drone & harmonic keyboard",
         "pads": "16 RGB pads for drone latch & tuning presets",
@@ -2107,12 +2245,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2129,7 +2267,7 @@
       "image": "./img/vector37.png",
       "upstream": "https://github.com/genkigenki/Vector37",
       "releaseUrl": "https://github.com/genkigenki/Vector37/releases/tag/v0.3.2",
-      "summary": "Orbiting overtone & vector synthesizer built natively for the M-Vave SMK-37 by @genkigenki — real-time 2D orbital harmonic morphing with mesmerizing live visuals.",
+      "summary": "Orbiting overtone & vector synthesizer built natively for the M-Vave SMK-37 by @genkigenki \u2014 real-time 2D orbital harmonic morphing with mesmerizing live visuals.",
       "controls": {
         "keys": "37 velocity keys with polyphonic vector synthesis",
         "pads": "16 RGB pads for vector corners & orbit presets",
@@ -2151,12 +2289,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2173,7 +2311,7 @@
       "image": "./img/speak37.png",
       "upstream": "https://github.com/genkigenki/Speak37",
       "releaseUrl": "https://github.com/genkigenki/Speak37/releases/tag/v1.0",
-      "summary": "Retro LPC talking speech & formant synthesizer for M-Vave SMK-37 by @genkigenki — classic Speak & Spell-inspired vocal synthesis playable chromatically across the keys.",
+      "summary": "Retro LPC talking speech & formant synthesizer for M-Vave SMK-37 by @genkigenki \u2014 classic Speak & Spell-inspired vocal synthesis playable chromatically across the keys.",
       "controls": {
         "keys": "37 keys trigger pitched phonemes & words",
         "pads": "16 RGB pads trigger vocal phrases & banks",
@@ -2195,12 +2333,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2217,7 +2355,7 @@
       "image": "./img/polly.png",
       "upstream": "https://github.com/genkigenki/fm1-polly",
       "releaseUrl": "https://github.com/genkigenki/fm1-polly/releases/tag/smk37-v0.4.1",
-      "summary": "Yamaha QY70-style pocket arranger & auto-accompaniment groovebox ported to M-Vave SMK-37 by @genkigenki — instant chord-following backing bands, styles, and multi-track sequencing.",
+      "summary": "Yamaha QY70-style pocket arranger & auto-accompaniment groovebox ported to M-Vave SMK-37 by @genkigenki \u2014 instant chord-following backing bands, styles, and multi-track sequencing.",
       "controls": {
         "keys": "Left-hand chord recognition + right-hand lead",
         "pads": "16 RGB pads for song sections, fills & intros",
@@ -2239,12 +2377,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2282,12 +2420,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ],
       "badge": "updated"
@@ -2331,7 +2469,7 @@
       "image": "./img/klingklang.png",
       "upstream": "https://github.com/joakimeriksson/fm1-klingklang",
       "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.2.0",
-      "summary": "Kraftwerk / The Man-Machine 4-module synth suite on fm1-dock by @joakimeriksson — Minimoog + Synthanorma sequencer, Sennheiser 20-band Vocoder, Polymoog 203a, and Robodrums.",
+      "summary": "Kraftwerk / The Man-Machine 4-module synth suite on fm1-dock by @joakimeriksson \u2014 Minimoog + Synthanorma sequencer, Sennheiser 20-band Vocoder, Polymoog 203a, and Robodrums.",
       "controls": {
         "keys": "37 keys + hold HOME 1.5s to switch between all 4 modules",
         "pads": "16 RGB pads mirror steps & module triggers",
@@ -2353,12 +2491,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2376,7 +2514,7 @@
       "image": "./img/fm1dock.png",
       "upstream": "https://github.com/joakimeriksson/fm1-dock",
       "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.2.0",
-      "summary": "Modular multi-synth launcher firmware for SMK-37 by @joakimeriksson — carry multiple standalone synth modules in flash and switch between them live by holding HOME.",
+      "summary": "Modular multi-synth launcher firmware for SMK-37 by @joakimeriksson \u2014 carry multiple standalone synth modules in flash and switch between them live by holding HOME.",
       "controls": {
         "keys": "37 keys + hold HOME 1.5s for module dock switcher",
         "pads": "16 RGB pads mirror active module LEDs",
@@ -2398,12 +2536,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2442,12 +2580,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2464,7 +2602,7 @@
       "image": "./img/fmel1.png",
       "upstream": "https://github.com/genkigenki/fmel-1",
       "releaseUrl": "https://github.com/genkigenki/fmel-1/tree/smk37",
-      "summary": "Vintage Mellotron-style tape synthesizer for M-Vave SMK-37 by @genkigenki — classic tape flutes, strings, choirs, and warm tape saturation/wow/flutter across all 37 keys.",
+      "summary": "Vintage Mellotron-style tape synthesizer for M-Vave SMK-37 by @genkigenki \u2014 classic tape flutes, strings, choirs, and warm tape saturation/wow/flutter across all 37 keys.",
       "controls": {
         "keys": "37 velocity keys with authentic tape-head playback",
         "pads": "16 RGB pads switch tape banks & presets",
@@ -2486,12 +2624,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2508,7 +2646,7 @@
       "image": "./img/melodee.png",
       "upstream": "https://github.com/genkigenki/melodee",
       "releaseUrl": "https://github.com/genkigenki/melodee/tree/smk37",
-      "summary": "Dual-core melodic groovebox & polyphonic sequencer ported to M-Vave SMK-37 by @genkigenki — white-key scale modes, 909 drums, chord helpers, and custom DSP arena.",
+      "summary": "Dual-core melodic groovebox & polyphonic sequencer ported to M-Vave SMK-37 by @genkigenki \u2014 white-key scale modes, 909 drums, chord helpers, and custom DSP arena.",
       "controls": {
         "keys": "37 velocity keys with white-key scale & chord modes",
         "pads": "16 RGB pads mirror steps, scenes & triggers",
@@ -2530,12 +2668,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2553,7 +2691,7 @@
       "image": "./img/fm1dock-digital.png",
       "upstream": "https://github.com/joakimeriksson/fm1-dock",
       "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.2.0",
-      "summary": "Pre-loaded Digital Synth pack for fm1-dock by @joakimeriksson — classic digital & wavetable synth modules (ESQ-1, FM6, SID, Scintilla) switchable live by holding HOME.",
+      "summary": "Pre-loaded Digital Synth pack for fm1-dock by @joakimeriksson \u2014 classic digital & wavetable synth modules (ESQ-1, FM6, SID, Scintilla) switchable live by holding HOME.",
       "controls": {
         "keys": "37 keys + hold HOME 1.5s to switch digital synth modules",
         "pads": "16 RGB pads mirror active module LEDs",
@@ -2575,12 +2713,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2597,7 +2735,7 @@
       "image": "./img/skiff.png",
       "upstream": "https://github.com/illuminus5/skiff",
       "releaseUrl": "https://github.com/illuminus5/skiff/releases/tag/v2.8",
-      "summary": "Flagship native SMK-37 Eurorack modular synthesizer & patchable rack by @illuminus5 (238★) — patch oscillators, filters, LFOs, sequencers, and effects right on the 240x240 screen.",
+      "summary": "Flagship native SMK-37 Eurorack modular synthesizer & patchable rack by @illuminus5 (238\u2605) \u2014 patch oscillators, filters, LFOs, sequencers, and effects right on the 240x240 screen.",
       "controls": {
         "keys": "37 velocity keys with native SMK-37 support",
         "pads": "16 RGB pads for triggers, steps & module shortcuts",
@@ -2619,12 +2757,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ],
       "badge": "updated"
@@ -2642,7 +2780,7 @@
       "image": "./img/obervave.png",
       "upstream": "https://github.com/zvenson/obervave",
       "releaseUrl": "https://github.com/zvenson/obervave/releases/tag/v4.0",
-      "summary": "Classic Oberheim OB-Xa analog polysynth emulation by @zvenson (80★) with native SMK-37 support — huge brass pads, split/double voice layers, stereo pan spread, and rich chorus.",
+      "summary": "Classic Oberheim OB-Xa analog polysynth emulation by @zvenson (80\u2605) with native SMK-37 support \u2014 huge brass pads, split/double voice layers, stereo pan spread, and rich chorus.",
       "controls": {
         "keys": "37 velocity keys (ideal for lush OB-Xa chords & splits)",
         "pads": "16 RGB pads for patch & bank recall",
@@ -2664,12 +2802,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ],
       "badge": "updated"
@@ -2687,7 +2825,7 @@
       "image": "./img/fmini-1.png",
       "upstream": "https://github.com/ruppert/fmini-1",
       "releaseUrl": "https://github.com/ruppert/fmini-1/releases/tag/v2.6.0",
-      "summary": "Minimoog Model D 3-oscillator synthesizer by @ruppert (63★) with official SMK-37 builds — 24 dB transistor ladder filter, 100 factory presets, 4-voice poly/unison/mono, and 50+ MIDI CCs.",
+      "summary": "Minimoog Model D 3-oscillator synthesizer by @ruppert (63\u2605) with official SMK-37 builds \u2014 24 dB transistor ladder filter, 100 factory presets, 4-voice poly/unison/mono, and 50+ MIDI CCs.",
       "controls": {
         "keys": "37 velocity keys with mono, unison & 4-voice poly modes",
         "pads": "16 RGB pads for preset & performance recall",
@@ -2709,12 +2847,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2731,7 +2869,7 @@
       "image": "./img/shineon.png",
       "upstream": "https://github.com/zvenson/shineon",
       "releaseUrl": "https://github.com/zvenson/shineon/releases/tag/v3.5.2",
-      "summary": "Pink Floyd & classic prog-rock synth workstation by @zvenson with native SMK-37 support — string ensemble, Minimoog leads, electric piano, lush phaser, and tape echo.",
+      "summary": "Pink Floyd & classic prog-rock synth workstation by @zvenson with native SMK-37 support \u2014 string ensemble, Minimoog leads, electric piano, lush phaser, and tape echo.",
       "controls": {
         "keys": "37 velocity keys for leads, pads & splits",
         "pads": "16 RGB pads for scene & voice switching",
@@ -2753,12 +2891,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2775,7 +2913,7 @@
       "image": "./img/orbit.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Orbital polyrhythmic Euclidean groovebox (originally by @dspaudio, SMK-37 port by @genkigenki) — rotating planetary rings trigger evolving beats and melodic synth orbits.",
+      "summary": "Orbital polyrhythmic Euclidean groovebox (originally by @dspaudio, SMK-37 port by @genkigenki) \u2014 rotating planetary rings trigger evolving beats and melodic synth orbits.",
       "controls": {
         "keys": "37 keys for live melodic & scale transposition",
         "pads": "16 RGB pads for track mute & orbital triggers",
@@ -2797,12 +2935,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2819,7 +2957,7 @@
       "image": "./img/choralroot.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Expressive harmonic chord & choral accompaniment synth (originally by @Quixotic7, SMK-37 port by @genkigenki) — one-finger rich voicings, basslines, and shimmering pads.",
+      "summary": "Expressive harmonic chord & choral accompaniment synth (originally by @Quixotic7, SMK-37 port by @genkigenki) \u2014 one-finger rich voicings, basslines, and shimmering pads.",
       "controls": {
         "keys": "37 keys for instant chord progressions & melody",
         "pads": "16 RGB pads for chord voicings & rhythms",
@@ -2841,12 +2979,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2863,9 +3001,9 @@
       "image": "./img/frodhes.png",
       "upstream": "https://github.com/leonardoMirabal/frodhes",
       "releaseUrl": "https://github.com/leonardoMirabal/frodhes/releases/tag/v1.0.1",
-      "summary": "Official v1.0.1 Fender Rhodes electric piano + Vibes + Marimba with native SMK-37 support by @leonardoMirabal — bell-like tine bark, stereo tremolo, tube amp warmth, and expressive 37-key velocity.",
+      "summary": "Official v1.0.1 Fender Rhodes electric piano + Vibes + Marimba with native SMK-37 support by @leonardoMirabal \u2014 bell-like tine bark, stereo tremolo, tube amp warmth, and expressive 37-key velocity.",
       "controls": {
-        "keys": "37 velocity keys — dynamic bark & warm tine sustain",
+        "keys": "37 velocity keys \u2014 dynamic bark & warm tine sustain",
         "pads": "16 RGB pads for preset & FX toggles",
         "faders": "4 faders for tine, tremolo, reverb & volume",
         "wheels": "Pitch Bend & Mod Wheel"
@@ -2885,12 +3023,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2907,7 +3045,7 @@
       "image": "./img/amb-1.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Lush ambient pad, drone & atmospheric texture synthesizer (SMK-37 port by @genkigenki) — deep evolving washes, shimmer reverb, and endless meditative soundscapes.",
+      "summary": "Lush ambient pad, drone & atmospheric texture synthesizer (SMK-37 port by @genkigenki) \u2014 deep evolving washes, shimmer reverb, and endless meditative soundscapes.",
       "controls": {
         "keys": "37 velocity keys for swelling ambient chords",
         "pads": "16 RGB pads for texture & latch controls",
@@ -2929,12 +3067,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2951,7 +3089,7 @@
       "image": "./img/dub-1.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Hypnotic dub techno chord & tape-delay groovebox (SMK-37 port by @genkigenki) — deep sub bass, filtered minor stabs, dub sirens, and gritty feedback delay.",
+      "summary": "Hypnotic dub techno chord & tape-delay groovebox (SMK-37 port by @genkigenki) \u2014 deep sub bass, filtered minor stabs, dub sirens, and gritty feedback delay.",
       "controls": {
         "keys": "37 keys for dub chord stabs & sub basslines",
         "pads": "16 RGB pads for step triggers & dub sends",
@@ -2973,12 +3111,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -2995,7 +3133,7 @@
       "image": "./img/zen-1.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Japanese generative ambient & FM pluck synthesizer (SMK-37 port by @genkigenki) — tranquil pentatonic chimes, koto/bell plucks, and slow generative wind textures.",
+      "summary": "Japanese generative ambient & FM pluck synthesizer (SMK-37 port by @genkigenki) \u2014 tranquil pentatonic chimes, koto/bell plucks, and slow generative wind textures.",
       "controls": {
         "keys": "37 velocity keys for delicate plucks & chords",
         "pads": "16 RGB pads for generative scene triggers",
@@ -3017,12 +3155,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3039,7 +3177,7 @@
       "image": "./img/x0x37.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Classic ReBirth-style TR-808, TR-909 & dual TB-303 acid techno groovebox (SMK-37 port by @genkigenki) — squelchy resonant acid basslines and punchy analog drum patterns.",
+      "summary": "Classic ReBirth-style TR-808, TR-909 & dual TB-303 acid techno groovebox (SMK-37 port by @genkigenki) \u2014 squelchy resonant acid basslines and punchy analog drum patterns.",
       "controls": {
         "keys": "37 keys for live 303 basslines & transposition",
         "pads": "16 RGB pads for 16-step TR drum & acid programming",
@@ -3061,12 +3199,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.09,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3083,7 +3221,7 @@
       "image": "./img/fomni37.png",
       "upstream": "https://github.com/genkigenki/smk37",
       "releaseUrl": "https://genkigenki.github.io/smk37/",
-      "summary": "Suzuki Omnichord-inspired strumplate & instant chord-harp synthesizer (SMK-37 port by @genkigenki) — hold a chord and strum sparkling analog harp arpeggios with built-in rhythm accompaniment.",
+      "summary": "Suzuki Omnichord-inspired strumplate & instant chord-harp synthesizer (SMK-37 port by @genkigenki) \u2014 hold a chord and strum sparkling analog harp arpeggios with built-in rhythm accompaniment.",
       "controls": {
         "keys": "37 keys for chord selection & harp strumming",
         "pads": "16 RGB pads for chord buttons & rhythm beats",
@@ -3105,12 +3243,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3128,7 +3266,7 @@
       "image": "./img/sloop3.png",
       "upstream": "https://github.com/JFUnna-Ruan/sloop3-smk37",
       "releaseUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.2-smk37",
-      "summary": "Next-generation SLOOP 3 groovebox written from scratch by @isod89 and ported natively to SMK-37 Pro & Elite by @JFUnna-Ruan — full 37 velocity keys, 16 RGB pads, 8 knobs, 4 faders, pedal & TRS MIDI.",
+      "summary": "Next-generation SLOOP 3 groovebox written from scratch by @isod89 and ported natively to SMK-37 Pro & Elite by @JFUnna-Ruan \u2014 full 37 velocity keys, 16 RGB pads, 8 knobs, 4 faders, pedal & TRS MIDI.",
       "controls": {
         "keys": "37 velocity keys across multi-track synth & drum engines",
         "pads": "16 velocity RGB pads for tracks, steps & scene triggers",
@@ -3149,12 +3287,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3172,7 +3310,7 @@
       "image": "./img/stage37.png",
       "upstream": "https://github.com/williamteclado/stage37",
       "releaseUrl": "https://github.com/williamteclado/stage37/releases/tag/v1.2.2",
-      "summary": "Live stage-keyboard firmware built specifically for SMK-37 by @williamteclado — 16 instant sounds on top pads (grand/DX/electric pianos, Leslie organ, strings, pads, leads), dual-layer blending on bottom pads, arp/chords & MIDI controller mode.",
+      "summary": "Live stage-keyboard firmware built specifically for SMK-37 by @williamteclado \u2014 16 instant sounds on top pads (grand/DX/electric pianos, Leslie organ, strings, pads, leads), dual-layer blending on bottom pads, arp/chords & MIDI controller mode.",
       "controls": {
         "keys": "37 velocity keys with instant dual-layer splits & blends",
         "pads": "Top 8 pads select main patches; bottom 8 pads toggle live second layer",
@@ -3193,12 +3331,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3216,7 +3354,7 @@
       "image": "./img/aura.png",
       "upstream": "https://github.com/ledixplugins/aura-smk37",
       "releaseUrl": "https://github.com/ledixplugins/aura-smk37/releases/tag/v2.6.8",
-      "summary": "Performance analog synthesizer built for SMK-37 Pro by @ledixplugins (based on FMini-1) — 28 curated gig-ready patches (deep subs, basses, leads, pads & arps), 3 oscillators, 24 dB ladder filter & dual envelopes.",
+      "summary": "Performance analog synthesizer built for SMK-37 Pro by @ledixplugins (based on FMini-1) \u2014 28 curated gig-ready patches (deep subs, basses, leads, pads & arps), 3 oscillators, 24 dB ladder filter & dual envelopes.",
       "controls": {
         "keys": "37 velocity keys across 28 curated live patches",
         "pads": "16 RGB pads for instant preset recall & FX toggles",
@@ -3236,12 +3374,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3259,7 +3397,7 @@
       "image": "./img/smk37-mpc.png",
       "upstream": "https://github.com/Elpakozaurus/smk37-mpc",
       "releaseUrl": "https://github.com/Elpakozaurus/smk37-mpc/releases/tag/setup-1.0",
-      "summary": "Dedicated Akai MPC controller firmware for M-Vave SMK-37 Pro by @Elpakozaurus — turns the 16 RGB pads, encoders, faders & transport into a tight plug-and-play Akai MPC hardware surface.",
+      "summary": "Dedicated Akai MPC controller firmware for M-Vave SMK-37 Pro by @Elpakozaurus \u2014 turns the 16 RGB pads, encoders, faders & transport into a tight plug-and-play Akai MPC hardware surface.",
       "controls": {
         "keys": "37 velocity keys mapped for MPC melodic & chromatic play",
         "pads": "16 RGB MPC drum pads with bank & transport feedback",
@@ -3281,7 +3419,7 @@
       "testedOnHardware": false,
       "accent": "#38bdf8",
       "image": "./img/rainfm.png",
-      "summary": "Expressive open-source FM synth & ambient performance instrument for M-VAVE SMK-37 Pro by @hericdk — bilingual EN/PT UI, atmospheric soundscapes, lush polyphonic FM engines, and immediate hands-on controls.",
+      "summary": "Expressive open-source FM synth & ambient performance instrument for M-VAVE SMK-37 Pro by @hericdk \u2014 bilingual EN/PT UI, atmospheric soundscapes, lush polyphonic FM engines, and immediate hands-on controls.",
       "upstream": "https://github.com/hericdk/RainFM",
       "releaseUrl": "https://github.com/hericdk/RainFM/releases/tag/v1.22",
       "packages": {
@@ -3303,12 +3441,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3323,7 +3461,7 @@
       "testedOnHardware": false,
       "accent": "#fb923c",
       "image": "./img/loupe.png",
-      "summary": "Dedicated standalone multi-track looper & live jamming workstation natively built for M-VAVE SMK-37 Pro, Elite & MKE-P37 by @marius-tarceatu — fast loop capture, overdubbing, track muting, and built-in instruments.",
+      "summary": "Dedicated standalone multi-track looper & live jamming workstation natively built for M-VAVE SMK-37 Pro, Elite & MKE-P37 by @marius-tarceatu \u2014 fast loop capture, overdubbing, track muting, and built-in instruments.",
       "upstream": "https://github.com/marius-tarceatu/loupe",
       "releaseUrl": "https://github.com/marius-tarceatu/loupe/releases/tag/v0.9-beta",
       "packages": {
@@ -3347,12 +3485,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3367,7 +3505,7 @@
       "testedOnHardware": false,
       "accent": "#c084fc",
       "image": "./img/livenperf.png",
-      "summary": "Live-performance synth & groove workstation built for the M-VAVE SMK-37 Pro & Elite by @jimmhyaraya — stage-ready sound switching, live FX, and immediate pad & encoder workflows.",
+      "summary": "Live-performance synth & groove workstation built for the M-VAVE SMK-37 Pro & Elite by @jimmhyaraya \u2014 stage-ready sound switching, live FX, and immediate pad & encoder workflows.",
       "upstream": "https://github.com/jimmhyaraya/livenperf-yei",
       "releaseUrl": "https://github.com/jimmhyaraya/livenperf-yei/releases/tag/v0.6.7",
       "packages": {
@@ -3390,12 +3528,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3410,7 +3548,7 @@
       "testedOnHardware": false,
       "accent": "#22d3ee",
       "image": "./img/openvalive.png",
-      "summary": "Native live-first virtual analog synthesizer and drum machine crafted specifically for M-VAVE SMK-37 Pro & Elite by @Tom-Rfid — crisp VA oscillators, resonant filter, punchy drums, and hands-on stage UI.",
+      "summary": "Native live-first virtual analog synthesizer and drum machine crafted specifically for M-VAVE SMK-37 Pro & Elite by @Tom-Rfid \u2014 crisp VA oscillators, resonant filter, punchy drums, and hands-on stage UI.",
       "upstream": "https://github.com/Tom-Rfid/OpenVALive_SMK-37",
       "releaseUrl": "https://github.com/Tom-Rfid/OpenVALive_SMK-37/releases/tag/v0.3.7",
       "packages": {
@@ -3433,12 +3571,12 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
         ]
       ]
     },
@@ -3453,7 +3591,7 @@
       "testedOnHardware": false,
       "accent": "#f43f5e",
       "image": "./img/smksynth.png",
-      "summary": "Performance-focused hybrid firmware for M-VAVE SMK-37 Pro & Elite by @4t59m4f784-creator (20★) combining OberVave's 8-voice analog polysynth with JIANT's DRUM-X percussion engine and Wireless MIDI.",
+      "summary": "Performance-focused hybrid firmware for M-VAVE SMK-37 Pro & Elite by @4t59m4f784-creator (20\u2605) combining OberVave's 8-voice analog polysynth with JIANT's DRUM-X percussion engine and Wireless MIDI.",
       "upstream": "https://github.com/4t59m4f784-creator/SMKSYNTH",
       "releaseUrl": "https://github.com/4t59m4f784-creator/SMKSYNTH/releases/tag/v1.4.3",
       "packages": {
@@ -3476,12 +3614,257 @@
         [
           3.31,
           6.66,
-          "Preset 2 · Arp"
+          "Preset 2 \u00b7 Arp"
         ],
         [
           6.8,
           10.29,
-          "Engine · Lead"
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "organvave",
+      "name": "OrganVave",
+      "version": "1.1.0",
+      "origin": "community",
+      "badge": "new",
+      "category": "synth",
+      "ready": true,
+      "testedOnHardware": false,
+      "accent": "#f59e0b",
+      "image": "./img/organvave.png",
+      "summary": "Dedicated Hammond B3 tonewheel organ & Leslie rotary speaker emulation by @ruppert (creator of FMini-1) with native SMK-37 Pro, Elite & MKE-P37 support \u2014 drawbars, percussion, tube overdrive & rotary speed.",
+      "upstream": "https://github.com/ruppert/organvave",
+      "releaseUrl": "https://github.com/ruppert/organvave/releases/tag/v.1.1.0",
+      "packages": {
+        "pro": "./firmware/community/organvave-smk37-v1.1.0.fwsc",
+        "elite": "./firmware/community/organvave-smk37-elite-v1.1.0.fwsc",
+        "mke": "./firmware/community/organvave-smk37-mke-v1.1.0.fwsc"
+      },
+      "controls": {
+        "keys": "37 keys play polyphonic tonewheel Hammond B3 organ",
+        "pads": "16 RGB pads switch drawbar presets & Leslie fast/slow",
+        "faders": "4 faders control drawbar groups, drive & rotary mix",
+        "wheels": "Pitch Bend + Mod Wheel controls Leslie rotary speed / vibrato"
+      }
+    },
+    {
+      "id": "sq80",
+      "name": "SQ-80",
+      "version": "0.14.0",
+      "origin": "community",
+      "badge": "new",
+      "category": "synth",
+      "ready": true,
+      "testedOnHardware": false,
+      "accent": "#60a5fa",
+      "image": "./img/sq80.png",
+      "summary": "Unofficial Ensoniq SQ-80 hybrid wavetable synthesizer written from scratch by @leonardolopezchavira \u2014 3 wavetable oscillators per voice, crunchy 80s digital waveforms, analog-style filter & native Pro/Elite/MKE-P37 support.",
+      "upstream": "https://github.com/leonardolopezchavira/sq80-fm1",
+      "releaseUrl": "https://github.com/leonardolopezchavira/sq80-fm1/releases/tag/v0.14.0",
+      "packages": {
+        "pro": "./firmware/community/sq80-smk37-0.14.0.fwsc",
+        "elite": "./firmware/community/sq80-smk37-elite-0.14.0.fwsc",
+        "mke": "./firmware/community/sq80-smk37-mke-0.14.0.fwsc"
+      },
+      "controls": {
+        "keys": "37 velocity keys play classic 80s Ensoniq SQ-80 wavetable patches",
+        "pads": "16 RGB pads for quick patch/bank recall",
+        "faders": "4 faders shape oscillators, filter & envelopes",
+        "wheels": "Pitch Bend + Mod Wheel expression"
+      },
+      "audio": "./audio/sq80.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "sloop-pro",
+      "name": "SLOOP Pro",
+      "version": "2.8.4",
+      "origin": "community",
+      "badge": "new",
+      "category": "groovebox",
+      "ready": true,
+      "testedOnHardware": false,
+      "accent": "#22d3ee",
+      "image": "./img/sloop-pro.png",
+      "summary": "Official native SMK-37 Pro / Elite / MKE-P37 edition of the beloved SLOOP 4-track groovebox by @isod89 (21\u2605) \u2014 full 37-keybed, 16-pad velocity drumming, live mixer, punch-in FX & dedicated web editor.",
+      "upstream": "https://github.com/isod89/sloop-pro",
+      "releaseUrl": "https://github.com/isod89/sloop-pro/releases/tag/v2.8.4",
+      "packages": {
+        "pro": "./firmware/community/sloop-pro-2.8.4-smk37.fwsc",
+        "elite": "./firmware/community/sloop-pro-2.8.4-smk37-elite.fwsc",
+        "mke": "./firmware/community/sloop-pro-2.8.4-smk37-mke.fwsc"
+      },
+      "controls": {
+        "keys": "37 velocity keys play active SLOOP synth or drum track",
+        "pads": "16 RGB pads mirror steps, drums & track triggers",
+        "faders": "4 faders \u00d7 4 banks control Track Levels, Macros, Reverb & Delay",
+        "wheels": "Pitch Bend + Mod Wheel modulation"
+      },
+      "audio": "./audio/sloop-pro.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "clipper-pro",
+      "name": "Clipper Pro",
+      "version": "1.3",
+      "origin": "community",
+      "badge": "new",
+      "category": "groovebox",
+      "ready": true,
+      "testedOnHardware": false,
+      "accent": "#a855f7",
+      "image": "./img/clipper-pro.png",
+      "summary": "Official native SMK-37 Pro / Elite / MKE-P37 edition of Clipper by @isod89 (10\u2605) \u2014 clip-launching groovebox built specifically for the SMK-37's 16 RGB pads, 4 faders, and 8 endless encoders.",
+      "upstream": "https://github.com/isod89/clipper-pro",
+      "releaseUrl": "https://github.com/isod89/clipper-pro/releases/tag/v1.3",
+      "packages": {
+        "pro": "./firmware/community/clipper-pro-1.3-smk37.fwsc",
+        "elite": "./firmware/community/clipper-pro-1.3-smk37-elite.fwsc",
+        "mke": "./firmware/community/clipper-pro-1.3-smk37-mke.fwsc"
+      },
+      "controls": {
+        "keys": "37 velocity keys play active synth track",
+        "pads": "16 RGB pads launch clips & scenes live",
+        "faders": "4 faders \u00d7 4 banks for clip mixing & FX sends",
+        "wheels": "Pitch Bend + Mod Wheel modulation"
+      },
+      "audio": "./audio/clipper-pro.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "amber37",
+      "name": "Amber 37",
+      "version": "1.0.0-beta.1",
+      "origin": "community",
+      "badge": "new",
+      "category": "synth",
+      "ready": true,
+      "testedOnHardware": false,
+      "accent": "#fb923c",
+      "image": "./img/amber37.png",
+      "summary": "Warm virtual analog synthesizer crafted natively for M-VAVE SMK-37 Pro & Elite by @4t59m4f784-creator \u2014 rich dual-oscillator analog voices, lush filter sweep, onboard FX & clean amber stage interface.",
+      "upstream": "https://github.com/4t59m4f784-creator/AMBER37",
+      "releaseUrl": "https://github.com/4t59m4f784-creator/AMBER37/releases/tag/v1.0.0-beta.1",
+      "packages": {
+        "pro": "./firmware/community/amber37-1.0b1-smk37-pro.fwsc",
+        "elite": "./firmware/community/amber37-1.0b1-smk37-elite.fwsc"
+      },
+      "controls": {
+        "keys": "37 velocity keys play warm VA polysynth engine",
+        "pads": "16 RGB pads switch patches & performance modes",
+        "faders": "4 faders shape filter, envelope & FX mix",
+        "wheels": "Pitch Bend + Mod Wheel expression"
+      },
+      "audio": "./audio/amber37.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
+        ]
+      ]
+    },
+    {
+      "id": "telegram101",
+      "name": "Telegram 101",
+      "version": "872",
+      "origin": "community",
+      "badge": "new",
+      "category": "groovebox",
+      "ready": true,
+      "testedOnHardware": false,
+      "accent": "#ef4444",
+      "image": "./img/telegram101.png",
+      "summary": "Big Beat Studio's BB-37 Telegram 101 for SMK-37 Pro, Elite & MKE-P37 \u2014 classic SH-101 lead synth, squelchy Dillo acid bassline & punchy synthesized TR-808 drums all running together.",
+      "upstream": "https://github.com/TexasRADIO/smk37-elite-firmware",
+      "releaseUrl": "https://github.com/TexasRADIO/smk37-elite-firmware/releases/tag/build-872",
+      "packages": {
+        "pro": "./firmware/community/telegram101-872-smk37-pro.fwsc",
+        "elite": "./firmware/community/telegram101-872-smk37-elite.fwsc",
+        "mke": "./firmware/community/telegram101-872-smk37-mke.fwsc"
+      },
+      "controls": {
+        "keys": "37 velocity keys play SH-101 lead & Dillo 303 acid bass",
+        "pads": "16 RGB pads trigger synthesized 808 drums & sequencer steps",
+        "faders": "4 faders mix 101 / Acid / 808 tracks & cutoff live",
+        "wheels": "Pitch Bend + Mod Wheel filter/vibrato control"
+      },
+      "audio": "./audio/telegram101.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.12,
+          "Chords"
+        ],
+        [
+          3.26,
+          6.62,
+          "Preset 2 \u00b7 Arp"
+        ],
+        [
+          6.76,
+          10.19,
+          "Engine \u00b7 Lead"
         ]
       ]
     }

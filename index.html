@@ -6,20 +6,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMK-37 Firmware Hub — 80 Custom Firmwares, Live Simulator, Audio Previews &amp; Tools for M-Vave SMK-37</title>
-<meta name="description" content="Free one-stop WebMIDI Hub for M-Vave SMK-37 Pro, Elite &amp; MKE-P37: 80 verified open-source firmwares (44 FM-1 ports + 36 community picks), 223 real audio previews, live browser simulator, WebMIDI hardware tester &amp; flash-safety checker.">
+<title>SMK-37 Firmware Hub — 89 Custom Firmwares, Live Simulator, DX7 .syx Sender &amp; Tools for M-Vave SMK-37</title>
+<meta name="description" content="Free one-stop WebMIDI Hub for M-Vave SMK-37 Pro, Elite &amp; MKE-P37: 89 verified open-source firmwares (47 FM-1 ports + 42 community picks), 250 real audio previews, live browser simulator, DX7 .syx bank sender, Gig Pack .zip builder, WebMIDI hardware tester &amp; flash-safety checker.">
 <link rel="canonical" href="https://andrewrasta.github.io/smk37/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andrewrasta.github.io/smk37/">
-<meta property="og:title" content="SMK-37 Firmware Hub — 80 Open-Source Synths, Grooveboxes &amp; DOOM for M-Vave SMK-37">
-<meta property="og:description" content="44 FM-1 ports + 36 top community builds for M-Vave SMK-37 Pro, Elite &amp; MKE-P37. 1-click Chrome WebMIDI flashing, 223 real audio demos, live browser simulator, WebMIDI tester &amp; safety checker.">
+<meta property="og:title" content="SMK-37 Firmware Hub — 89 Open-Source Synths, Grooveboxes &amp; DOOM for M-Vave SMK-37">
+<meta property="og:description" content="47 FM-1 ports + 42 top community builds for M-Vave SMK-37 Pro, Elite &amp; MKE-P37. 1-click Chrome WebMIDI flashing, 250 real audio demos, DX7 .syx sender, Gig Pack .zip builder, live browser simulator &amp; WebMIDI tester.">
 <meta property="og:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="M-Vave SMK-37 Firmware Hub showcasing 12 real 240x240 hardware LCD screens including DOOM, SPAMPY 2.0, GammaWave, FM1 Quest, CoralFlower, REGGAE-OS, MONK-1, and JIANT BIO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SMK-37 Firmware Hub — 80 Free Open-Source Firmwares for M-Vave SMK-37">
-<meta name="twitter:description" content="44 FM-1 ports + 36 community builds, 1-click Chrome WebMIDI flasher, 223 real audio previews, live browser simulator &amp; WebMIDI hardware tester.">
+<meta name="twitter:title" content="SMK-37 Firmware Hub — 89 Free Open-Source Firmwares for M-Vave SMK-37">
+<meta name="twitter:description" content="47 FM-1 ports + 42 community builds, 1-click Chrome WebMIDI flasher, 250 real audio previews, DX7 .syx bank sender, Gig Pack .zip builder &amp; WebMIDI hardware tester.">
 <meta name="twitter:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
 <meta name="theme-color" content="#121014">
 <link rel="manifest" href="./manifest.json">
@@ -1251,6 +1251,105 @@
     padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line);
   }
 
+  /* Velocity Curve Histogram & Pad/Key Heatmap */
+  .mt-vel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .mt-vel-stats { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .mt-vel-bars {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end;
+    height: 104px; padding: 10px 10px 6px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--line);
+  }
+  .mt-vel-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .mt-vel-cnt { font-size: 10px; font-weight: 750; color: var(--fg-soft); font-variant-numeric: tabular-nums; min-height: 13px; }
+  .mt-vel-track { width: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+  .mt-vel-bar {
+    width: 100%; max-width: 44px; min-height: 3px; height: 3%; border-radius: 5px 5px 2px 2px;
+    transition: height 0.14s ease;
+  }
+  .mt-vel-lbl { font-size: 9.5px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+  .mt-heat-legend {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 9px; font-size: 11.5px; color: var(--muted);
+  }
+  .mt-heat-ramp { display: inline-flex; align-items: center; gap: 6px; }
+  .mt-heat-ramp i {
+    display: inline-block; width: 110px; height: 8px; border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #4ade80 38%, #fbbf24 72%, #ec4899);
+  }
+  .mt-pad .pv { font-size: 9.5px; font-weight: 800; color: inherit; opacity: 0.92; }
+
+  /* Built-In DX7 .syx Patch Bank Inspector & Sender */
+  .dx7-drop {
+    border: 2px dashed rgba(66, 245, 245, 0.42);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    background: rgba(66, 245, 245, 0.04);
+    cursor: pointer;
+    transition: border-color .16s ease, background .16s ease;
+    margin-bottom: 12px;
+  }
+  .dx7-drop:hover, .dx7-drop.over { border-color: var(--cyan); background: rgba(66, 245, 245, 0.1); }
+  .dx7-drop strong { display: block; font-size: 14px; color: var(--fg); margin-bottom: 3px; }
+  .dx7-drop span { font-size: 12.5px; color: var(--muted); }
+  .dx7-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 11px; }
+  .dx7-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px;
+    margin-top: 8px;
+  }
+  .dx7-voice {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 9px; border-radius: 8px;
+    background: var(--surface2); border: 1px solid var(--line);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px; color: var(--fg);
+  }
+  .dx7-voice b { font-size: 10.5px; color: var(--cyan); min-width: 20px; }
+  .dx7-status {
+    margin-top: 10px; font-size: 12.5px; padding: 9px 12px; border-radius: 9px;
+    background: var(--surface2); border: 1px solid var(--line); color: var(--fg-soft);
+  }
+  .dx7-status.ok { border-color: rgba(74, 222, 128, 0.5); color: var(--ok); background: rgba(74, 222, 128, 0.08); }
+  .dx7-status.err { border-color: rgba(248, 113, 113, 0.5); color: var(--err); background: rgba(248, 113, 113, 0.08); }
+
+  /* Instant RAM Apps (m-apps) Showcase Card */
+  .mapps-hero {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 88%, #42f5f5), color-mix(in srgb, var(--surface) 88%, #a855f7));
+    border: 1px solid rgba(66, 245, 245, 0.42);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .mapps-hero h3 { margin: 0; font-size: 17.5px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .mapps-hero p { margin: 0; font-size: 13.5px; color: var(--fg-soft); }
+  .mapps-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .mapps-pill {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--fg);
+  }
+  .mapps-pill code { color: var(--cyan); }
+  .mapps-acts { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+
+  /* Gig Pack .zip Builder Modal */
+  .gig-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .gig-opt {
+    text-align: left; padding: 13px 14px; border-radius: 12px; cursor: pointer;
+    background: var(--surface2); border: 1.5px solid var(--line); color: var(--fg);
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .gig-opt:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .gig-opt.sel { border-color: var(--cyan); background: rgba(66, 245, 245, 0.1); box-shadow: 0 0 16px rgba(66, 245, 245, 0.16); }
+  .gig-opt strong { font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .gig-opt span { font-size: 12px; color: var(--muted); }
+  .gig-preview {
+    font-size: 12.5px; color: var(--fg-soft); background: var(--surface2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+    margin-bottom: 12px; max-height: 150px; overflow-y: auto;
+  }
+  .gig-prog { font-size: 12.5px; color: var(--cyan); font-weight: 650; min-height: 20px; margin-bottom: 10px; }
+
   /* LCD Click-to-Zoom Lightbox */
   dialog.lcd-dlg {
     width: min(490px, calc(100vw - 24px));
@@ -1804,13 +1903,13 @@
 
   <nav class="tabs" role="tablist" aria-label="Hub sections">
     <button class="tab active" data-tab="firmwares" role="tab" aria-selected="true" type="button">
-      🎹 Firmwares <span id="tabFwCount" class="tcount">80</span>
+      🎹 Firmwares <span id="tabFwCount" class="tcount">89</span>
     </button>
     <button class="tab" data-tab="feed" role="tab" aria-selected="false" type="button">
-      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">22</span>
+      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">26</span>
     </button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false" type="button">
-      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">18</span>
+      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">27</span>
     </button>
     <button class="tab" data-tab="checker" role="tab" aria-selected="false" type="button">
       🛡 Hardware Checker <span class="tcount">Local</span>
@@ -1867,6 +1966,7 @@
         <input id="fwSearch" class="search-box" type="search" placeholder="Search firmwares... ( / )" aria-label="Search firmwares">
         <button id="btnModelOnly" class="chip" type="button" title="Hide firmwares that do not support your selected target model">✓ Compatible Only</button>
         <button id="btnSurprise" class="btn" type="button" style="padding:6px 12px;font-size:12.5px" title="Jump to a random firmware and play one of its audio demos">🎲 Surprise Me</button>
+        <button id="btnGigPack" class="btn" type="button" style="padding:6px 12px;font-size:12.5px" title="Build a custom offline .zip bundle of .fwsc firmwares + CONTROLS_CHEATSHEET.txt for your active model">📦 Gig Pack .zip</button>
         <select id="fwSort" class="sort-pick" aria-label="Sort firmwares">
           <option value="default">Sort: Featured</option>
           <option value="fresh">Sort: New &amp; Updated first</option>
@@ -2105,6 +2205,22 @@
       <h2>Tools &amp; Ecosystem <span id="toolsUpdated" class="badge hw">Curated</span></h2>
     </div>
     <p style="margin:0 0 20px;color:var(--muted);font-size:13.5px">Everything you need for safe flashing, backups, calibration inspection, browser/DAW emulation, and developing for the M-Vave SMK-37.</p>
+    <div class="mapps-hero">
+      <h3>⚡ Instant RAM Apps for SMK-37 — <code>jvitkauskas/m-apps</code> <span class="badge live">Zero Flash Wear</span></h3>
+      <p>With <strong>m-bootloader</strong> installed, you can run tiny Rust <code>.tar</code> apps straight into RAM from an SD card (or via <code>M-Flasher run-ram</code> over USB) in ~1 second without overwriting your active synth firmware!</p>
+      <div class="mapps-pills">
+        <span class="mapps-pill"><code>picker</code> Wii-style SD launcher</span>
+        <span class="mapps-pill"><code>mp3</code> Standalone MP3 player</span>
+        <span class="mapps-pill"><code>slots</code> Multi-firmware slot switcher</span>
+        <span class="mapps-pill"><code>share</code> Synth-to-synth patch transfer</span>
+        <span class="mapps-pill"><code>tone</code> Quick audio/DAC test</span>
+      </div>
+      <div class="mapps-acts">
+        <a class="btn primary" href="https://github.com/jvitkauskas/m-apps/releases/latest" target="_blank" rel="noopener">⬇ Download m-apps-sd-card.zip &amp; .tar Packs</a>
+        <a class="btn" href="https://github.com/jvitkauskas/m-bootloader#readme" target="_blank" rel="noopener">📖 m-bootloader SD Setup Guide</a>
+        <a class="btn" href="https://github.com/jvitkauskas/m-flasher/releases/latest" target="_blank" rel="noopener">💻 M-Flasher (run-ram CLI)</a>
+      </div>
+    </div>
     <div id="toolsRoot"></div>
   </section>
 
@@ -2194,6 +2310,26 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
       <div class="mt-kb-wrap"><div id="mtKeyboard" class="mt-kb"></div></div>
     </div>
 
+    <div class="mt-panel" id="mtVelPanel">
+      <div class="mt-vel-head">
+        <h3 style="margin:0"><span>🔥 Velocity Curve &amp; Pad Sensitivity Heatmap</span></h3>
+        <div class="mt-vel-stats">
+          <span id="mtVelHits" class="badge">Hits: 0</span>
+          <span id="mtVelMin" class="badge">Min: —</span>
+          <span id="mtVelAvg" class="badge hw">Avg: —</span>
+          <span id="mtVelMax" class="badge live">Max: —</span>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;cursor:pointer">
+            <input id="mtHeatChk" type="checkbox" checked> Heatmap Colors
+          </label>
+        </div>
+      </div>
+      <div id="mtVelBars" class="mt-vel-bars"></div>
+      <div class="mt-heat-legend">
+        <span>Each tested key &amp; pad locks in its peak velocity color so you can spot stiff or overly hot domes across your SMK-37.</span>
+        <span class="mt-heat-ramp"><span>Soft 1</span><i></i><span>127 Max</span></span>
+      </div>
+    </div>
+
     <div class="mt-split">
       <div class="mt-panel" style="margin:0">
         <h3><span>16 Velocity RGB Pads (Ch 10 / Notes 36–51)</span><span class="badge">Hit each pad</span></h3>
@@ -2218,6 +2354,39 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
     <div class="mt-panel">
       <h3><span>Live Knobs, Faders &amp; CC Sweep Monitor</span><span class="badge">Turn any knob or fader</span></h3>
       <div id="mtCcGrid" class="mt-cc-grid"><div style="color:var(--muted);font-size:12.5px">Turn any encoder or move any fader on your SMK-37 to inspect its live CC value and 0–127 sweep range.</div></div>
+    </div>
+
+    <div class="mt-panel" id="dx7Panel">
+      <h3>
+        <span>🎹 Built-In DX7 <code>.syx</code> Patch Bank Inspector &amp; WebMIDI Sender</span>
+        <span id="dx7Badge" class="badge">Ready</span>
+      </h3>
+      <p style="margin:0 0 11px;font-size:12.5px;color:var(--muted)">Drop any classic Yamaha DX7 32-voice bulk bank (<code>4,104 B</code>) or single voice (<code>163 B</code>) <code>.syx</code> file to inspect all patch names, validate its checksum, and send it straight to your SMK-37 over WebMIDI (works with SLOOP / SLOOP 3 / winampFM / FuMi-1 / FM1-Quest / FM6 engines).</p>
+      <div id="dx7Drop" class="dx7-drop" tabindex="0" role="button" aria-label="Drop a DX7 .syx file">
+        <strong>Drop a Yamaha DX7 <code>.syx</code> patch bank here (or click to browse)</strong>
+        <span>Supports 4,104-byte 32-voice bulk dumps, 163-byte single voices, or generic SysEx files</span>
+        <input id="dx7File" type="file" accept=".syx,.SYX" hidden>
+      </div>
+      <div class="dx7-bar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button id="dx7ScanBtn" class="btn" type="button" style="padding:6px 11px;font-size:12.5px">🔌 Connect MIDI Out (SysEx)</button>
+          <select id="dx7OutPick" class="model-pick" aria-label="Select MIDI Output Port">
+            <option value="">-- Click Connect MIDI Out --</option>
+          </select>
+          <label style="font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px">
+            Ch:
+            <select id="dx7ChPick" class="model-pick" style="padding:5px 8px">
+              <option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option>
+              <option value="4">5</option><option value="5">6</option><option value="6">7</option><option value="7">8</option>
+              <option value="8">9</option><option value="9">10</option><option value="10">11</option><option value="11">12</option>
+              <option value="12">13</option><option value="13">14</option><option value="14">15</option><option value="15">16</option>
+            </select>
+          </label>
+        </div>
+        <button id="dx7SendBtn" class="btn primary" type="button" disabled>⚡ Send .syx Bank to SMK-37</button>
+      </div>
+      <div id="dx7Voices" class="dx7-grid"></div>
+      <div id="dx7Status" class="dx7-status" style="display:none"></div>
     </div>
 
     <div class="mt-panel">
@@ -2300,6 +2469,45 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
   </div>
 </dialog>
 
+<dialog id="gigDlg" class="cmp-dlg" aria-label="One-Click SMK-37 Gig Pack .zip Builder">
+  <div class="sim-dlg-head">
+    <div class="sim-dlg-title">
+      <span class="badge live">OFFLINE BUNDLE</span>
+      <span id="gigDlgTitle" class="st-name">SMK-37 Gig Pack .zip Builder</span>
+    </div>
+    <div class="sim-dlg-acts">
+      <button id="gigDlgClose" class="btn" type="button" style="padding:6px 12px">✕ Close</button>
+    </div>
+  </div>
+  <div class="cmp-body">
+    <p style="margin:0 0 13px;font-size:13px;color:var(--muted)">Pack ready-to-flash <code>.fwsc</code> files for your selected hardware model (<strong id="gigModelLbl">SMK-37 Pro</strong>) plus an auto-generated <code>SMK37_CONTROLS_CHEATSHEET.txt</code> into one clean <code>.zip</code> — perfect for <strong>m-bootloader SD cards</strong> or offline live gigs.</p>
+    <div id="gigOpts" class="gig-opts">
+      <button type="button" class="gig-opt sel" data-pack="essentials">
+        <strong>🔥 Top 10 Essentials <span class="badge live" id="gigCntEss">10</span></strong>
+        <span>Snoop37, SLOOP 3, JIANT, FM1-GM, OXIDE, winampFM, Frodhes, OrganVave, MONK-1 &amp; DOOM</span>
+      </button>
+      <button type="button" class="gig-opt" data-pack="fresh">
+        <strong>✨ Fresh Drops <span class="badge new-drop" id="gigCntFresh">0</span></strong>
+        <span>Every New &amp; Updated firmware from the latest Hub wave</span>
+      </button>
+      <button type="button" class="gig-opt" data-pack="favs">
+        <strong>⭐ My Favorites <span class="badge" id="gigCntFav">0</span></strong>
+        <span>All firmwares you starred with ★ on this Hub</span>
+      </button>
+      <button type="button" class="gig-opt" data-pack="compare">
+        <strong>⚖ Compare Selection <span class="badge" id="gigCntCmp">0</span></strong>
+        <span>The firmwares currently in your Compare tray</span>
+      </button>
+    </div>
+    <div id="gigPreview" class="gig-preview"></div>
+    <div id="gigProg" class="gig-prog"></div>
+    <div style="display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap">
+      <button id="gigCancelBtn" class="btn" type="button">Cancel</button>
+      <button id="gigBuildBtn" class="btn primary" type="button">⬇ Build &amp; Download Gig Pack .zip</button>
+    </div>
+  </div>
+</dialog>
+
 <button id="btnTop" class="top-btn" type="button" title="Scroll back to top" aria-label="Back to top">↑ Top</button>
 
 <script type="module">
@@ -2365,12 +2573,12 @@ let activeOrigin = "all";
 let activeCat = "all";
 let activeVibe = "";
 const VIBES = [
-  ["piano", "🎹 Piano & Keys", ["erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura", "rainfm", "smksynth"]],
-  ["techno", "🎛 Techno & Acid", ["zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave", "openvalive", "smksynth"]],
-  ["retro", "🕹 Chiptune & Retro", ["fm1doom", "bytemania", "zp12", "fumi1", "estampie", "fm1-quest", "sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
-  ["ambient", "🌫 Ambient & Drone", ["monk1", "gammawave", "aura", "rainfm", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
-  ["chords", "🎼 Instant Chords", ["stage37", "reggae-os", "ctl1", "choralroot", "fomni37", "fm1chord", "polly", "min1", "bop1", "melodee"]],
-  ["groove", "🥁 Grooveboxes", ["loupe", "livenperf", "openvalive", "sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
+  ["piano", "🎹 Piano & Keys", ["organvave", "oxide", "fm1gm", "sq80", "erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura", "rainfm", "smksynth"]],
+  ["techno", "🎛 Techno & Acid", ["clipper-pro", "sloop-pro", "telegram101", "amber37", "zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave", "openvalive", "smksynth"]],
+  ["retro", "🕹 Chiptune & Retro", ["winampfm", "fm1gm", "sq80", "fm1doom", "bytemania", "zp12", "fumi1", "estampie", "fm1-quest", "sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
+  ["ambient", "🌫 Ambient & Drone", ["oxide", "amber37", "monk1", "gammawave", "aura", "rainfm", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
+  ["chords", "🎼 Instant Chords", ["organvave", "fm1gm", "stage37", "reggae-os", "ctl1", "choralroot", "fomni37", "fm1chord", "polly", "min1", "bop1", "melodee"]],
+  ["groove", "🥁 Grooveboxes", ["winampfm", "fm1gm", "sloop-pro", "clipper-pro", "telegram101", "loupe", "livenperf", "openvalive", "sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
   ["voice", "🎙 Vocals & Speech", ["monk1", "speak37", "klingklang", "pigeon", "jamesos"]]
 ];
 const $recentBar = document.getElementById("recentBar");
@@ -2430,7 +2638,9 @@ function matchRunningFirmware(idText) {
     ["coral", "coralflower"], ["spampy", "spampy"], ["jiant", "jiant"], ["quest", "fm1-quest"],
     ["monkey", "purplemonkey"], ["unholy", "unholy-union"], ["sloop3", "sloop3"], ["sloop", "snoop37"],
     ["kling", "klingklang"], ["dock", "fm1dock"], ["monk", "monk1"], ["byte", "bytemania"],
-    ["loupe", "loupe"], ["rain", "rainfm"], ["stage37", "stage37"], ["aura", "aura"]
+    ["loupe", "loupe"], ["rain", "rainfm"], ["stage37", "stage37"], ["aura", "aura"],
+    ["fm1gm", "fm1gm"], ["oxide", "oxide"], ["winamp", "winampfm"], ["organ", "organvave"],
+    ["sq80", "sq80"], ["amber", "amber37"], ["telegram", "telegram101"]
   ];
   for (const [k, targetId] of aliases) {
     if (norm.includes(k)) return catalog.firmwares.find((f) => f.id === targetId) || null;
@@ -4019,6 +4229,12 @@ function populateCheckerPresets() {
   const $sustain = document.getElementById("mtSustainLamp");
   const $statKeys = document.getElementById("mtStatKeys");
   const $statPads = document.getElementById("mtStatPads");
+  const $velBars = document.getElementById("mtVelBars");
+  const $velHits = document.getElementById("mtVelHits");
+  const $velMin = document.getElementById("mtVelMin");
+  const $velAvg = document.getElementById("mtVelAvg");
+  const $velMax = document.getElementById("mtVelMax");
+  const $heatChk = document.getElementById("mtHeatChk");
   if (!$kb || !$pads) return;
 
   const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
@@ -4027,10 +4243,84 @@ function populateCheckerPresets() {
   const padEls = new Map();
   const testedKeys = new Set();
   const testedPads = new Set();
+  const keyPeakVel = new Map();
+  const padPeakVel = new Map();
+  const velBins = new Array(8).fill(0);
+  let velCount = 0, velSum = 0, velMin = 127, velMax = 0;
   const ccStats = new Map();
   const logLines = [];
   let testerAccess = null;
   let audioCtx = null;
+
+  const BIN_COLORS = ["#38bdf8", "#42f5f5", "#34d399", "#4ade80", "#a3e635", "#fbbf24", "#fb923c", "#ec4899"];
+  const BIN_LABELS = ["1-15", "16-31", "32-47", "48-63", "64-79", "80-95", "96-111", "112+"];
+  const binBarEls = [];
+  const binCntEls = [];
+  if ($velBars) {
+    $velBars.innerHTML = "";
+    for (let i = 0; i < 8; i++) {
+      const col = document.createElement("div");
+      col.className = "mt-vel-col";
+      col.innerHTML = `<span class="mt-vel-cnt"></span><div class="mt-vel-track"><div class="mt-vel-bar" style="background:${BIN_COLORS[i]}"></div></div><span class="mt-vel-lbl">${BIN_LABELS[i]}</span>`;
+      $velBars.appendChild(col);
+      binBarEls.push(col.querySelector(".mt-vel-bar"));
+      binCntEls.push(col.querySelector(".mt-vel-cnt"));
+    }
+  }
+  function heatColorForVel(v) {
+    if (v <= 36) return "#38bdf8";
+    if (v <= 68) return "#4ade80";
+    if (v <= 98) return "#fbbf24";
+    return "#ec4899";
+  }
+  function applyHeatmapStyles() {
+    const on = !$heatChk || $heatChk.checked;
+    keyEls.forEach((el, note) => {
+      const pv = keyPeakVel.get(note);
+      if (on && pv) {
+        const col = heatColorForVel(pv);
+        el.style.background = col;
+        el.style.color = "#0b1015";
+        el.title = `${NOTE_NAMES[note % 12]}${Math.floor(note / 12) - 1} (MIDI ${note}) · Peak Vel ${pv}`;
+      } else {
+        el.style.background = "";
+        el.style.color = "";
+      }
+    });
+    padEls.forEach((el, note) => {
+      const pv = padPeakVel.get(note);
+      const pvEl = el.querySelector(".pv");
+      if (pvEl) pvEl.textContent = pv ? `v${pv}` : `N${note}`;
+      if (on && pv) {
+        const col = heatColorForVel(pv);
+        el.style.borderColor = col;
+        el.style.background = `color-mix(in srgb, ${col} 26%, var(--surface2))`;
+        el.style.color = col;
+      } else {
+        el.style.borderColor = "";
+        el.style.background = "";
+        el.style.color = "";
+      }
+    });
+  }
+  function recordVelocity(vel) {
+    const v = Math.max(1, Math.min(127, vel | 0));
+    velBins[Math.min(7, v >> 4)]++;
+    velCount++;
+    velSum += v;
+    if (v < velMin) velMin = v;
+    if (v > velMax) velMax = v;
+    const peakBin = Math.max(1, ...velBins);
+    for (let i = 0; i < 8; i++) {
+      if (binBarEls[i]) binBarEls[i].style.height = `${Math.max(4, Math.round((velBins[i] / peakBin) * 100))}%`;
+      if (binCntEls[i]) binCntEls[i].textContent = velBins[i] ? String(velBins[i]) : "";
+    }
+    if ($velHits) $velHits.textContent = `Hits: ${velCount}`;
+    if ($velMin) $velMin.textContent = `Min: ${velMin}`;
+    if ($velAvg) $velAvg.textContent = `Avg: ${Math.round(velSum / velCount)}`;
+    if ($velMax) $velMax.textContent = `Max: ${velMax}`;
+  }
+  if ($heatChk) $heatChk.addEventListener("change", applyHeatmapStyles);
 
   // Build 37-key SMK-37 keybed (F3 = MIDI 53 .. F6 = MIDI 89)
   const wRow = document.createElement("div");
@@ -4067,7 +4357,7 @@ function populateCheckerPresets() {
     const note = 36 + i;
     const p = document.createElement("div");
     p.className = "mt-pad";
-    p.innerHTML = `<span>P${i + 1}</span><small>N${note}</small>`;
+    p.innerHTML = `<span>P${i + 1}</span><small class="pv">N${note}</small>`;
     $pads.appendChild(p);
     padEls.set(note, p);
   }
@@ -4142,15 +4432,22 @@ function populateCheckerPresets() {
     if (type === 0x90 && d2 > 0) {
       const nm = `${NOTE_NAMES[d1 % 12]}${Math.floor(d1 / 12) - 1}`;
       $velBadge.textContent = `Vel: ${d2} (${nm})`;
+      recordVelocity(d2);
       playTestBeep(d1, d2);
       if (ch === 10 || (d1 >= 36 && d1 <= 51 && !keyEls.has(d1))) {
         const padNote = d1 >= 36 && d1 <= 51 ? d1 : 36 + (d1 % 16);
         const pel = padEls.get(padNote);
         if (pel) { pel.classList.add("active", "tested"); }
         testedPads.add(padNote);
+        padPeakVel.set(padNote, Math.max(padPeakVel.get(padNote) || 0, d2));
       }
       const kel = keyEls.get(d1);
-      if (kel) { kel.classList.add("active", "tested"); testedKeys.add(d1); }
+      if (kel) {
+        kel.classList.add("active", "tested");
+        testedKeys.add(d1);
+        keyPeakVel.set(d1, Math.max(keyPeakVel.get(d1) || 0, d2));
+      }
+      applyHeatmapStyles();
       updateCounters(`Note On ${nm} v${d2}`);
       pushLog(`CH${ch} NOTE ON  ${nm.padEnd(4)} (MIDI ${d1}) vel=${d2}  [${hex}]`);
     } else if (type === 0x80 || (type === 0x90 && d2 === 0)) {
@@ -4239,9 +4536,22 @@ function populateCheckerPresets() {
   $reset.addEventListener("click", () => {
     testedKeys.clear();
     testedPads.clear();
+    keyPeakVel.clear();
+    padPeakVel.clear();
+    velBins.fill(0);
+    velCount = 0; velSum = 0; velMin = 127; velMax = 0;
+    for (let i = 0; i < 8; i++) {
+      if (binBarEls[i]) binBarEls[i].style.height = "3%";
+      if (binCntEls[i]) binCntEls[i].textContent = "";
+    }
+    if ($velHits) $velHits.textContent = "Hits: 0";
+    if ($velMin) $velMin.textContent = "Min: —";
+    if ($velAvg) $velAvg.textContent = "Avg: —";
+    if ($velMax) $velMax.textContent = "Max: —";
     ccStats.clear();
     keyEls.forEach((el) => el.classList.remove("tested", "active"));
     padEls.forEach((el) => el.classList.remove("tested", "active"));
+    applyHeatmapStyles();
     renderCcGrid();
     updateCounters("—");
     $velBadge.textContent = "Vel: —";
@@ -4253,6 +4563,340 @@ function populateCheckerPresets() {
     $sustain.textContent = "Sustain: OFF";
   });
   $clearLog.addEventListener("click", () => { logLines.length = 0; $log.textContent = ""; });
+})();
+
+// --- Built-In DX7 .syx Patch Bank Inspector & WebMIDI Sender ---
+(() => {
+  const $drop = document.getElementById("dx7Drop");
+  const $file = document.getElementById("dx7File");
+  const $badge = document.getElementById("dx7Badge");
+  const $scanBtn = document.getElementById("dx7ScanBtn");
+  const $outPick = document.getElementById("dx7OutPick");
+  const $chPick = document.getElementById("dx7ChPick");
+  const $sendBtn = document.getElementById("dx7SendBtn");
+  const $voices = document.getElementById("dx7Voices");
+  const $status = document.getElementById("dx7Status");
+  if (!$drop || !$file) return;
+
+  let syxAccess = null;
+  let loadedSyx = null; // { bytes, kind, fileName, voices, checksumOk }
+
+  function showStatus(msg, cls = "") {
+    $status.style.display = "block";
+    $status.className = "dx7-status" + (cls ? " " + cls : "");
+    $status.textContent = msg;
+  }
+  function syncSendState() {
+    const hasOut = !!(syxAccess && $outPick.value && syxAccess.outputs.get($outPick.value));
+    $sendBtn.disabled = !(loadedSyx && hasOut);
+  }
+  function dx7Checksum(data, start, len) {
+    let sum = 0;
+    for (let i = 0; i < len; i++) sum = (sum + data[start + i]) & 0x7f;
+    return (0x80 - sum) & 0x7f;
+  }
+  function parseVoiceName(bytes, off) {
+    let s = "";
+    for (let i = 0; i < 10; i++) {
+      const c = bytes[off + i] & 0x7f;
+      s += (c >= 32 && c <= 126) ? String.fromCharCode(c) : " ";
+    }
+    return s.trim() || "(Untitled)";
+  }
+  function parseSyx(u8, fileName) {
+    // Find first F0..F7 frame
+    const s0 = u8.indexOf(0xf0);
+    const e0 = s0 >= 0 ? u8.indexOf(0xf7, s0 + 1) : -1;
+    if (s0 < 0 || e0 < 0) return { error: "Not a valid MIDI SysEx file (missing F0 ... F7 framing)." };
+    const msg = u8.slice(s0, e0 + 1);
+    // Yamaha DX7 32-voice bulk dump: 4104 bytes: F0 43 0n 09 20 00 [4096 bytes] chk F7
+    if (msg.length === 4104 && msg[1] === 0x43 && (msg[2] & 0xf0) === 0x00 && msg[3] === 0x09) {
+      const expected = dx7Checksum(msg, 6, 4096);
+      const ok = msg[4102] === expected;
+      const voices = [];
+      for (let v = 0; v < 32; v++) voices.push(parseVoiceName(msg, 6 + v * 128 + 118));
+      return { bytes: msg, kind: "DX7 32-Voice Bulk Bank", fileName, voices, checksumOk: ok };
+    }
+    // Yamaha DX7 single voice: 163 bytes: F0 43 0n 00 01 1B [155 bytes] chk F7
+    if (msg.length === 163 && msg[1] === 0x43 && (msg[2] & 0xf0) === 0x00 && msg[3] === 0x00) {
+      const expected = dx7Checksum(msg, 6, 155);
+      const ok = msg[161] === expected;
+      return { bytes: msg, kind: "DX7 Single Voice", fileName, voices: [parseVoiceName(msg, 6 + 145)], checksumOk: ok };
+    }
+    return { bytes: msg, kind: `Raw SysEx (${msg.length} B)`, fileName, voices: [], checksumOk: true };
+  }
+  function handleSyxFile(u8, name) {
+    const parsed = parseSyx(u8, name);
+    if (parsed.error) {
+      loadedSyx = null;
+      $voices.innerHTML = "";
+      $badge.textContent = "Invalid";
+      $badge.className = "badge tag-hw";
+      showStatus(parsed.error, "err");
+      syncSendState();
+      return;
+    }
+    loadedSyx = parsed;
+    $badge.textContent = `${parsed.kind} (${parsed.bytes.length} B)`;
+    $badge.className = "badge " + (parsed.checksumOk ? "live" : "ram");
+    $voices.innerHTML = "";
+    parsed.voices.forEach((vn, idx) => {
+      const el = document.createElement("div");
+      el.className = "dx7-voice";
+      el.innerHTML = `<b>${String(idx + 1).padStart(2, "0")}</b><span>${vn.replace(/[<>&]/g, "")}</span>`;
+      $voices.appendChild(el);
+    });
+    const chkMsg = parsed.checksumOk
+      ? "Checksum OK ✓"
+      : "Checksum mismatch (will be recalculated cleanly before sending)";
+    showStatus(`Loaded "${name}" — ${parsed.kind} · ${parsed.voices.length ? parsed.voices.length + " voices parsed · " : ""}${chkMsg}`, "ok");
+    syncSendState();
+  }
+  function refreshOutputs() {
+    if (!syxAccess) return;
+    const prev = $outPick.value;
+    $outPick.innerHTML = `<option value="">-- Select MIDI Output --</option>`;
+    let smkId = "";
+    for (const out of syxAccess.outputs.values()) {
+      const opt = document.createElement("option");
+      opt.value = out.id;
+      opt.textContent = out.name || out.id;
+      $outPick.appendChild(opt);
+      if (!smkId && /smk|m-vave|sinco|fm-1|felucca|sloop|midi/i.test(out.name || "")) smkId = out.id;
+    }
+    if (prev && [...$outPick.options].some((o) => o.value === prev)) $outPick.value = prev;
+    else if (smkId) $outPick.value = smkId;
+    syncSendState();
+  }
+  $scanBtn.addEventListener("click", async () => {
+    if (!navigator.requestMIDIAccess) {
+      showStatus("WebMIDI SysEx requires desktop Chrome, Edge, or Brave.", "err");
+      return;
+    }
+    try {
+      syxAccess = await navigator.requestMIDIAccess({ sysex: true });
+      syxAccess.onstatechange = refreshOutputs;
+      refreshOutputs();
+      showStatus(`Connected to WebMIDI SysEx (${syxAccess.outputs.size} output port${syxAccess.outputs.size === 1 ? "" : "s"} found).`, "ok");
+    } catch (e) {
+      showStatus("WebMIDI SysEx permission denied: " + (e.message || e), "err");
+    }
+  });
+  $outPick.addEventListener("change", syncSendState);
+  $sendBtn.addEventListener("click", async () => {
+    if (!loadedSyx || !syxAccess) return;
+    const out = syxAccess.outputs.get($outPick.value);
+    if (!out) return;
+    const payload = new Uint8Array(loadedSyx.bytes);
+    const ch = Number($chPick.value) & 0x0f;
+    // Patch Yamaha DX7 channel nibble & guarantee valid checksum
+    if (payload.length === 4104 && payload[1] === 0x43 && payload[3] === 0x09) {
+      payload[2] = ch;
+      payload[4102] = dx7Checksum(payload, 6, 4096);
+    } else if (payload.length === 163 && payload[1] === 0x43 && payload[3] === 0x00) {
+      payload[2] = ch;
+      payload[161] = dx7Checksum(payload, 6, 155);
+    }
+    $sendBtn.disabled = true;
+    try {
+      out.send(payload);
+      showStatus(`✅ Sent ${payload.length} bytes (${loadedSyx.fileName}) to "${out.name}" on MIDI Channel ${ch + 1}!`, "ok");
+    } catch (e) {
+      showStatus("Transmit failed: " + (e.message || e), "err");
+    } finally {
+      syncSendState();
+    }
+  });
+  $drop.addEventListener("click", () => $file.click());
+  $drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $file.click(); } });
+  $drop.addEventListener("dragover", (e) => { e.preventDefault(); $drop.classList.add("over"); });
+  $drop.addEventListener("dragleave", () => $drop.classList.remove("over"));
+  $drop.addEventListener("drop", async (e) => {
+    e.preventDefault();
+    $drop.classList.remove("over");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleSyxFile(new Uint8Array(await f.arrayBuffer()), f.name);
+  });
+  $file.addEventListener("change", async () => {
+    const f = $file.files && $file.files[0];
+    if (f) handleSyxFile(new Uint8Array(await f.arrayBuffer()), f.name);
+    $file.value = "";
+  });
+})();
+
+// --- Pure-JS One-Click "Gig Pack" .zip Builder ---
+(() => {
+  const $btn = document.getElementById("btnGigPack");
+  const $dlg = document.getElementById("gigDlg");
+  const $close = document.getElementById("gigDlgClose");
+  const $cancel = document.getElementById("gigCancelBtn");
+  const $build = document.getElementById("gigBuildBtn");
+  const $opts = document.getElementById("gigOpts");
+  const $preview = document.getElementById("gigPreview");
+  const $prog = document.getElementById("gigProg");
+  const $modelLbl = document.getElementById("gigModelLbl");
+  const $cEss = document.getElementById("gigCntEss");
+  const $cFresh = document.getElementById("gigCntFresh");
+  const $cFav = document.getElementById("gigCntFav");
+  const $cCmp = document.getElementById("gigCntCmp");
+  if (!$btn || !$dlg) return;
+
+  const ESSENTIALS = ["snoop37", "sloop3", "jiant", "fm1gm", "oxide", "winampfm", "frodhes", "organvave", "monk1", "fm1doom"];
+  let selectedPack = "essentials";
+
+  const CRC_TBL = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    CRC_TBL[n] = c >>> 0;
+  }
+  function crc32(u8) {
+    let c = 0xffffffff;
+    for (let i = 0; i < u8.length; i++) c = CRC_TBL[(c ^ u8[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function buildZipBlob(files) {
+    const enc = new TextEncoder();
+    const locals = [];
+    const centrals = [];
+    let offset = 0;
+    for (const f of files) {
+      const nameB = enc.encode(f.name);
+      const data = f.data;
+      const crc = crc32(data);
+      const lh = new Uint8Array(30 + nameB.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lh.set(nameB, 30);
+      locals.push(lh, data);
+
+      const ch = new Uint8Array(46 + nameB.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameB, 46);
+      centrals.push(ch);
+      offset += lh.length + data.length;
+    }
+    const cdSize = centrals.reduce((a, b) => a + b.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
+  }
+  function getPackList(kind) {
+    if (!catalog) return [];
+    const m = $model.value;
+    const avail = (f) => !!(f && f.ready && f.packages && f.packages[m]);
+    if (kind === "essentials") return ESSENTIALS.map((id) => catalog.firmwares.find((f) => f.id === id)).filter(avail);
+    if (kind === "fresh") return catalog.firmwares.filter((f) => (f.badge === "new" || f.badge === "updated") && avail(f));
+    if (kind === "favs") return catalog.firmwares.filter((f) => favorites.has(f.id) && avail(f));
+    if (kind === "compare") return compareIds.map((id) => catalog.firmwares.find((f) => f.id === id)).filter(avail);
+    return [];
+  }
+  function renderGigModal() {
+    const m = $model.value;
+    $modelLbl.textContent = MODEL_NAMES[m] || m;
+    $cEss.textContent = String(getPackList("essentials").length);
+    $cFresh.textContent = String(getPackList("fresh").length);
+    $cFav.textContent = String(getPackList("favs").length);
+    $cCmp.textContent = String(getPackList("compare").length);
+    const list = getPackList(selectedPack);
+    if (!list.length) {
+      $preview.innerHTML = `<span style="color:var(--warn)">No compatible firmwares in this selection for ${MODEL_NAMES[m]}. Star some favorites (★) or pick another bundle!</span>`;
+      $build.disabled = true;
+    } else {
+      $preview.innerHTML = `<strong>${list.length} firmware${list.length === 1 ? "" : "s"} + CONTROLS_CHEATSHEET.txt:</strong><br>` +
+        list.map((f) => `• <b>${f.name}</b> ${f.version} (<code>${f.packages[m].split("/").pop()}</code>)`).join("<br>");
+      $build.disabled = false;
+    }
+    $prog.textContent = "";
+  }
+  $opts.querySelectorAll(".gig-opt").forEach((el) => {
+    el.addEventListener("click", () => {
+      selectedPack = el.dataset.pack;
+      $opts.querySelectorAll(".gig-opt").forEach((o) => o.classList.toggle("sel", o === el));
+      renderGigModal();
+    });
+  });
+  $btn.addEventListener("click", () => {
+    renderGigModal();
+    $dlg.showModal();
+  });
+  $close.addEventListener("click", () => $dlg.close());
+  $cancel.addEventListener("click", () => $dlg.close());
+  $dlg.addEventListener("click", (e) => { if (e.target === $dlg) $dlg.close(); });
+  $build.addEventListener("click", async () => {
+    const m = $model.value;
+    const list = getPackList(selectedPack);
+    if (!list.length) return;
+    $build.disabled = true;
+    try {
+      const files = [];
+      const lines = [
+        `================================================================`,
+        `  SMK-37 FIRMWARE HUB — OFFLINE GIG PACK (${MODEL_NAMES[m]})`,
+        `  Bundle: ${selectedPack.toUpperCase()} · ${list.length} firmwares`,
+        `  Hub: https://andrewrasta.github.io/smk37/`,
+        `================================================================`,
+        ``,
+        `QUICK RECOVERY & SWITCHING:`,
+        `- m-bootloader: Hold SEQ PLAY at power-on -> MIDI mode (Chrome WebMIDI)`,
+        `- m-bootloader USB backup: Hold SEQ REC at power-on -> M-Flasher`,
+        `- Without m-bootloader: Hold OCTAVE- + OCTAVE+ for 5s -> UBOOT mode`,
+        ``
+      ];
+      for (let i = 0; i < list.length; i++) {
+        const fw = list[i];
+        const url = fw.packages[m];
+        const fname = url.split("/").pop();
+        $prog.textContent = `Fetching ${i + 1}/${list.length}: ${fw.name} (${fname})...`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fname}`);
+        files.push({ name: `firmwares/${fname}`, data: new Uint8Array(await res.arrayBuffer()) });
+        lines.push(`----------------------------------------------------------------`);
+        lines.push(`${i + 1}. ${fw.name} ${fw.version}  [${fname}]`);
+        lines.push(`   ${fw.summary || ""}`);
+        if (fw.controls) {
+          if (fw.controls.keys) lines.push(`   Keys:   ${fw.controls.keys}`);
+          if (fw.controls.pads) lines.push(`   Pads:   ${fw.controls.pads}`);
+          if (fw.controls.faders) lines.push(`   Faders: ${fw.controls.faders}`);
+          if (fw.controls.wheels) lines.push(`   Wheels: ${fw.controls.wheels}`);
+        }
+        lines.push(``);
+      }
+      $prog.textContent = "Generating CONTROLS_CHEATSHEET.txt & packing .zip...";
+      files.unshift({ name: "SMK37_CONTROLS_CHEATSHEET.txt", data: new TextEncoder().encode(lines.join("\r\n")) });
+      const blob = buildZipBlob(files);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `SMK37-GigPack-${m}-${selectedPack}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      $prog.textContent = `✅ Downloaded ${a.download} (${(blob.size / (1024 * 1024)).toFixed(2)} MiB, ${list.length} firmwares)!`;
+    } catch (e) {
+      $prog.textContent = `❌ Failed to build Gig Pack: ${e.message || e}`;
+    } finally {
+      $build.disabled = false;
+    }
+  });
 })();
 
 Promise.all([
