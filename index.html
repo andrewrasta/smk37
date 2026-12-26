@@ -6,20 +6,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMK-37 Firmware Hub — 89 Custom Firmwares, Live Simulator, DX7 .syx Sender &amp; Tools for M-Vave SMK-37</title>
-<meta name="description" content="Free one-stop WebMIDI Hub for M-Vave SMK-37 Pro, Elite &amp; MKE-P37: 89 verified open-source firmwares (47 FM-1 ports + 42 community picks), 250 real audio previews, live browser simulator, DX7 .syx bank sender, Gig Pack .zip builder, WebMIDI hardware tester &amp; flash-safety checker.">
+<title>SMK-37 Firmware Hub — 94 Custom Firmwares, Remote Play (No-Flash), Live Simulator &amp; Tools for M-Vave SMK-37</title>
+<meta name="description" content="Free one-stop WebMIDI Hub for M-Vave SMK-37 Pro, Elite &amp; MKE-P37: 94 verified open-source firmwares (52 FM-1 ports + 42 community picks), Remote Play (No-Flash), TRS MIDI OUT, 265+ real audio previews, live browser simulator, DX7 .syx bank sender, Gig Pack .zip builder, WebMIDI hardware tester &amp; flash-safety checker.">
 <link rel="canonical" href="https://andrewrasta.github.io/smk37/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andrewrasta.github.io/smk37/">
-<meta property="og:title" content="SMK-37 Firmware Hub — 89 Open-Source Synths, Grooveboxes &amp; DOOM for M-Vave SMK-37">
-<meta property="og:description" content="47 FM-1 ports + 42 top community builds for M-Vave SMK-37 Pro, Elite &amp; MKE-P37. 1-click Chrome WebMIDI flashing, 250 real audio demos, DX7 .syx sender, Gig Pack .zip builder, live browser simulator &amp; WebMIDI tester.">
+<meta property="og:title" content="SMK-37 Firmware Hub — 94 Open-Source Synths, Grooveboxes, Remote Play &amp; DOOM for M-Vave SMK-37">
+<meta property="og:description" content="52 FM-1 ports + 42 top community builds for M-Vave SMK-37 Pro, Elite &amp; MKE-P37. 1-click WebMIDI flashing, Remote Play (No-Flash), TRS MIDI OUT, 265+ real audio demos, DX7 .syx sender, Gig Pack .zip builder, live browser simulator &amp; WebMIDI tester.">
 <meta property="og:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="M-Vave SMK-37 Firmware Hub showcasing 12 real 240x240 hardware LCD screens including DOOM, SPAMPY 2.0, GammaWave, FM1 Quest, CoralFlower, REGGAE-OS, MONK-1, and JIANT BIO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SMK-37 Firmware Hub — 89 Free Open-Source Firmwares for M-Vave SMK-37">
-<meta name="twitter:description" content="47 FM-1 ports + 42 community builds, 1-click Chrome WebMIDI flasher, 250 real audio previews, DX7 .syx bank sender, Gig Pack .zip builder &amp; WebMIDI hardware tester.">
+<meta name="twitter:title" content="SMK-37 Firmware Hub — 94 Free Open-Source Firmwares &amp; Remote Play for M-Vave SMK-37">
+<meta name="twitter:description" content="52 FM-1 ports + 42 community builds, 1-click WebMIDI flasher, Remote Play (No-Flash), TRS MIDI OUT, 265+ real audio previews, DX7 .syx bank sender, Gig Pack .zip builder &amp; WebMIDI hardware tester.">
 <meta name="twitter:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
 <meta name="theme-color" content="#121014">
 <link rel="manifest" href="./manifest.json">
@@ -1864,6 +1864,7 @@
       <p>Open-source <strong>M-Vave SMK-37 Pro, Elite &amp; MKE-P37</strong> firmware ports, one-click WebMIDI flashing, live browser simulation, community radar, and tools.</p>
     </div>
     <div class="hero-links">
+      <a class="pill-link" href="https://andrewrasta.github.io/fm1-emu/smk37/?remote=1" target="_blank" rel="noopener" title="Drive your physical SMK-37 running RemoteFM1 from any Hub firmware without flashing">📡 Remote Play (No-Flash)</a>
       <a class="pill-link" href="https://andrewrasta.github.io/fm1-emu/smk37/" target="_blank" rel="noopener">▶ SMK-37 Simulator</a>
       <a class="pill-link" href="#panelMap" id="panelMapJump">🎛 Panel Map</a>
       <a class="pill-link" href="#faq" id="faqJump">❓ FAQ &amp; Rescue</a>
@@ -1903,13 +1904,13 @@
 
   <nav class="tabs" role="tablist" aria-label="Hub sections">
     <button class="tab active" data-tab="firmwares" role="tab" aria-selected="true" type="button">
-      🎹 Firmwares <span id="tabFwCount" class="tcount">89</span>
+      🎹 Firmwares <span id="tabFwCount" class="tcount">94</span>
     </button>
     <button class="tab" data-tab="feed" role="tab" aria-selected="false" type="button">
-      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">26</span>
+      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">29</span>
     </button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false" type="button">
-      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">27</span>
+      🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">28</span>
     </button>
     <button class="tab" data-tab="checker" role="tab" aria-selected="false" type="button">
       🛡 Hardware Checker <span class="tcount">Local</span>
@@ -2163,6 +2164,24 @@
           <summary>Stock M-Vave firmware plays every key as "C" or is silent after rolling back?</summary>
           <div class="faq-body">
             <p>Use <strong>@genkigenki's SMK-37 Repair</strong> wizard at <a href="https://genkigenki.github.io/smk37/help.html" target="_blank" rel="noopener">genkigenki.github.io/smk37/help.html</a> (Chrome/Edge). It backs up your <code>trimdat</code> calibration, Bluetooth pairings, and wheel values, lets M-Vave V016 rebuild a clean factory key map, and restores your exact calibration automatically.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How does 📡 Remote Play (No-Flash) work?</summary>
+          <div class="faq-body">
+            <p>Flash <strong>RemoteFM1 0.4.1</strong> onto your SMK-37 <em>once</em> from this Hub. After that, click <strong>📡 Remote Play</strong> on any of the 94 firmwares here and connect your SMK-37 over USB or Bluetooth MIDI: the browser runs the real firmware in WebAssembly and streams its live 240×240 screen &amp; LEDs straight to your hardware while your physical keys, buttons, and knobs control it — <strong>hot-swap any firmware in seconds with zero flash wear!</strong></p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the SMK-37's 3.5mm TRS MIDI OUT jack work with Akai MPC &amp; hardware synths?</summary>
+          <div class="faq-body">
+            <p>Yes! Firmwares badged <strong>🔌 TRS MIDI OUT</strong> (including <strong>CoralFlower 8.1</strong>, <strong>FM1Chord 1.0</strong>, <strong>OXIDE 1.4</strong>, <strong>Elements 1.0.3</strong>, <strong>LOOM-8 0.44</strong>, <strong>LOOM-8 SD 0.44</strong>, <strong>BIGORNA 125</strong>, and <strong>Contagion 1.2</strong>) drive the SMK-37's hardware 3.5mm TRS MIDI OUT jack (<code>PC7</code> UART1 TX @ 31,250 baud) alongside USB-MIDI — even when running standalone on battery with no computer connected.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What about Shrub (Steve Duda) or Baud Girl (FM-1+VA)?</summary>
+          <div class="faq-body">
+            <p>Both <a href="https://shrub.audio" target="_blank" rel="noopener">Shrub</a> and <strong>Baud Girl</strong> are currently released as closed-source FM-1 binaries only — because the FM-1 and SMK-37 use different LCD/keybed pinouts and flash maps, closed-source FM-1 <code>.fwsc</code> files cannot be ported or compiled safely for SMK-37 without upstream source or an official SMK-37 build from their authors. As soon as an author ships open source or an official SMK-37 package, we'll add it right here!</p>
           </div>
         </details>
       </div>
@@ -2573,12 +2592,12 @@ let activeOrigin = "all";
 let activeCat = "all";
 let activeVibe = "";
 const VIBES = [
-  ["piano", "🎹 Piano & Keys", ["organvave", "oxide", "fm1gm", "sq80", "erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura", "rainfm", "smksynth"]],
-  ["techno", "🎛 Techno & Acid", ["clipper-pro", "sloop-pro", "telegram101", "amber37", "zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave", "openvalive", "smksynth"]],
+  ["piano", "🎹 Piano & Keys", ["contagion", "remotefm1", "organvave", "oxide", "fm1gm", "sq80", "erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura", "rainfm", "smksynth"]],
+  ["techno", "🎛 Techno & Acid", ["bigorna", "contagion", "elements", "loom-card", "clipper-pro", "sloop-pro", "telegram101", "amber37", "zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave", "openvalive", "smksynth"]],
   ["retro", "🕹 Chiptune & Retro", ["winampfm", "fm1gm", "sq80", "fm1doom", "bytemania", "zp12", "fumi1", "estampie", "fm1-quest", "sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
-  ["ambient", "🌫 Ambient & Drone", ["oxide", "amber37", "monk1", "gammawave", "aura", "rainfm", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
+  ["ambient", "🌫 Ambient & Drone", ["elements", "contagion", "oxide", "amber37", "monk1", "gammawave", "aura", "rainfm", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
   ["chords", "🎼 Instant Chords", ["organvave", "fm1gm", "stage37", "reggae-os", "ctl1", "choralroot", "fomni37", "fm1chord", "polly", "min1", "bop1", "melodee"]],
-  ["groove", "🥁 Grooveboxes", ["winampfm", "fm1gm", "sloop-pro", "clipper-pro", "telegram101", "loupe", "livenperf", "openvalive", "sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
+  ["groove", "🥁 Grooveboxes", ["loom-card", "loom", "bigorna", "elements", "remotefm1", "winampfm", "fm1gm", "sloop-pro", "clipper-pro", "telegram101", "loupe", "livenperf", "openvalive", "sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
   ["voice", "🎙 Vocals & Speech", ["monk1", "speak37", "klingklang", "pigeon", "jamesos"]]
 ];
 const $recentBar = document.getElementById("recentBar");
@@ -2634,6 +2653,9 @@ function matchRunningFirmware(idText) {
     if (norm.includes(idn) || (namen.length >= 4 && norm.includes(namen))) return fw;
   }
   const aliases = [
+    ["720004", "remotefm1"], ["remote", "remotefm1"], ["60044", "loom-card"], ["10044", "loom"],
+    ["972103", "elements"], ["element", "elements"], ["8125", "bigorna"], ["bigorna", "bigorna"],
+    ["15120", "contagion"], ["contagion", "contagion"],
     ["doom", "fm1doom"], ["gamma", "gammawave"], ["reggae", "reggae-os"], ["glitch", "glitchbox"],
     ["coral", "coralflower"], ["spampy", "spampy"], ["jiant", "jiant"], ["quest", "fm1-quest"],
     ["monkey", "purplemonkey"], ["unholy", "unholy-union"], ["sloop3", "sloop3"], ["sloop", "snoop37"],
@@ -3461,6 +3483,23 @@ async function connectDevice() {
   }
 }
 
+function startFlashStallGuard(label) {
+  let lastTick = Date.now();
+  let warned = false;
+  let lastPhase = "init";
+  const timer = setInterval(() => {
+    if (Date.now() - lastTick >= 10000 && !warned) {
+      warned = true;
+      logLine(`⚠ Windows WebMIDI pause (>10s during ${lastPhase}): your SMK-37 is SAFE — do NOT unplug! Keep this tab focused; if it stays paused, close any DAW, click Install again to resume, or try Brave / a direct USB port.`);
+      $status.textContent = `Waiting on Windows WebMIDI (${label}) — unit is safe, do not unplug`;
+    }
+  }, 2000);
+  return {
+    touch(phase) { lastTick = Date.now(); lastPhase = phase; warned = false; },
+    stop() { clearInterval(timer); }
+  };
+}
+
 async function installFirmware(fw) {
   if (busy) return;
   const modelKey = $model.value;
@@ -3471,6 +3510,7 @@ async function installFirmware(fw) {
   $progLog.textContent = "";
   setProgress(`Downloading ${fw.name} ${fw.version} (${MODEL_NAMES[modelKey]})...`, 5);
   logLine(`Fetching ${pkgPath}...`);
+  const stallGuard = startFlashStallGuard(fw.name);
   try {
     const res = await fetch(pkgPath);
     if (!res.ok) throw new Error(`Failed to fetch ${pkgPath} (HTTP ${res.status})`);
@@ -3479,8 +3519,9 @@ async function installFirmware(fw) {
     const img = logicalImage(raw);
     logLine(`Package verified: ${prod} (${(raw.length / 1024).toFixed(1)} KiB)`);
     const access = await getMidi();
-    const updater = new Updater(access, (m) => logLine(m), { refresh: getMidi });
+    const updater = new Updater(access, (m) => { stallGuard.touch("transfer"); logLine(m); }, { refresh: getMidi });
     const onStep = (phase, val) => {
+      stallGuard.touch(phase);
       if (phase === "start") { setProgress(`Starting update on ${val}...`, 12); logLine(`Device ${val} accepted update handshake.`); }
       else if (phase === "verify") { setProgress(`Staging update loader (${val} blocks)...`, Math.min(28, 12 + val)); }
       else if (phase === "loader") { setProgress("Rebooting into SMK-37 update loader...", 32); logLine("Waiting for update loader USB port..."); }
@@ -3500,6 +3541,7 @@ async function installFirmware(fw) {
     logLine(`ERROR (${e.code || "err"}): ${e.message || e}`);
     $dot.className = "dot err";
   } finally {
+    stallGuard.stop();
     busy = false;
     renderFirmwares();
   }
@@ -3528,6 +3570,7 @@ function makeCard(fw) {
     upBadge,
     isCommunity ? `<span class="badge community">🌐 Community</span>` : `<span class="badge rasta">⚡ Rasta Port</span>`,
     `<span class="badge">${fw.category}</span>`,
+    fw.trsMidi ? `<span class="badge hw" title="Hardware 3.5mm TRS MIDI OUT on PC7 (31,250 baud) for MPC & hardware synths">🔌 TRS MIDI OUT</span>` : "",
     fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : "",
     fw.ramOnly ? `<span class="badge ram">RAM-Only</span>` : ""
   ].join("");
@@ -3643,6 +3686,7 @@ function makeCard(fw) {
 
   const links = document.createElement("div");
   links.className = "card-links";
+  if (simUrl) links.innerHTML += `<a href="${simUrl}&remote=1" target="_blank" rel="noopener" title="Play on physical SMK-37 running RemoteFM1 (zero flashing)">📡 Remote Play</a>`;
   if (simUrl) links.innerHTML += `<a href="${simUrl}" target="_blank" rel="noopener">Sim Tab ↗</a>`;
   if (fw.editor) links.innerHTML += `<a href="${fw.editor}" target="_blank" rel="noopener">Web Editor</a>`;
   if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
@@ -4105,13 +4149,15 @@ async function flashRawFwsc(raw, label) {
   renderFirmwares();
   $progLog.textContent = "";
   setProgress(`Preparing ${label}...`, 5);
+  const stallGuard = startFlashStallGuard(label);
   try {
     const prod = productOf(raw);
     const img = logicalImage(raw);
     logLine(`Local package verified: ${prod} (${(raw.length / 1024).toFixed(1)} KiB)`);
     const access = await getMidi();
-    const updater = new Updater(access, (m) => logLine(m), { refresh: getMidi });
+    const updater = new Updater(access, (m) => { stallGuard.touch("transfer"); logLine(m); }, { refresh: getMidi });
     const onStep = (phase, val) => {
+      stallGuard.touch(phase);
       if (phase === "start") { setProgress(`Starting update on ${val}...`, 12); logLine(`Device ${val} accepted update handshake.`); }
       else if (phase === "verify") { setProgress(`Staging update loader (${val} blocks)...`, Math.min(28, 12 + val)); }
       else if (phase === "loader") { setProgress("Rebooting into SMK-37 update loader...", 32); logLine("Waiting for update loader USB port..."); }
@@ -4129,6 +4175,7 @@ async function flashRawFwsc(raw, label) {
     logLine(`ERROR (${e.code || "err"}): ${e.message || e}`);
     $dot.className = "dot err";
   } finally {
+    stallGuard.stop();
     busy = false;
     $chkFlashBtn.disabled = !currentCheckSafe;
     renderFirmwares();

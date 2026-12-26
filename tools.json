@@ -73,11 +73,18 @@
       "name": "Emulators, DAW Plugins & VCV Rack",
       "items": [
         {
+          "name": "📡 Remote Play (No-Flash Hardware Deck via RemoteFM1)",
+          "author": "Quixotic7 / andrewrasta",
+          "url": "https://andrewrasta.github.io/fm1-emu/smk37/?remote=1",
+          "badge": "No-Flash Deck",
+          "desc": "Flash RemoteFM1 0.4.1 once onto your SMK-37, then run any of the 94 Hub firmwares live in WebAssembly while streaming the 240x240 screen, LEDs, keys, buttons & knobs to your real hardware over USB or Bluetooth MIDI."
+        },
+        {
           "name": "SMK-37 Browser Simulator (Self-Hosted)",
           "author": "joakimeriksson / andrewrasta",
           "url": "https://andrewrasta.github.io/fm1-emu/smk37/",
           "badge": "WebAssembly",
-          "desc": "Run all 89 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
+          "desc": "Run all 94 real SMK-37 .fwsc binaries live in your browser with 37 velocity keys, 16 RGB pads, 4 faders, 8 knobs, wheels, and WebMIDI input."
         },
         {
           "name": "fm1-emu (v0.6.1 · AU / VST3 / CLAP)",

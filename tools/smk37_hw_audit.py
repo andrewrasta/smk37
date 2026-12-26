@@ -42,10 +42,49 @@ def fwsc_enc(buf: bytearray, off: int, size: int, key: int = 0xFFFF):
         buf[off + i] ^= key & 0xFF
         key = (((key * 2) ^ (0x1021 if (key & 0x8000) else 0)) & 0xFFFF)
 
-def fwsc_product_of(raw: bytes) -> str:
-    # Matches fm1pkg.js productOf() (BLOCKS=20, BLK=0x30, KEEP=0x2F)
+def fwsc_deinterleave(raw: bytes, blocks: int) -> bytes:
+    out = bytearray(len(raw) - blocks)
+    for i in range(blocks):
+        out[i * 0x2F:(i + 1) * 0x2F] = raw[i * 0x30:i * 0x30 + 0x2F]
+    out[blocks * 0x2F:] = raw[blocks * 0x30:]
+    return bytes(out)
+
+def fwsc_files_ok(img: bytes) -> bool:
+    if len(img) < 0x40:
+        return False
+    h = bytearray(img[:0x40])
+    fwsc_enc(h, 0, 0x40)
+    hcrc, lcrc = struct.unpack_from("<HH", h, 0)
+    count, = struct.unpack_from("<H", h, 8)
+    if crc16_ccitt(bytes(h[2:0x40])) != hcrc:
+        return False
+    if count < 1 or count > 8 or len(img) < 0x40 + 0x50 * count:
+        return False
+    if crc16_ccitt(img[0x40:0x40 + 0x50 * count]) != lcrc:
+        return False
+    for i in range(count):
+        e = bytearray(img[0x40 + i * 0x50:0x90 + i * 0x50])
+        fwsc_enc(e, 0, 0x50)
+        typ, _, dcrc, _, off, size = struct.unpack_from("<HHHHII", e, 0)
+        if off + size > len(img):
+            return False
+        if typ in (0, 100) and crc16_ccitt(img[off:off + size]) != dcrc:
+            return False
+    return True
+
+def fwsc_detect_blocks(raw: bytes) -> int:
+    max_n = min(64, len(raw) // 0x30)
+    for cand in (20, 36):
+        if cand <= max_n and fwsc_files_ok(fwsc_deinterleave(raw, cand)):
+            return cand
+    for n in range(21, max_n + 1):
+        if n != 36 and fwsc_files_ok(fwsc_deinterleave(raw, n)):
+            return n
+    return 0
+
+def fwsc_product_of(raw: bytes, blocks: int = 20) -> str:
     chars = []
-    for i in range(20):
+    for i in range(blocks):
         pos = i * 0x30 + 0x2F
         if pos >= len(raw):
             break
@@ -113,17 +152,15 @@ def check_fwsc(fwsc_path: Path, expected_model: str):
         issues.append(("ERROR", f"{fwsc_path.name}: file too small ({len(raw)} B)"))
         return issues, info
 
-    # 1. Verify UFW header CRC16 (exact fm1pkg.js logic)
-    hdr = bytearray(20 * 0x2F)
-    for i in range(20):
-        hdr[i * 0x2F:(i + 1) * 0x2F] = raw[i * 0x30:i * 0x30 + 0x2F]
-    fwsc_enc(hdr, 0, 0x40)
-    hcrc, = struct.unpack_from("<H", hdr, 0)
-    if crc16_ccitt(bytes(hdr[2:0x40])) != hcrc:
-        issues.append(("ERROR", f"{fwsc_path.name}: invalid FWSC/UFW header CRC"))
+    # 1. Detect interleave block count (20 or 36) and verify UFW header + flash.bin + ota.bin CRC16
+    blocks = fwsc_detect_blocks(raw)
+    if blocks == 0:
+        issues.append(("ERROR", f"{fwsc_path.name}: invalid FWSC/UFW header or payload CRC (checked 20..64 blocks)"))
+        blocks = 20
+    info["blocks"] = blocks
 
     # 2. Verify encoded product string matches expected SMK-37 variant
-    prod = fwsc_product_of(raw)
+    prod = fwsc_product_of(raw, blocks)
     info["product"] = prod
     p_low = prod.lower()
     if expected_model == "pro" and not ("smk" in p_low and "elite" not in p_low):

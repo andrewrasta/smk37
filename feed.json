@@ -5,6 +5,36 @@
       "date": "2026-12-26",
       "tag": "Hub",
       "featured": true,
+      "title": "Community Requests Mega-Drop (94 Firmwares!): Remote Play (No-Flash), Hardware TRS MIDI OUT, LOOM-8 SD, Elements DUO, BIGORNA & Contagion!",
+      "author": "andrewrasta",
+      "url": "https://github.com/andrewrasta/smk37",
+      "fwId": "remotefm1",
+      "highlight": "Built straight from r/MVaveFM1 community requests: 5 brand-new SMK-37 builds (RemoteFM1 0.4.1 + Hub Remote Play No-Flash bridge, LOOM-8 SD 0.44 with m-card microSD support, Elements 1.0.3 with wireless BLE DUO, BIGORNA BUILD 125 Digitone-II style 6-track groovebox, Contagion 1.2 8-voice dual-core Virus wavetable synth), LOOM-8 upgraded v0.25 -> v0.44, Hardware 3.5mm TRS MIDI OUT (PC7 @ 31,250 baud) added to CoralFlower, FM1Chord, OXIDE & new ports, plus 36-block .fwsc Web Flasher fix & Windows Stall Guard!"
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "Feature",
+      "featured": true,
+      "title": "Hardware 3.5mm TRS MIDI OUT (PC7) for MPC Standalone + Remote Play (No-Flash) Bridge",
+      "author": "andrewrasta / Quixotic7",
+      "url": "https://andrewrasta.github.io/fm1-emu/smk37/?remote=1",
+      "fwId": "coralflower",
+      "highlight": "Play CoralFlower 8.1, FM1Chord 1.0, OXIDE 1.4, Elements 1.0.3, LOOM-8 0.44, BIGORNA 125 & Contagion 1.2 directly into Akai MPC or hardware synths over the SMK-37's 3.5mm TRS MIDI OUT jack (no computer needed!). Or flash RemoteFM1 0.4.1 once and hot-swap all 94 Hub firmwares live on your real SMK-37 screen & controls with zero flashing."
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "Firmware",
+      "featured": true,
+      "title": "LOOM-8 0.44 & LOOM-8 SD (m-card), Elements 1.0.3 DUO, BIGORNA 125 & Contagion 1.2 Arrive on SMK-37",
+      "author": "andrewrasta / charlesvestal / benwager / nzimas / Kayman18",
+      "url": "https://github.com/andrewrasta/smk37",
+      "fwId": "loom-card",
+      "highlight": "Full Pro / Elite / MKE-P37 ports: LOOM-8 jumps from v0.25 to v0.44 alongside LOOM-8 SD with native SMK-37 m-card SPI1 microSD support, Elements 1.0.3 brings wireless BLE DUO + 16 RGB pad FX, BIGORNA brings 6-track dual-core FM/DRUM/WAVY/HIVE synthesis, and Contagion brings 1,525 Virus A/B/C wavetable presets with 37-key velocity."
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "Hub",
+      "featured": false,
       "title": "89 Verified Firmwares Wave: FM1-GM, OXIDE, winampFM + 6 Native Picks + DX7 .syx Sender & Gig Pack .zip!",
       "author": "andrewrasta",
       "url": "https://github.com/andrewrasta/smk37",

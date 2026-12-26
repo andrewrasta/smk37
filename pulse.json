@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T16:43:55Z",
+  "generatedAt": "2026-12-26T20:08:43Z",
   "items": [
     {
       "full_name": "aarongrando/jamesos-plaits",
@@ -8,7 +8,55 @@
       "description": "The Plaits sound engines as JamesOS runs them on the FM-1 and the SMK-37 Pro",
       "stargazers_count": 3,
       "language": "C++",
-      "pushed_at": "2026-12-26T16:37:04Z"
+      "pushed_at": "2026-12-26T19:59:29Z"
+    },
+    {
+      "full_name": "matheusvini-art/SMK37-PRO-MVAVE",
+      "html_url": "https://github.com/matheusvini-art/SMK37-PRO-MVAVE",
+      "description": "",
+      "stargazers_count": 0,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-26T20:04:11Z"
+    },
+    {
+      "full_name": "matheusvini-art/SMK37PRO",
+      "html_url": "https://github.com/matheusvini-art/SMK37PRO",
+      "description": "",
+      "stargazers_count": 0,
+      "language": "",
+      "pushed_at": "2026-12-26T18:29:13Z"
+    },
+    {
+      "full_name": "benny-sparra/fm1-dx7-patch-importer",
+      "html_url": "https://github.com/benny-sparra/fm1-dx7-patch-importer",
+      "description": "M-VAVE FM1 editor and librarian",
+      "stargazers_count": 83,
+      "language": "TypeScript",
+      "pushed_at": "2026-12-26T17:27:59Z"
+    },
+    {
+      "full_name": "TexasRADIO/smk37-elite-firmware",
+      "html_url": "https://github.com/TexasRADIO/smk37-elite-firmware",
+      "description": "Telegram 101 by Big Beat Studio: a 101 lead, Dillo acid bass and an 808 on SMK-37 Elite, Pro and MKE-P37.",
+      "stargazers_count": 2,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-26T17:16:47Z"
+    },
+    {
+      "full_name": "andrewrasta/smk37",
+      "html_url": "https://github.com/andrewrasta/smk37",
+      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
+      "stargazers_count": 3,
+      "language": "HTML",
+      "pushed_at": "2026-12-26T16:45:20Z"
+    },
+    {
+      "full_name": "ledixplugins/aura-smk37",
+      "html_url": "https://github.com/ledixplugins/aura-smk37",
+      "description": "",
+      "stargazers_count": 1,
+      "language": "C",
+      "pushed_at": "2026-12-26T16:37:29Z"
     },
     {
       "full_name": "marius-tarceatu/loupe",
@@ -19,60 +67,12 @@
       "pushed_at": "2026-12-26T15:26:46Z"
     },
     {
-      "full_name": "andrewrasta/smk37",
-      "html_url": "https://github.com/andrewrasta/smk37",
-      "description": "SMK-37 Firmware Hub: one-click WebMIDI installer for 18 M-Vave FM-1 custom firmwares ported to M-Vave SMK-37 Pro, Elite & MKE-P37",
-      "stargazers_count": 2,
-      "language": "HTML",
-      "pushed_at": "2026-12-26T14:30:58Z"
-    },
-    {
       "full_name": "leonardoMirabal/frodhes",
       "html_url": "https://github.com/leonardoMirabal/frodhes",
       "description": "Physically modelled electric piano, vibraphone and marimba for the M-VAVE FM-1, SMK-37 and MKE-P37 keyboards, plus Ableton Move, and a CLAP/VST3/AU plugin for macOS, Windows and Linux. No samples. Eff",
       "stargazers_count": 22,
       "language": "C",
       "pushed_at": "2026-12-26T12:29:15Z"
-    },
-    {
-      "full_name": "TexasRADIO/smk37-elite-firmware",
-      "html_url": "https://github.com/TexasRADIO/smk37-elite-firmware",
-      "description": "Telegram 101 by Big Beat Studio: a 101 lead, Dillo acid bass and an 808 on SMK-37 Elite, Pro and MKE-P37.",
-      "stargazers_count": 2,
-      "language": "JavaScript",
-      "pushed_at": "2026-12-26T16:34:10Z"
-    },
-    {
-      "full_name": "joakimeriksson/fm1-dock",
-      "html_url": "https://github.com/joakimeriksson/fm1-dock",
-      "description": "One FM-1 firmware, installed once: synths as modules in flash slots, deployed over MIDI (based on Dinghy, GPL-3.0)",
-      "stargazers_count": 94,
-      "language": "C",
-      "pushed_at": "2026-12-26T11:40:21Z"
-    },
-    {
-      "full_name": "benny-sparra/fm1-dx7-patch-importer",
-      "html_url": "https://github.com/benny-sparra/fm1-dx7-patch-importer",
-      "description": "M-VAVE FM1 editor and librarian",
-      "stargazers_count": 83,
-      "language": "TypeScript",
-      "pushed_at": "2026-12-26T09:31:34Z"
-    },
-    {
-      "full_name": "JFUnna-Ruan/sloop3-smk37",
-      "html_url": "https://github.com/JFUnna-Ruan/sloop3-smk37",
-      "description": "Sloop 3 port to SMK-37",
-      "stargazers_count": 1,
-      "language": "HTML",
-      "pushed_at": "2026-12-26T08:45:51Z"
-    },
-    {
-      "full_name": "andrewrasta/fm1-monk",
-      "html_url": "https://github.com/andrewrasta/fm1-monk",
-      "description": "M-Vave SMK-37 (Pro, Elite, MKE-P37) port of MONK-1 — Twelve Gregorian vocal formant singers inspired by MonkSynth by @charlesvestal (16★) — expressive cathedral choir harmonies, vowel morphing, sacred",
-      "stargazers_count": 0,
-      "language": "C",
-      "pushed_at": "2026-12-26T00:15:23Z"
     }
   ]
 }

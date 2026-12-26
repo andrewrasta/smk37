@@ -1,9 +1,59 @@
 {
   "updated": "2026-12-26",
-  "generatedAt": "2026-12-26T16:43:55Z",
-  "checkedRepos": 81,
+  "generatedAt": "2026-12-26T20:08:43Z",
+  "checkedRepos": 85,
   "updatesAvailable": 1,
   "firmwares": {
+    "remotefm1": {
+      "repo": "Quixotic7/RemoteFM1",
+      "stars": 82,
+      "pushedAt": "2026-12-12",
+      "currentVersion": "0.4.1",
+      "latestTag": "v0.4.1",
+      "latestDate": "2026-12-05",
+      "latestUrl": "https://github.com/Quixotic7/RemoteFM1/releases/tag/v0.4.1",
+      "hasUpdate": false
+    },
+    "loom-card": {
+      "repo": "charlesvestal/fm1-loom",
+      "stars": 189,
+      "pushedAt": "2026-12-26",
+      "currentVersion": "0.44",
+      "latestTag": "v0.44",
+      "latestDate": "2026-12-26",
+      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.44",
+      "hasUpdate": false
+    },
+    "elements": {
+      "repo": "benwager/fm1-elements",
+      "stars": 4,
+      "pushedAt": "2026-12-25",
+      "currentVersion": "1.0.3",
+      "latestTag": "v1.0.3",
+      "latestDate": "2026-12-25",
+      "latestUrl": "https://github.com/benwager/fm1-elements/releases/tag/v1.0.3",
+      "hasUpdate": false
+    },
+    "bigorna": {
+      "repo": "nzimas/bigorna",
+      "stars": 21,
+      "pushedAt": "2026-12-17",
+      "currentVersion": "BUILD 125",
+      "latestTag": "",
+      "latestDate": "",
+      "latestUrl": "https://github.com/nzimas/bigorna",
+      "hasUpdate": false
+    },
+    "contagion": {
+      "repo": "Kayman18/Contagion",
+      "stars": 1,
+      "pushedAt": "2026-12-06",
+      "currentVersion": "1.2",
+      "latestTag": "v1.2.0",
+      "latestDate": "2026-11-28",
+      "latestUrl": "https://github.com/Kayman18/Contagion/releases/tag/v1.2.0",
+      "hasUpdate": false
+    },
     "winampfm": {
       "repo": "hericdk/winampFM",
       "stars": 12,
@@ -68,11 +118,11 @@
       "repo": "charlesvestal/fm1-loom",
       "stars": 189,
       "pushedAt": "2026-12-26",
-      "currentVersion": "0.25",
+      "currentVersion": "0.44",
       "latestTag": "v0.44",
       "latestDate": "2026-12-26",
       "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.44",
-      "hasUpdate": true
+      "hasUpdate": false
     },
     "grimm": {
       "repo": "GRiMMBIENT/grimm",
@@ -336,7 +386,7 @@
     },
     "coralflower": {
       "repo": "FicusFicusov/CoralFlower",
-      "stars": 48,
+      "stars": 49,
       "pushedAt": "2026-12-21",
       "currentVersion": "8.1",
       "latestTag": "v8.1",
@@ -557,7 +607,7 @@
     "jamesos": {
       "repo": "aarongrando/JamesOS",
       "stars": 23,
-      "pushedAt": "2026-12-24",
+      "pushedAt": "2026-12-26",
       "currentVersion": "1.0.1",
       "latestTag": "v1.0.1",
       "latestDate": "2026-12-08",
@@ -889,10 +939,10 @@
       "stars": 2,
       "pushedAt": "2026-12-26",
       "currentVersion": "872",
-      "latestTag": "build-872",
+      "latestTag": "build-874",
       "latestDate": "2026-12-26",
-      "latestUrl": "https://github.com/TexasRADIO/smk37-elite-firmware/releases/tag/build-872",
-      "hasUpdate": false
+      "latestUrl": "https://github.com/TexasRADIO/smk37-elite-firmware/releases/tag/build-874",
+      "hasUpdate": true
     }
   }
 }

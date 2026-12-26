@@ -76,36 +76,32 @@ class Entry {                                   // JLFS head, 32 bytes
 export class Package {
   constructor(bytes) {
     this.raw = new Uint8Array(bytes);
+    this.blocks = blockCount(this.raw);
+    this.logical = deinterleave(this.raw, this.blocks);
     this.parseUfw();
-    this.flash = this.raw.slice(this.flashFileOff, this.flashFileOff + this.flashSize);
+    this.flash = this.logical.slice(this.flashOff, this.flashOff + this.flashSize);
     this.parseFlash();
   }
 
   get product() { return productOf(this.raw); }
 
   setProduct(name) {
-    if (name.length > BLOCKS) throw new Error("product name too long");
-    for (let i = 0; i < BLOCKS; i++) {
+    if (name.length > this.blocks) throw new Error("product name too long");
+    for (let i = 0; i < this.blocks; i++) {
       const m = i < name.length ? (name.charCodeAt(i) + i + 1) & 0xFF : 0x7D;
       if (i < name.length && m === 0x7D) throw new Error("product name encodes to the unused marker");
       this.raw[i * BLK + KEEP] = m;
     }
   }
 
-  headerBytes() {
-    const h = new Uint8Array(BLOCKS * KEEP);
-    for (let i = 0; i < BLOCKS; i++) h.set(this.raw.subarray(i * BLK, i * BLK + KEEP), i * KEEP);
-    return h;
-  }
-
-  hdrFileOff(i) { return Math.floor(i / KEEP) * BLK + (i % KEEP); }
+  hdrFileOff(i) { return i < this.blocks * KEEP ? Math.floor(i / KEEP) * BLK + (i % KEEP) : i + this.blocks; }
 
   parseUfw() {
-    const h = this.headerBytes();
+    const h = this.logical.slice(0, Math.min(this.logical.length, 0x400));
     enc(h, 0, 0x40);
     const hcrc = u16(h, 0), lcrc = u16(h, 2), nent = u16(h, 8);
     if (crc16(h.subarray(2, 0x40)) !== hcrc) throw new Error("not an FM-1 .fwsc (UFW header CRC mismatch)");
-    this.skew = BLOCKS * BLK - h.length;
+    this.skew = this.blocks;
     this.ufw = h;
     this.nent = nent;
     const hsize = 0x40 + nent * 0x50;
@@ -121,9 +117,10 @@ export class Package {
     const fl = this.entries.find((e) => e.type === 0);
     if (!fl) throw new Error("no flash.bin in the package");
     this.flashEntry = fl;
-    this.flashFileOff = fl.dataOff + this.skew;
+    this.flashOff = fl.dataOff;
+    this.flashFileOff = this.hdrFileOff(fl.dataOff);
     this.flashSize = fl.size;
-    if (crc16(this.raw.subarray(this.flashFileOff, this.flashFileOff + fl.size)) !== fl.dcrc) throw new Error("flash.bin CRC mismatch");
+    if (crc16(this.logical.subarray(this.flashOff, this.flashOff + fl.size)) !== fl.dcrc) throw new Error("flash.bin CRC mismatch");
   }
 
   parseFlash() {
@@ -192,8 +189,8 @@ export class Package {
   }
 
   serialize() {
-    const out = this.raw.slice();
-    out.set(this.flash, this.flashFileOff);
+    const logical = this.logical.slice();
+    logical.set(this.flash, this.flashOff);
     const fl = this.flashEntry, e = fl.plain.slice();
     w16(e, 4, crc16(this.flash));
     enc(e, 0, 0x50);
@@ -203,26 +200,41 @@ export class Package {
     w16(h, 2, crc16(h.subarray(0x40, hsize)));
     w16(h, 0, crc16(h.subarray(2, 0x40)));
     enc(h, 0, 0x40);
-    for (let i = 0; i < hsize; i++) out[this.hdrFileOff(i)] = h[i];
+    logical.set(h.subarray(0, hsize), 0);
+    const out = this.raw.slice();
+    for (let i = 0; i < this.blocks; i++) out.set(logical.subarray(i * KEEP, (i + 1) * KEEP), i * BLK);
+    out.set(logical.subarray(this.blocks * KEEP), this.blocks * BLK);
     return out;
   }
 }
 
-// the package identity ("FM-1_904", "SMK-37 Pro_016"): one marker byte after each of the first 20 blocks
+// the package identity ("FM-1_904", "SMK-37 Pro_016", "SMK-37 Elite_72000401"):
+// one marker byte after each of the first `blocks` (20 or 36) 0x2F-byte blocks
 export function productOf(fwsc) {
   if (fwsc.length < BLOCKS * BLK) throw new Error("not an FM-1 package (too short)");
+  const n = blockCount(fwsc);
   let s = "";
-  for (let i = 0; i < BLOCKS; i++) {
+  for (let i = 0; i < n; i++) {
     const m = fwsc[i * BLK + KEEP];
-    if (m !== 0x7D) s += String.fromCharCode((m - i - 1) & 0xFF);
+    if (m === 0x7D) break;
+    s += String.fromCharCode((m - i - 1) & 0xFF);
   }
   return s;
 }
 
-// interleave blocks: 20, then more while the marker is the unused 0x7D (the stock SMK-37 Pro v016 has 36)
+// interleave blocks: 20 (standard), 36 (stock SMK-37 v016 & >20-char Elite identities), or any verified count in 20..64.
+// Verified against the UFW header + flash.bin/ota.bin CRCs so a 21+ char identity (no 0x7D at block 20) still detects 36 cleanly.
 export function blockCount(fwsc) {
+  const maxN = Math.min(MAX_BLOCKS, Math.floor(fwsc.length / BLK));
+  if (maxN < BLOCKS) return BLOCKS;
+  for (const cand of [BLOCKS, 36]) {
+    if (cand <= maxN && filesOk(deinterleave(fwsc, cand))) return cand;
+  }
+  for (let n = BLOCKS + 1; n <= maxN; n++) {
+    if (n !== 36 && filesOk(deinterleave(fwsc, n))) return n;
+  }
   let n = BLOCKS;
-  while (n < MAX_BLOCKS && (n + 1) * BLK <= fwsc.length && fwsc[n * BLK + KEEP] === 0x7D) n++;
+  while (n < maxN && fwsc[n * BLK + KEEP] === 0x7D) n++;
   return n;
 }
 
@@ -242,6 +254,8 @@ function filesOk(img) {
   if (crc16(h.subarray(2, 0x40)) !== rd(h, 0, 2)) return false;
   const count = rd(h, 8, 2);
   if (count < 1 || count > 8 || img.length < 0x40 + 0x50 * count) return false;
+  const lcrc = rd(h, 2, 2);
+  if (crc16(img.subarray(0x40, 0x40 + 0x50 * count)) !== lcrc) return false;
   for (let i = 0; i < count; i++) {
     const e = Uint8Array.from(img.subarray(0x40 + i * 0x50, 0x90 + i * 0x50));
     enc(e, 0, 0x50);
@@ -252,15 +266,9 @@ function filesOk(img) {
   return true;
 }
 
-// the image the device addresses during an update: the .fwsc without the marker bytes (20 blocks, or the
-// detected count when the files' CRCs agree: a 20-block package can have 0x7D after block 20 by chance)
+// the image the device addresses during an update: the .fwsc without its marker bytes
 export function logicalImage(fwsc) {
-  const n = blockCount(fwsc);
-  if (n !== BLOCKS) {
-    const img = deinterleave(fwsc, n);
-    if (filesOk(img) || !filesOk(deinterleave(fwsc, BLOCKS))) return img;
-  }
-  return deinterleave(fwsc, BLOCKS);
+  return deinterleave(fwsc, blockCount(fwsc));
 }
 
 export async function sha256hex(bytes) {
