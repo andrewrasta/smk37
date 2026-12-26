@@ -725,6 +725,225 @@
   .badge.tag-hw { color: #fb923c; border-color: rgba(251,146,60,0.4); background: rgba(251,146,60,0.1); }
   .badge.tag-boot { color: #4ade80; border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.1); }
   .badge.tag-tool { color: #f472b6; border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.1); }
+  .badge.new-drop {
+    color: #0b1015;
+    border-color: transparent;
+    background: linear-gradient(135deg, #42f5f5, #ec4899);
+    font-weight: 800;
+    box-shadow: 0 0 12px rgba(66, 245, 245, 0.35);
+  }
+  .badge.upd-drop {
+    color: #0b1015;
+    border-color: transparent;
+    background: linear-gradient(135deg, #fbbf24, #4ade80);
+    font-weight: 800;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  }
+  .chip.fresh-chip.on { background: linear-gradient(135deg, #42f5f5, #ec4899); color: #0b1015; border-color: transparent; }
+
+  /* Card Header Icon Buttons (Compare + Favorite) */
+  button.cmp-btn {
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    color: var(--muted);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform .12s ease, border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  button.cmp-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: scale(1.1); }
+  button.cmp-btn.on {
+    color: #0b1015;
+    border-color: var(--cyan);
+    background: var(--cyan);
+    box-shadow: 0 0 10px rgba(66, 245, 245, 0.45);
+  }
+
+  /* Inline Audio Preview Button + Animated Mini EQ */
+  button.btn.audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border-color: rgba(66, 245, 245, 0.38);
+    color: var(--cyan);
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  button.btn.audio-btn::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 3px;
+    width: var(--prog, 0%);
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    transition: width 0.12s linear;
+  }
+  button.btn.audio-btn.playing {
+    background: rgba(66, 245, 245, 0.14);
+    border-color: var(--cyan);
+    color: var(--fg);
+    box-shadow: 0 0 14px rgba(66, 245, 245, 0.25);
+  }
+  .eq-mini {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    width: 11px;
+  }
+  .eq-mini i {
+    display: block;
+    width: 2.5px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--cyan);
+    transform-origin: bottom;
+    animation: smkEqBounce 0.52s ease-in-out infinite alternate;
+  }
+  .eq-mini i:nth-child(2) { background: var(--purple); animation-duration: 0.42s; animation-delay: 0.14s; }
+  .eq-mini i:nth-child(3) { background: var(--pink); animation-duration: 0.58s; animation-delay: 0.26s; }
+
+  button.btn.sim-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+  }
+  button.btn.sim-btn:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 6px 18px rgba(236, 72, 153, 0.45); }
+
+  /* Embedded Live Simulator Modal */
+  dialog.sim-dlg {
+    width: min(1080px, calc(100vw - 28px));
+    height: min(780px, calc(100vh - 36px));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border-radius: 16px;
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    background: #0d0b12;
+    color: var(--fg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.82), 0 0 40px rgba(168, 85, 247, 0.22);
+    overflow: hidden;
+  }
+  dialog.sim-dlg[open] { display: flex; flex-direction: column; }
+  dialog.sim-dlg::backdrop { background: rgba(6, 5, 10, 0.82); backdrop-filter: blur(6px); }
+  .sim-dlg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .sim-dlg-title {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    font-weight: 750; font-size: 14.5px;
+  }
+  .sim-dlg-title span.st-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sim-dlg-acts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  iframe.sim-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #0a090e;
+  }
+
+  /* Side-by-Side Compare Floating Tray & Modal */
+  .cmp-tray {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%) translateY(120%);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 28px);
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--conn-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--cyan);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(66, 245, 245, 0.18);
+    transition: transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cmp-tray.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+  .cmp-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .cmp-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px 4px 5px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 650; color: var(--fg);
+  }
+  .cmp-pill img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; image-rendering: pixelated; }
+  .cmp-pill button {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 13px; padding: 0 2px; line-height: 1;
+  }
+  .cmp-pill button:hover { color: var(--err); }
+
+  dialog.cmp-dlg {
+    width: min(1060px, calc(100vw - 28px));
+    max-height: calc(100vh - 36px);
+    max-width: none;
+    padding: 0;
+    border-radius: 16px;
+    border: 1px solid var(--cyan);
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+  }
+  dialog.cmp-dlg[open] { display: flex; flex-direction: column; }
+  dialog.cmp-dlg::backdrop { background: rgba(6, 5, 10, 0.82); backdrop-filter: blur(6px); }
+  .cmp-body { padding: 18px; overflow-y: auto; }
+  .cmp-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+  }
+  .cmp-col {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent, var(--cyan));
+    border-radius: 13px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cmp-col-img {
+    display: flex; justify-content: center; padding: 12px;
+    border-radius: 10px; background: #0c0a10; border: 1px solid var(--line);
+  }
+  .cmp-col-img img { width: 156px; height: 156px; object-fit: contain; image-rendering: pixelated; border-radius: 8px; }
+  .cmp-models { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cmp-m {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); opacity: 0.55;
+  }
+  .cmp-m.yes { color: var(--ok); border-color: rgba(74,222,128,0.45); background: rgba(74,222,128,0.1); opacity: 1; }
+  .cmp-ctrl {
+    margin: 0; padding: 9px 11px; list-style: none; border-radius: 9px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); display: grid; gap: 4px;
+  }
+  .cmp-ctrl b { color: var(--fg); }
 
   .card p.desc { margin: 0; font-size: 13.5px; color: var(--fg-soft); }
   .card-note {
@@ -1279,6 +1498,7 @@
         <input id="fwSearch" class="search-box" type="search" placeholder="Search firmwares..." aria-label="Search firmwares">
         <select id="fwSort" class="sort-pick" aria-label="Sort firmwares">
           <option value="default">Sort: Featured</option>
+          <option value="fresh">Sort: New &amp; Updated first</option>
           <option value="fav">Sort: Favorites first</option>
           <option value="hw">Sort: HW Tested first</option>
           <option value="az">Sort: A → Z</option>
@@ -1572,6 +1792,39 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
   </div>
 </dialog>
 
+<dialog id="simDlg" class="sim-dlg" aria-label="Embedded SMK-37 Live Simulator">
+  <div class="sim-dlg-head">
+    <div class="sim-dlg-title">
+      <span class="badge live">LIVE WASM</span>
+      <span id="simDlgName" class="st-name">SMK-37 Simulator</span>
+    </div>
+    <div class="sim-dlg-acts">
+      <a id="simDlgPop" class="pill-link" href="#" target="_blank" rel="noopener">↗ Open Full Tab</a>
+      <button id="simDlgClose" class="btn" type="button" style="padding:6px 12px">✕ Close</button>
+    </div>
+  </div>
+  <iframe id="simFrame" class="sim-frame" title="SMK-37 Live WebAssembly Simulator" allow="autoplay; midi"></iframe>
+</dialog>
+
+<div id="cmpTray" class="cmp-tray" aria-live="polite">
+  <div id="cmpPills" class="cmp-pills"></div>
+  <button id="cmpOpenBtn" class="btn primary" type="button" style="padding:7px 14px;font-size:12.5px">⚖ Compare</button>
+  <button id="cmpClearBtn" class="btn" type="button" style="padding:7px 11px;font-size:12.5px">Clear</button>
+</div>
+
+<dialog id="cmpDlg" class="cmp-dlg" aria-label="Side-by-Side Firmware Comparison">
+  <div class="sim-dlg-head">
+    <div class="sim-dlg-title">
+      <span>⚖ Side-by-Side Firmware Comparison</span>
+    </div>
+    <div class="sim-dlg-acts">
+      <button id="cmpDlgClear" class="btn" type="button" style="padding:6px 12px">Clear All</button>
+      <button id="cmpDlgClose" class="btn primary" type="button" style="padding:6px 12px">✕ Close</button>
+    </div>
+  </div>
+  <div id="cmpBody" class="cmp-body"></div>
+</dialog>
+
 <script type="module">
 import { logicalImage, productOf } from "./js/fm1pkg.js";
 import { Updater } from "./js/fm1ota.js";
@@ -1626,20 +1879,228 @@ let activeOrigin = "all";
 let activeCat = "all";
 let activeVibe = "";
 const VIBES = [
-  ["piano", "🎹 Piano & Keys", ["erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106"]],
-  ["techno", "🎛 Techno & Acid", ["zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang"]],
-  ["retro", "🕹 Chiptune & Retro", ["zp12", "fumi1", "estampie", "fm1-quest", "sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
-  ["ambient", "🌫 Ambient & Drone", ["unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
-  ["chords", "🎼 Instant Chords", ["ctl1", "choralroot", "fomni37", "fm1chord", "polly", "min1", "bop1", "melodee"]],
-  ["groove", "🥁 Grooveboxes", ["argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
-  ["voice", "🎙 Vocals & Speech", ["speak37", "klingklang", "pigeon", "jamesos"]]
+  ["piano", "🎹 Piano & Keys", ["erik37", "frodhes", "fumi1", "fmel1", "obervave", "fmini-1", "shineon", "jangada", "cs1", "h1", "fm106", "stage37", "aura"]],
+  ["techno", "🎛 Techno & Acid", ["zp12", "fm1-move", "argo", "mc-1", "x0x37", "dub-1", "purplemonkey", "skiff", "tribe", "x0x-rmx", "clipper", "noizdemons", "analogbeast", "klingklang", "glitchbox", "gammawave"]],
+  ["retro", "🕹 Chiptune & Retro", ["fm1doom", "bytemania", "zp12", "fumi1", "estampie", "fm1-quest", "sid1", "opn1", "lcd4", "fm106", "klingklang", "fm1dock-digital"]],
+  ["ambient", "🌫 Ambient & Drone", ["monk1", "gammawave", "aura", "unholy-union", "estampie", "coralflower", "amb-1", "zen-1", "grimm", "makkuro37", "vector37", "aisling", "min1", "hyp1"]],
+  ["chords", "🎼 Instant Chords", ["stage37", "reggae-os", "ctl1", "choralroot", "fomni37", "fm1chord", "polly", "min1", "bop1", "melodee"]],
+  ["groove", "🥁 Grooveboxes", ["sloop3", "smk37-mpc", "gammawave", "glitchbox", "reggae-os", "argo", "fm1-move", "zp12", "estampie", "fumi1", "mc-1", "fm1-quest", "purplemonkey", "orbit", "dub-1", "x0x37", "loom", "jamesos", "snoop37", "sloopdx", "jiant", "jiant-v10", "spampy", "gnomad", "golana", "ghoulbox", "esper", "melodee"]],
+  ["voice", "🎙 Vocals & Speech", ["monk1", "speak37", "klingklang", "pigeon", "jamesos"]]
 ];
 let searchQuery = "";
 let sortBy = "default";
 let viewMode = "grid";
 let favorites = new Set();
+let compareIds = [];
 let activeFeedTag = "all";
 let pendingRamFw = null;
+
+// --- Global Audio Preview Player (single active MP3 preview) ---
+const previewAudio = new Audio();
+previewAudio.preload = "none";
+let playingAudioId = null;
+
+function syncAudioButtons() {
+  const pct = (previewAudio.duration && isFinite(previewAudio.duration))
+    ? Math.min(100, (previewAudio.currentTime / previewAudio.duration) * 100)
+    : 0;
+  document.querySelectorAll("button.audio-btn[data-audio-id]").forEach((btn) => {
+    const on = btn.dataset.audioId === playingAudioId && !previewAudio.paused;
+    btn.classList.toggle("playing", on);
+    btn.style.setProperty("--prog", on ? `${pct.toFixed(1)}%` : "0%");
+    btn.innerHTML = on
+      ? `<span class="eq-mini"><i></i><i></i><i></i></span> Stop`
+      : `🔊 Listen`;
+  });
+}
+function stopAudioPreview() {
+  previewAudio.pause();
+  previewAudio.currentTime = 0;
+  playingAudioId = null;
+  syncAudioButtons();
+}
+function toggleAudioPreview(fw) {
+  if (!fw || !fw.audio) return;
+  if (playingAudioId === fw.id && !previewAudio.paused) {
+    stopAudioPreview();
+    return;
+  }
+  playingAudioId = fw.id;
+  previewAudio.src = fw.audio;
+  previewAudio.currentTime = 0;
+  previewAudio.play().then(syncAudioButtons).catch(() => {
+    playingAudioId = null;
+    syncAudioButtons();
+  });
+  syncAudioButtons();
+}
+previewAudio.addEventListener("timeupdate", syncAudioButtons);
+previewAudio.addEventListener("ended", () => { playingAudioId = null; syncAudioButtons(); });
+previewAudio.addEventListener("pause", syncAudioButtons);
+
+// --- Embedded Live Simulator Modal ---
+const $simDlg = document.getElementById("simDlg");
+const $simDlgName = document.getElementById("simDlgName");
+const $simDlgPop = document.getElementById("simDlgPop");
+const $simDlgClose = document.getElementById("simDlgClose");
+const $simFrame = document.getElementById("simFrame");
+
+function getSimUrl(fw) {
+  const simPkg = (fw.packages && (fw.packages.pro || fw.packages.elite || fw.packages.mke)) || "";
+  if (!simPkg) return "";
+  const proUrl = new URL(simPkg, location.href).href;
+  return `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
+}
+function openSimModal(fw) {
+  const url = getSimUrl(fw);
+  if (!url) return;
+  stopAudioPreview();
+  $simDlgName.textContent = `${fw.name} ${fw.version} — SMK-37 Simulator`;
+  $simDlgPop.href = url;
+  $simFrame.src = url;
+  $simDlg.showModal();
+}
+function closeSimModal() {
+  $simFrame.src = "about:blank";
+  if ($simDlg.open) $simDlg.close();
+}
+$simDlgClose.addEventListener("click", closeSimModal);
+$simDlg.addEventListener("close", () => { $simFrame.src = "about:blank"; });
+$simDlg.addEventListener("click", (e) => { if (e.target === $simDlg) closeSimModal(); });
+
+// --- Side-by-Side Compare Tray & Modal ---
+const $cmpTray = document.getElementById("cmpTray");
+const $cmpPills = document.getElementById("cmpPills");
+const $cmpOpenBtn = document.getElementById("cmpOpenBtn");
+const $cmpClearBtn = document.getElementById("cmpClearBtn");
+const $cmpDlg = document.getElementById("cmpDlg");
+const $cmpBody = document.getElementById("cmpBody");
+const $cmpDlgClose = document.getElementById("cmpDlgClose");
+const $cmpDlgClear = document.getElementById("cmpDlgClear");
+
+function toggleCompare(id) {
+  const idx = compareIds.indexOf(id);
+  if (idx >= 0) {
+    compareIds.splice(idx, 1);
+  } else {
+    if (compareIds.length >= 3) compareIds.shift();
+    compareIds.push(id);
+  }
+  renderCompareTray();
+  document.querySelectorAll("button.cmp-btn[data-cmp-id]").forEach((b) => {
+    const on = compareIds.includes(b.dataset.cmpId);
+    b.classList.toggle("on", on);
+    b.title = on ? "Remove from comparison" : "Add to side-by-side compare (up to 3)";
+  });
+  if ($cmpDlg.open) renderCompareModal();
+}
+function clearCompare() {
+  compareIds = [];
+  renderCompareTray();
+  document.querySelectorAll("button.cmp-btn.on").forEach((b) => b.classList.remove("on"));
+  if ($cmpDlg.open) $cmpDlg.close();
+}
+function renderCompareTray() {
+  if (!catalog || compareIds.length === 0) {
+    $cmpTray.classList.remove("show");
+    return;
+  }
+  $cmpPills.innerHTML = "";
+  compareIds.forEach((id) => {
+    const fw = catalog.firmwares.find((f) => f.id === id);
+    if (!fw) return;
+    const pill = document.createElement("span");
+    pill.className = "cmp-pill";
+    pill.innerHTML = `${fw.image ? `<img src="${fw.image}" alt="">` : ""}<span>${fw.name}</span><button type="button" title="Remove">✕</button>`;
+    pill.querySelector("button").addEventListener("click", () => toggleCompare(id));
+    $cmpPills.appendChild(pill);
+  });
+  $cmpOpenBtn.disabled = compareIds.length < 2;
+  $cmpOpenBtn.textContent = compareIds.length < 2
+    ? `Pick 1 more (${compareIds.length}/3)`
+    : `⚖ Compare (${compareIds.length}/3) →`;
+  $cmpTray.classList.add("show");
+}
+function renderCompareModal() {
+  if (!catalog || compareIds.length === 0) { $cmpDlg.close(); return; }
+  const items = compareIds.map((id) => catalog.firmwares.find((f) => f.id === id)).filter(Boolean);
+  $cmpBody.innerHTML = `<div class="cmp-cols"></div>`;
+  const cols = $cmpBody.querySelector(".cmp-cols");
+  items.forEach((fw) => {
+    const col = document.createElement("div");
+    col.className = "cmp-col";
+    col.style.setProperty("--accent", fw.accent || "#42f5f5");
+    const isCommunity = fw.origin === "community";
+    const dropBadge = fw.badge === "new"
+      ? `<span class="badge new-drop">✨ NEW</span>`
+      : fw.badge === "updated"
+      ? `<span class="badge upd-drop">↑ UPDATED</span>` : "";
+    const modelsHtml = ["pro", "elite", "mke"].map((k) => {
+      const ok = !!(fw.packages && fw.packages[k]);
+      return `<span class="cmp-m${ok ? " yes" : ""}">${ok ? "✓" : "–"} ${MODEL_NAMES[k]}</span>`;
+    }).join("");
+    const ctrlHtml = fw.controls ? `
+      <ul class="cmp-ctrl">
+        <li><b>Keys:</b> ${fw.controls.keys}</li>
+        <li><b>Pads:</b> ${fw.controls.pads}</li>
+        <li><b>Faders:</b> ${fw.controls.faders}</li>
+        <li><b>Wheels:</b> ${fw.controls.wheels}</li>
+      </ul>` : "";
+    col.innerHTML = `
+      <div class="cmp-col-img">${fw.image ? `<img src="${fw.image}" alt="${fw.name}">` : ""}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+        <strong style="font-size:17px">${fw.name} <span class="badge">${fw.version}</span></strong>
+        <button type="button" class="pill-link cmp-rm" style="padding:3px 8px;font-size:11px">Remove</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${dropBadge}
+        ${isCommunity ? `<span class="badge community">🌐 Community</span>` : `<span class="badge rasta">⚡ Rasta Port</span>`}
+        <span class="badge">${fw.category}</span>
+        ${fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : ""}
+        ${fw.ramOnly ? `<span class="badge ram">RAM-Only</span>` : ""}
+      </div>
+      <div class="cmp-models">${modelsHtml}</div>
+      <p style="margin:0;font-size:13px;color:var(--fg-soft)">${fw.summary}</p>
+      ${ctrlHtml}
+      <div class="card-actions" style="margin-top:auto"></div>
+    `;
+    col.querySelector(".cmp-rm").addEventListener("click", () => toggleCompare(fw.id));
+    const acts = col.querySelector(".card-actions");
+    const curModel = $model.value;
+    if (fw.packages && fw.packages[curModel]) {
+      const ib = document.createElement("button");
+      ib.className = "btn primary";
+      ib.type = "button";
+      ib.textContent = `Install (${MODEL_NAMES[curModel]})`;
+      ib.onclick = () => { $cmpDlg.close(); fw.ramOnly ? openRamWarn(fw, true) : installFirmware(fw); };
+      acts.appendChild(ib);
+    }
+    if (fw.audio) {
+      const ab = document.createElement("button");
+      ab.className = "btn audio-btn";
+      ab.type = "button";
+      ab.dataset.audioId = fw.id;
+      ab.textContent = "🔊 Listen";
+      ab.onclick = () => toggleAudioPreview(fw);
+      acts.appendChild(ab);
+    }
+    if (getSimUrl(fw)) {
+      const sb = document.createElement("button");
+      sb.className = "btn sim-btn";
+      sb.type = "button";
+      sb.textContent = "🎮 Play Here";
+      sb.onclick = () => { $cmpDlg.close(); openSimModal(fw); };
+      acts.appendChild(sb);
+    }
+    cols.appendChild(col);
+  });
+  syncAudioButtons();
+}
+$cmpOpenBtn.addEventListener("click", () => { if (compareIds.length >= 2) { renderCompareModal(); $cmpDlg.showModal(); } });
+$cmpClearBtn.addEventListener("click", clearCompare);
+$cmpDlgClear.addEventListener("click", clearCompare);
+$cmpDlgClose.addEventListener("click", () => $cmpDlg.close());
+$cmpDlg.addEventListener("click", (e) => { if (e.target === $cmpDlg) $cmpDlg.close(); });
 
 // --- Persist Favorites, View Mode & Theme ---
 try {
@@ -2075,7 +2536,12 @@ function makeCard(fw) {
   el.className = "card";
   el.style.setProperty("--accent", fw.accent || "#42f5f5");
   const isCommunity = fw.origin === "community";
+  const dropBadge = fw.badge === "new"
+    ? `<span class="badge new-drop">✨ NEW</span>`
+    : fw.badge === "updated"
+    ? `<span class="badge upd-drop">↑ UPDATED</span>` : "";
   const badges = [
+    dropBadge,
     isCommunity ? `<span class="badge community">🌐 Community</span>` : `<span class="badge rasta">⚡ Rasta Port</span>`,
     `<span class="badge">${fw.category}</span>`,
     fw.testedOnHardware ? `<span class="badge hw">HW Tested</span>` : "",
@@ -2099,6 +2565,7 @@ function makeCard(fw) {
     : "";
 
   const isFav = favorites.has(fw.id);
+  const isCmp = compareIds.includes(fw.id);
   el.innerHTML = `
     ${screenHtml}
     <div class="card-body">
@@ -2109,6 +2576,7 @@ function makeCard(fw) {
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
           ${badges}
+          <button class="cmp-btn${isCmp ? " on" : ""}" data-cmp-id="${fw.id}" type="button" title="${isCmp ? "Remove from comparison" : "Add to side-by-side compare (up to 3)"}" aria-label="Toggle compare">⚖</button>
           <button class="fav-btn${isFav ? " on" : ""}" type="button" title="${isFav ? "Remove from favorites" : "Add to favorites"}" aria-label="Toggle favorite">${isFav ? "♥" : "♡"}</button>
         </div>
       </div>
@@ -2118,6 +2586,7 @@ function makeCard(fw) {
       <div class="card-actions"></div>
     </div>
   `;
+  el.querySelector(".cmp-btn").addEventListener("click", () => toggleCompare(fw.id));
   el.querySelector(".fav-btn").addEventListener("click", () => toggleFav(fw.id));
 
   const act = el.querySelector(".card-actions");
@@ -2139,6 +2608,17 @@ function makeCard(fw) {
   }
   act.appendChild(btn);
 
+  if (fw.audio) {
+    const audioBtn = document.createElement("button");
+    audioBtn.className = "btn audio-btn";
+    audioBtn.type = "button";
+    audioBtn.dataset.audioId = fw.id;
+    audioBtn.title = "Play real WASM-recorded synth audio preview";
+    audioBtn.innerHTML = "🔊 Listen";
+    audioBtn.onclick = () => toggleAudioPreview(fw);
+    act.appendChild(audioBtn);
+  }
+
   if (fw.ramOnly) {
     const warnBtn = document.createElement("button");
     warnBtn.className = "btn warn-btn";
@@ -2148,16 +2628,15 @@ function makeCard(fw) {
     act.appendChild(warnBtn);
   }
 
-  const simPkg = (fw.packages && (fw.packages.pro || fw.packages.elite || fw.packages.mke)) || "";
-  if (simPkg) {
-    const proUrl = new URL(simPkg, location.href).href;
-    const smkSim = document.createElement("a");
-    smkSim.className = "btn sim-btn";
-    smkSim.href = `https://andrewrasta.github.io/fm1-emu/smk37/?package=${encodeURIComponent(proUrl)}&name=${encodeURIComponent(fw.name + " " + fw.version)}`;
-    smkSim.target = "_blank";
-    smkSim.rel = "noopener";
-    smkSim.textContent = "▶ Try in SMK-37 Sim";
-    act.appendChild(smkSim);
+  const simUrl = getSimUrl(fw);
+  if (simUrl) {
+    const playBtn = document.createElement("button");
+    playBtn.className = "btn sim-btn";
+    playBtn.type = "button";
+    playBtn.title = "Play this firmware live in the embedded SMK-37 WebAssembly simulator";
+    playBtn.textContent = "🎮 Play Here";
+    playBtn.onclick = () => openSimModal(fw);
+    act.appendChild(playBtn);
   }
 
   const dlPkg = (fw.packages && (fw.packages[curModel] || fw.packages[fallbackModel])) || "";
@@ -2172,6 +2651,7 @@ function makeCard(fw) {
 
   const links = document.createElement("div");
   links.className = "card-links";
+  if (simUrl) links.innerHTML += `<a href="${simUrl}" target="_blank" rel="noopener">Sim Tab ↗</a>`;
   if (fw.editor) links.innerHTML += `<a href="${fw.editor}" target="_blank" rel="noopener">Web Editor</a>`;
   if (fw.docs) links.innerHTML += `<a href="${fw.docs}" target="_blank" rel="noopener">SMK37 Guide</a>`;
   if (fw.fork) links.innerHTML += `<a href="${fw.fork}" target="_blank" rel="noopener">Port Repo</a>`;
@@ -2207,15 +2687,19 @@ function renderFirmwares() {
     if (activeOrigin === "community") return f.origin === "community";
     return true;
   });
+  const freshCount = byOrigin.filter((f) => f.badge === "new" || f.badge === "updated").length;
   const favCount = byOrigin.filter((f) => favorites.has(f.id)).length;
-  const cats = ["all", "__fav__", ...new Set(byOrigin.map((f) => f.category))];
+  const cats = ["all", ...(freshCount ? ["__fresh__"] : []), "__fav__", ...new Set(byOrigin.map((f) => f.category))];
   $catFilters.innerHTML = "";
   cats.forEach((c) => {
     const b = document.createElement("button");
     b.type = "button";
     const isFavChip = c === "__fav__";
-    b.className = "chip" + (isFavChip ? " fav-chip" : "") + (activeCat === c ? " on" : "");
-    b.textContent = c === "all" ? `All (${byOrigin.length})` : isFavChip ? `♥ Favorites (${favCount})` : c;
+    const isFreshChip = c === "__fresh__";
+    b.className = "chip" + (isFavChip ? " fav-chip" : isFreshChip ? " fresh-chip" : "") + (activeCat === c ? " on" : "");
+    b.textContent = c === "all" ? `All (${byOrigin.length})`
+      : isFreshChip ? `✨ New & Updated (${freshCount})`
+      : isFavChip ? `♥ Favorites (${favCount})` : c;
     b.onclick = () => { activeCat = c; renderFirmwares(); };
     $catFilters.appendChild(b);
   });
@@ -2237,10 +2721,11 @@ function renderFirmwares() {
   const q = searchQuery.trim().toLowerCase();
   let filtered = byOrigin.filter((f) => {
     if (vibeSet && !vibeSet.has(f.id)) return false;
+    if (activeCat === "__fresh__" && !(f.badge === "new" || f.badge === "updated")) return false;
     if (activeCat === "__fav__" && !favorites.has(f.id)) return false;
-    if (activeCat !== "all" && activeCat !== "__fav__" && f.category !== activeCat) return false;
+    if (activeCat !== "all" && activeCat !== "__fav__" && activeCat !== "__fresh__" && f.category !== activeCat) return false;
     if (!q) return true;
-    return `${f.name} ${f.summary} ${f.upstream || ""} ${f.author || ""} ${f.category} ${f.origin || ""}`.toLowerCase().includes(q);
+    return `${f.name} ${f.summary} ${f.upstream || ""} ${f.author || ""} ${f.category} ${f.origin || ""} ${f.badge || ""}`.toLowerCase().includes(q);
   });
 
   if (sortBy === "az") {
@@ -2249,6 +2734,9 @@ function renderFirmwares() {
     filtered = [...filtered].sort((a, b) => Number(!!b.testedOnHardware) - Number(!!a.testedOnHardware));
   } else if (sortBy === "fav") {
     filtered = [...filtered].sort((a, b) => Number(favorites.has(b.id)) - Number(favorites.has(a.id)));
+  } else if (sortBy === "fresh") {
+    const rank = (f) => f.badge === "new" ? 2 : f.badge === "updated" ? 1 : 0;
+    filtered = [...filtered].sort((a, b) => rank(b) - rank(a));
   }
 
   $readyCount.textContent = `${filtered.length} of ${ready.length} live`;
@@ -2262,6 +2750,8 @@ function renderFirmwares() {
     card.style.setProperty("--i", String(idx));
     $readyGrid.appendChild(card);
   });
+  syncAudioButtons();
+  renderCompareTray();
 }
 
 // --- Render Feed & Home Radar Strip ---

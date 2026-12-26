@@ -34,7 +34,8 @@
       "image": "img/jiant.png",
       "editor": "https://juanjiant-bit.github.io/JIANT/webapp/editor/",
       "note": "Full Flash Saves + Song Generator (GEN) + WebMIDI OTA switching. Recommended for everyday hardware use.",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/jiant.mp3"
     },
     {
       "id": "jiant-v10",
@@ -65,7 +66,8 @@
         "mke": "firmware/jiant-v10-smk37-mke.fwsc"
       },
       "image": "img/jiant-v10.png",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/jiant-v10.mp3"
     },
     {
       "id": "clipper",
@@ -93,7 +95,8 @@
       },
       "image": "img/clipper.png",
       "editor": "https://isod89.github.io/clipper-fm1/webapp/editor/",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/clipper.mp3"
     },
     {
       "id": "loom",
@@ -120,7 +123,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/loom.png",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/loom.mp3"
     },
     {
       "id": "grimm",
@@ -149,7 +153,8 @@
       "docs": "https://github.com/andrewrasta/grimm/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/grimm/releases/tag/v3.0-smk37.1",
       "editor": "https://grimmbient.github.io/grimm/editor.html",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/grimm.mp3"
     },
     {
       "id": "hortator",
@@ -204,7 +209,8 @@
       },
       "image": "img/sloopdx.png",
       "editor": "https://dx7.designburgapps.com/webapp/editor/",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/sloopdx.mp3"
     },
     {
       "id": "hyp1",
@@ -231,7 +237,8 @@
       "fork": "https://github.com/andrewrasta/fm1-HYP1",
       "docs": "https://github.com/andrewrasta/fm1-HYP1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-HYP1/releases/tag/v1.5-smk37.1",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/hyp1.mp3"
     },
     {
       "id": "fm106",
@@ -258,7 +265,8 @@
       "fork": "https://github.com/andrewrasta/fm-106",
       "docs": "https://github.com/andrewrasta/fm-106/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm-106/releases/tag/v1.02-smk37.1",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/fm106.mp3"
     },
     {
       "id": "golana",
@@ -285,22 +293,24 @@
       "fork": "https://github.com/andrewrasta/Golana",
       "docs": "https://github.com/andrewrasta/Golana/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/Golana/releases/tag/v1.3-smk37.1",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/golana.mp3"
     },
     {
       "id": "fimba",
       "name": "FiMba-1",
-      "version": "0.6",
+      "version": "0.7.0",
+      "badge": "updated",
       "category": "synth",
       "ready": true,
       "accent": "#10b981",
       "upstream": "https://github.com/jadamsowers/fm1-fimba",
-      "summary": "Physical-modeled kalimba and acoustic percussion synthesizer with plate reverb.",
-      "releaseTag": "v0.6-smk37.1",
+      "summary": "Physical-modeled kalimba and acoustic percussion synthesizer with plate reverb, screen reader support, and 128-packet SysEx streaming.",
+      "releaseTag": "v0.7.0-smk37.1",
       "packages": {
-        "pro": "firmware/fimba-smk37.fwsc",
-        "elite": "firmware/fimba-smk37-elite.fwsc",
-        "mke": "firmware/fimba-smk37-mke.fwsc"
+        "pro": "firmware/fimba-0.7.0-smk37.fwsc",
+        "elite": "firmware/fimba-0.7.0-smk37-elite.fwsc",
+        "mke": "firmware/fimba-0.7.0-smk37-mke.fwsc"
       },
       "controls": {
         "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
@@ -311,8 +321,9 @@
       "image": "img/fimba.png",
       "fork": "https://github.com/andrewrasta/fm1-fimba",
       "docs": "https://github.com/andrewrasta/fm1-fimba/blob/smk37/SMK37.md",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.6-smk37.1",
-      "origin": "rasta"
+      "releaseUrl": "https://github.com/andrewrasta/fm1-fimba/releases/tag/v0.7.0-smk37.1",
+      "origin": "rasta",
+      "audio": "./audio/fimba.mp3"
     },
     {
       "id": "cs1",
@@ -339,7 +350,8 @@
       "fork": "https://github.com/andrewrasta/CS-1",
       "docs": "https://github.com/andrewrasta/CS-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/CS-1/releases/tag/v0.3.4-smk37.1",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/cs1.mp3"
     },
     {
       "id": "jangada",
@@ -367,7 +379,8 @@
       },
       "image": "img/jangada.png",
       "editor": "https://zednaked.github.io/jangada/webapp/editor/",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/jangada.mp3"
     },
     {
       "id": "tribe",
@@ -394,7 +407,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/tribe.png",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/tribe.mp3"
     },
     {
       "id": "x0x-rmx",
@@ -421,7 +435,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/x0x-rmx.png",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/x0x-rmx.mp3"
     },
     {
       "id": "lcd4",
@@ -448,7 +463,8 @@
         "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
       },
       "image": "img/lcd4.png",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/lcd4.mp3"
     },
     {
       "id": "pigeon",
@@ -529,7 +545,8 @@
       "fork": "https://github.com/andrewrasta/sid-1",
       "docs": "https://github.com/andrewrasta/sid-1/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/sid-1/releases/tag/v1.0.0-smk37.1",
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/sid1.mp3"
     },
     {
       "id": "min1",
@@ -555,7 +572,8 @@
         "elite": "./firmware/min1-smk37-elite.fwsc",
         "mke": "./firmware/min1-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/min1.mp3"
     },
     {
       "id": "bop1",
@@ -581,12 +599,14 @@
         "elite": "./firmware/bop1-smk37-elite.fwsc",
         "mke": "./firmware/bop1-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/bop1.mp3"
     },
     {
       "id": "noizdemons",
       "name": "NOIZ DEMONS",
-      "version": "1.0",
+      "version": "v666.1",
+      "badge": "updated",
       "category": "groovebox",
       "accent": "#ef4444",
       "ready": true,
@@ -594,8 +614,8 @@
       "image": "./img/noizdemons.png",
       "upstream": "https://github.com/SPIKE-the-Percussionist/noiz_demons",
       "fork": "https://github.com/andrewrasta/noiz_demons",
-      "releaseUrl": "https://github.com/andrewrasta/noiz_demons/releases/tag/v1.0-smk37.1",
-      "summary": "Industrial & noise percussion groovebox fork of Golana/Felucca by @SPIKE-the-Percussionist — tuned for aggressive rhythms, gritty FM/noise engines and live performance.",
+      "releaseUrl": "https://github.com/andrewrasta/noiz_demons/releases/tag/v666.1-smk37.1",
+      "summary": "Industrial & noise percussion groovebox fork of Golana/Felucca by @SPIKE-the-Percussionist — v666.1 VENOM default theme, Goetia sigils, aggressive rhythms, and gritty FM/noise engines.",
       "controls": {
         "keys": "27-key synth, drum pads & step-sequencer input",
         "pads": "16 RGB pads mirror active & dim step/key LEDs",
@@ -603,11 +623,12 @@
         "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
       },
       "packages": {
-        "pro": "./firmware/noizdemons-smk37.fwsc",
-        "elite": "./firmware/noizdemons-smk37-elite.fwsc",
-        "mke": "./firmware/noizdemons-smk37-mke.fwsc"
+        "pro": "./firmware/noizdemons-666.1-smk37.fwsc",
+        "elite": "./firmware/noizdemons-666.1-smk37-elite.fwsc",
+        "mke": "./firmware/noizdemons-666.1-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/noizdemons.mp3"
     },
     {
       "id": "analogbeast",
@@ -633,7 +654,8 @@
         "elite": "./firmware/analogbeast-smk37-elite.fwsc",
         "mke": "./firmware/analogbeast-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/analogbeast.mp3"
     },
     {
       "id": "gnomad",
@@ -659,7 +681,8 @@
         "elite": "./firmware/gnomad-smk37-elite.fwsc",
         "mke": "./firmware/gnomad-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/gnomad.mp3"
     },
     {
       "id": "fm1chord",
@@ -685,12 +708,14 @@
         "elite": "./firmware/fm1chord-smk37-elite.fwsc",
         "mke": "./firmware/fm1chord-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/fm1chord.mp3"
     },
     {
       "id": "spampy",
       "name": "SPAMPY",
-      "version": "1.2-r080",
+      "version": "2.0",
+      "badge": "updated",
       "category": "groovebox",
       "accent": "#ec4899",
       "ready": true,
@@ -698,8 +723,8 @@
       "image": "./img/spampy.png",
       "upstream": "https://github.com/Spampy-Droid/SPAMPY-0.0-r949",
       "fork": "https://github.com/andrewrasta/SPAMPY-0.0-r949",
-      "releaseUrl": "https://github.com/andrewrasta/SPAMPY-0.0-r949/releases/tag/v1.2-r080-smk37.1",
-      "summary": "Dual-core 5-track SLOOP groovebox expansion by @Spampy-Droid featuring Synthwave Miami splash, 30 synthesized drum kits, arranger scenes, and built-in Neon arcade mini-games.",
+      "releaseUrl": "https://github.com/andrewrasta/SPAMPY-0.0-r949/releases/tag/v2.0-smk37.1",
+      "summary": "SPAMPY v2.0 dual-core SLOOP groovebox expansion by @Spampy-Droid — Neon 80s Testarossa & Synthwave Miami visuals, Kavinsky & Hip-Hop packs, 30 synthesized drum kits, arranger scenes, and built-in Neon arcade mini-games.",
       "controls": {
         "keys": "27-key multi-track synth, drums & arranger scenes",
         "pads": "16 RGB pads mirror track & step LEDs",
@@ -707,11 +732,12 @@
         "wheels": "Knobs K2–K8 map to SELECT, ALGO, PRESET & K1–K4"
       },
       "packages": {
-        "pro": "./firmware/spampy-smk37.fwsc",
-        "elite": "./firmware/spampy-smk37-elite.fwsc",
-        "mke": "./firmware/spampy-smk37-mke.fwsc"
+        "pro": "./firmware/spampy-2.0-smk37.fwsc",
+        "elite": "./firmware/spampy-2.0-smk37-elite.fwsc",
+        "mke": "./firmware/spampy-2.0-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/spampy.mp3"
     },
     {
       "id": "h1",
@@ -737,7 +763,8 @@
         "elite": "./firmware/h1-smk37-elite.fwsc",
         "mke": "./firmware/h1-smk37-mke.fwsc"
       },
-      "origin": "rasta"
+      "origin": "rasta",
+      "audio": "./audio/h1.mp3"
     },
     {
       "id": "mc-1",
@@ -768,7 +795,8 @@
     {
       "id": "fm1-quest",
       "name": "FM1 Quest",
-      "version": "0.21",
+      "version": "0.9",
+      "badge": "updated",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#eab308",
@@ -777,8 +805,8 @@
       "image": "./img/fm1-quest.png",
       "upstream": "https://github.com/hericdk/fm1-quest",
       "fork": "https://github.com/andrewrasta/fm1-quest",
-      "releaseUrl": "https://github.com/andrewrasta/fm1-quest/releases/tag/v0.21-smk37.1",
-      "summary": "Playable dark-fantasy sidescrolling RPG adventure by @hericdk synced directly to a full SLOOP groovebox with 33 synthesized drum kits, 9 sample sets, and animated pixel-art quests.",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-quest/releases/tag/v0.9-smk37.1",
+      "summary": "FM1 Quest v0.9 (quest-43) playable dark-fantasy RPG & dual-core SLOOP 2.8.4 groovebox by @hericdk — 3D Mage flight mode, 3D spinning CDs, Party stage, WAVE synth, scale arpeggio, and 33 drum kits.",
       "controls": {
         "keys": "37-key velocity keyboard + RPG navigation & battle controls",
         "pads": "16 RGB pads mirror sequencer steps & drum triggers",
@@ -786,15 +814,17 @@
         "wheels": "Pitch Bend & Mod Wheel + < > page navigation"
       },
       "packages": {
-        "pro": "./firmware/fm1-quest-0.21-smk37.fwsc",
-        "elite": "./firmware/fm1-quest-0.21-smk37-elite.fwsc",
-        "mke": "./firmware/fm1-quest-0.21-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/fm1-quest-0.9-smk37.fwsc",
+        "elite": "./firmware/fm1-quest-0.9-smk37-elite.fwsc",
+        "mke": "./firmware/fm1-quest-0.9-smk37-mke.fwsc"
+      },
+      "audio": "./audio/fm1-quest.mp3"
     },
     {
       "id": "purplemonkey",
       "name": "PurpleMonkey",
-      "version": "0.11",
+      "version": "0.12",
+      "badge": "updated",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#c084fc",
@@ -803,8 +833,8 @@
       "image": "./img/purplemonkey.png",
       "upstream": "https://github.com/Quixotic7/PurpleMonkeyFM1",
       "fork": "https://github.com/andrewrasta/PurpleMonkeyFM1",
-      "releaseUrl": "https://github.com/andrewrasta/PurpleMonkeyFM1/releases/tag/v0.11-smk37.1",
-      "summary": "Acid bassline & funk-mutation groovebox by @Quixotic7 (ChoralRoot's author) featuring 4 animated modular character rigs, 64 CZ-1 tones, 16 FM6 patches, and live beat mutations.",
+      "releaseUrl": "https://github.com/andrewrasta/PurpleMonkeyFM1/releases/tag/v0.12-smk37.1",
+      "summary": "Acid bassline & funk-mutation groovebox v0.12 by @Quixotic7 — 4 animated modular character rigs, 64 CZ-1 tones, 16 FM6 patches, live beat mutations, and rock-solid XIP-safe flash saving.",
       "controls": {
         "keys": "37-key velocity keyboard for acid bass, chords & synth leads",
         "pads": "16 RGB pads for funk pattern steps & drum kit triggers",
@@ -812,15 +842,17 @@
         "wheels": "Pitch Bend & Mod Wheel + encoders K1-K8"
       },
       "packages": {
-        "pro": "./firmware/purplemonkey-0.11-smk37.fwsc",
-        "elite": "./firmware/purplemonkey-0.11-smk37-elite.fwsc",
-        "mke": "./firmware/purplemonkey-0.11-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/purplemonkey-0.12-smk37.fwsc",
+        "elite": "./firmware/purplemonkey-0.12-smk37-elite.fwsc",
+        "mke": "./firmware/purplemonkey-0.12-smk37-mke.fwsc"
+      },
+      "audio": "./audio/purplemonkey.mp3"
     },
     {
       "id": "coralflower",
       "name": "CoralFlower",
-      "version": "0.6.1",
+      "version": "8.1",
+      "badge": "updated",
       "origin": "rasta",
       "category": "ambient",
       "accent": "#f472b6",
@@ -829,8 +861,8 @@
       "image": "./img/coralflower.png",
       "upstream": "https://github.com/FicusFicusov/CoralFlower",
       "fork": "https://github.com/andrewrasta/CoralFlower",
-      "releaseUrl": "https://github.com/andrewrasta/CoralFlower/releases/tag/v0.6.1-smk37.1",
-      "summary": "Generative polyrhythmic ambient & organic floral visual synthesizer by @FicusFicusov — blooms reactive living botanical art on the 240x240 LCD while weaving lush harmonic chord layers.",
+      "releaseUrl": "https://github.com/andrewrasta/CoralFlower/releases/tag/v8.1-smk37.1",
+      "summary": "CoralFlower v8.1 generative polyrhythmic ambient & organic floral synthesizer by @FicusFicusov — new Biotron mode, cooperative glitch-free background flash saving, drum machine & living botanical LCD art.",
       "controls": {
         "keys": "37-key velocity keyboard for chords, bass & generative layers",
         "pads": "16 RGB pads mirror chord & step sequencer LEDs",
@@ -838,10 +870,11 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/coralflower-0.6.1-smk37.fwsc",
-        "elite": "./firmware/coralflower-0.6.1-smk37-elite.fwsc",
-        "mke": "./firmware/coralflower-0.6.1-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/coralflower-8.1-smk37.fwsc",
+        "elite": "./firmware/coralflower-8.1-smk37-elite.fwsc",
+        "mke": "./firmware/coralflower-8.1-smk37-mke.fwsc"
+      },
+      "audio": "./audio/coralflower.mp3"
     },
     {
       "id": "fumi1",
@@ -867,7 +900,8 @@
         "pro": "./firmware/fumi-1-1.1.0-smk37.fwsc",
         "elite": "./firmware/fumi-1-1.1.0-smk37-elite.fwsc",
         "mke": "./firmware/fumi-1-1.1.0-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/fumi1.mp3"
     },
     {
       "id": "ctl1",
@@ -893,7 +927,8 @@
         "pro": "./firmware/ctl-1.1.1-smk37.fwsc",
         "elite": "./firmware/ctl-1.1.1-smk37-elite.fwsc",
         "mke": "./firmware/ctl-1.1.1-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/ctl1.mp3"
     },
     {
       "id": "fm1-move",
@@ -919,7 +954,8 @@
         "pro": "./firmware/fm1-move-0.3.1-smk37.fwsc",
         "elite": "./firmware/fm1-move-0.3.1-smk37-elite.fwsc",
         "mke": "./firmware/fm1-move-0.3.1-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/fm1-move.mp3"
     },
     {
       "id": "zp12",
@@ -950,7 +986,8 @@
     {
       "id": "unholy-union",
       "name": "Unholy Union",
-      "version": "0.1.0",
+      "version": "0.2.4",
+      "badge": "updated",
       "origin": "rasta",
       "category": "ambient",
       "accent": "#c084fc",
@@ -959,8 +996,8 @@
       "image": "./img/unholy-union.png",
       "upstream": "https://github.com/actuallysparky/FM-1-Unholy-Union-generative-drone-firmware",
       "fork": "https://github.com/andrewrasta/FM-1-Unholy-Union",
-      "releaseUrl": "https://github.com/andrewrasta/FM-1-Unholy-Union/releases/tag/v0.1.0-smk37.1",
-      "summary": "Generative dark ambient & drone synthesizer by @actuallysparky — evolving harmonic beds, chaotic modulation webs, stereo diffusion, and haunting atmospheric soundscapes.",
+      "releaseUrl": "https://github.com/andrewrasta/FM-1-Unholy-Union/releases/tag/v0.2.4-smk37.1",
+      "summary": "Generative dark ambient & drone synthesizer v0.2.4 by @actuallysparky — IMMACULATE PERMUTATION UI, explicit full-editor navigation, chaotic modulation webs, and stereo diffusion.",
       "controls": {
         "keys": "37-key keyboard to shift drone roots & harmonic overtones",
         "pads": "16 RGB pads mirror active drone voices & layers",
@@ -968,10 +1005,11 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/unholyunion-0.1.0-smk37.fwsc",
-        "elite": "./firmware/unholyunion-0.1.0-smk37-elite.fwsc",
-        "mke": "./firmware/unholyunion-0.1.0-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/unholyunion-0.2.4-smk37.fwsc",
+        "elite": "./firmware/unholyunion-0.2.4-smk37-elite.fwsc",
+        "mke": "./firmware/unholyunion-0.2.4-smk37-mke.fwsc"
+      },
+      "audio": "./audio/unholy-union.mp3"
     },
     {
       "id": "estampie",
@@ -997,7 +1035,8 @@
         "pro": "./firmware/estampie-0.4.0-smk37.fwsc",
         "elite": "./firmware/estampie-0.4.0-smk37-elite.fwsc",
         "mke": "./firmware/estampie-0.4.0-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/estampie.mp3"
     },
     {
       "id": "argo",
@@ -1023,7 +1062,176 @@
         "pro": "./firmware/argo-1.9.1-smk37.fwsc",
         "elite": "./firmware/argo-1.9.1-smk37-elite.fwsc",
         "mke": "./firmware/argo-1.9.1-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/argo.mp3"
+    },
+    {
+      "id": "fm1doom",
+      "name": "SMK-37 DOOM",
+      "version": "1.0",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "chiptune",
+      "accent": "#ef4444",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/fm1doom.png",
+      "upstream": "https://github.com/zvenson/fm1doom",
+      "fork": "https://github.com/andrewrasta/fm1doom",
+      "releaseUrl": "https://github.com/andrewrasta/fm1doom/releases/tag/v1.0-smk37.1",
+      "summary": "Playable DOOM (FreeDM MAP12) running natively on the SMK-37's 240x240 IPS LCD with live I2S sound effects by @zvenson — walk, strafe, turn with Knob 1, fire on PLAY/C5, open doors on REC/D5!",
+      "controls": {
+        "keys": "F3/G3/A3/B3 walk & turn, F#3/G#3 strafe, C5 fire, D5 use, E5 run, C#5/D#5/F#5 weapons",
+        "pads": "OCT-/+ strafe, PLAY fire, REC use, ARP automap, FX brightness",
+        "faders": "Knob 1 / SELECT encoder smooth turn",
+        "wheels": "Press any key past controls screen to drop straight into action"
+      },
+      "packages": {
+        "pro": "./firmware/fm1doom-1.0-smk37.fwsc",
+        "elite": "./firmware/fm1doom-1.0-smk37-elite.fwsc",
+        "mke": "./firmware/fm1doom-1.0-smk37-mke.fwsc"
+      },
+      "audio": "./audio/fm1doom.mp3"
+    },
+    {
+      "id": "bytemania",
+      "name": "Bytemania",
+      "version": "1.0",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "chiptune",
+      "accent": "#22d3ee",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/bytemania.png",
+      "upstream": "https://github.com/llozd/bytemania",
+      "fork": "https://github.com/andrewrasta/bytemania",
+      "releaseUrl": "https://github.com/andrewrasta/bytemania/releases/tag/v1.0-smk37.1",
+      "summary": "1-bit algorithmic Bytebeat formula synthesizer by @llozd — live raster & scope visuals, on-device formula editor, random formula generator, MONO/DUAL/POLY/MULTI modes, and 64 user formula slots.",
+      "controls": {
+        "keys": "37-key pitch control (middle C = 8 kHz) or type formulas in EDIT mode",
+        "pads": "SEL formula pick, ARP random formula, LFO voice mode, SEQ loop",
+        "faders": "Knobs 1-4 shape formula variables a..d (hold HOME for e..h)",
+        "wheels": "Knob 0 Master Volume + USB-MIDI pitch bend"
+      },
+      "packages": {
+        "pro": "./firmware/bytemania-1.0-smk37.fwsc",
+        "elite": "./firmware/bytemania-1.0-smk37-elite.fwsc",
+        "mke": "./firmware/bytemania-1.0-smk37-mke.fwsc"
+      },
+      "audio": "./audio/bytemania.mp3"
+    },
+    {
+      "id": "monk1",
+      "name": "MONK-1",
+      "version": "1.0",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#f59e0b",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/monk1.png",
+      "upstream": "https://github.com/charlesvestal/fm1-monk",
+      "fork": "https://github.com/andrewrasta/fm1-monk",
+      "releaseUrl": "https://github.com/andrewrasta/fm1-monk/releases/tag/v1.0-smk37.1",
+      "summary": "Twelve Gregorian vocal formant singers inspired by MonkSynth by @charlesvestal (16★) — expressive cathedral choir harmonies, vowel morphing, sacred reverb, and warm illuminated manuscript aesthetic.",
+      "controls": {
+        "keys": "37 velocity keys summon up to 12 resonant vocal formant singers",
+        "pads": "Panel buttons switch choir modes, vowels, presets & FX",
+        "faders": "Knobs 1-4 morph formant vowels, choir spread, vibrato & cathedral space",
+        "wheels": "Knob 0 Master Volume + USB-MIDI"
+      },
+      "packages": {
+        "pro": "./firmware/monk-1.0-smk37.fwsc",
+        "elite": "./firmware/monk-1.0-smk37-elite.fwsc",
+        "mke": "./firmware/monk-1.0-smk37-mke.fwsc"
+      },
+      "audio": "./audio/monk1.mp3"
+    },
+    {
+      "id": "gammawave",
+      "name": "Pocket GammaWave",
+      "version": "1.2.1",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#f97316",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/gammawave.png",
+      "upstream": "https://github.com/fvalente/GammaWave-FM1",
+      "fork": "https://github.com/andrewrasta/GammaWave-FM1",
+      "releaseUrl": "https://github.com/andrewrasta/GammaWave-FM1/releases/tag/v1.2.1-smk37.1",
+      "summary": "Dual-core Pocket GammaWave (GW-1) workstation by @fvalente (11★) — Solar Hearth wavetable physics, FFT spectrogram filter, 4-track TAKES tape deck, and 49-genre song generator (Trap ATL, UK Drill, Dark Trap, Rage).",
+      "controls": {
+        "keys": "37-key keyboard for Solar Hearth wavetables, bass & drum kits",
+        "pads": "16 RGB pads mirror tracks, steps & TAKES reel slots",
+        "faders": "4 faders x 4 banks + endless encoders K1-K8",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/gammawave-1.2.1-smk37.fwsc",
+        "elite": "./firmware/gammawave-1.2.1-smk37-elite.fwsc",
+        "mke": "./firmware/gammawave-1.2.1-smk37-mke.fwsc"
+      },
+      "audio": "./audio/gammawave.mp3"
+    },
+    {
+      "id": "glitchbox",
+      "name": "Glitchbox",
+      "version": "1.5.1",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#a855f7",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/glitchbox.png",
+      "upstream": "https://github.com/erikdevos/glitchbox",
+      "fork": "https://github.com/andrewrasta/glitchbox",
+      "releaseUrl": "https://github.com/andrewrasta/glitchbox/releases/tag/v1.5.1-smk37.1",
+      "summary": "Experimental glitch & stutter performance groovebox fork of Felucca by @erikdevos — beat-sliced textures, real-time buffer stutters, multi-engine synthesis, and punch-in chaos FX.",
+      "controls": {
+        "keys": "37-key synth, glitch triggers & step sequencing",
+        "pads": "16 RGB pads mirror sequence steps & stutter triggers",
+        "faders": "4 faders x 4 banks + endless encoders K1-K8",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/glitchbox-1.5.1-smk37.fwsc",
+        "elite": "./firmware/glitchbox-1.5.1-smk37-elite.fwsc",
+        "mke": "./firmware/glitchbox-1.5.1-smk37-mke.fwsc"
+      },
+      "audio": "./audio/glitchbox.mp3"
+    },
+    {
+      "id": "reggae-os",
+      "name": "REGGAE-OS",
+      "version": "1.6.1",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "groovebox",
+      "accent": "#22c55e",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/reggae-os.png",
+      "upstream": "https://github.com/KemstheSage/reggae-os",
+      "fork": "https://github.com/andrewrasta/reggae-os",
+      "releaseUrl": "https://github.com/andrewrasta/reggae-os/releases/tag/v1.6.1-smk37.1",
+      "summary": "Hardware-first Reggae & Dub workstation by @KemstheSage — dual-core DSP, dub sirens, skank chords, heavy sub basslines, spring/tape dub delays, and Rasta-tuned sound design.",
+      "controls": {
+        "keys": "37-key skank chords, dub basslines & siren triggers",
+        "pads": "16 RGB pads mirror dub steps, mutes & sirens",
+        "faders": "4 faders x 4 banks for dub sends, bass & skank mix",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/reggae-os-1.6.1-smk37.fwsc",
+        "elite": "./firmware/reggae-os-1.6.1-smk37-elite.fwsc",
+        "mke": "./firmware/reggae-os-1.6.1-smk37-mke.fwsc"
+      },
+      "audio": "./audio/reggae-os.mp3"
     },
     {
       "id": "erik37",
@@ -1049,7 +1257,8 @@
         "pro": "./firmware/community/erik37-smk37.fwsc",
         "elite": "./firmware/community/erik37-smk37-elite.fwsc",
         "mke": "./firmware/community/erik37-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/erik37.mp3"
     },
     {
       "id": "snoop37",
@@ -1075,7 +1284,8 @@
         "pro": "./firmware/community/snoop37-smk37.fwsc",
         "elite": "./firmware/community/snoop37-smk37-elite.fwsc",
         "mke": "./firmware/community/snoop37-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/snoop37.mp3"
     },
     {
       "id": "ghoulbox",
@@ -1101,7 +1311,8 @@
         "pro": "./firmware/community/ghoulbox-smk37.fwsc",
         "elite": "./firmware/community/ghoulbox-smk37-elite.fwsc",
         "mke": "./firmware/community/ghoulbox-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/ghoulbox.mp3"
     },
     {
       "id": "makkuro37",
@@ -1127,7 +1338,8 @@
         "pro": "./firmware/community/makkuro37-smk37.fwsc",
         "elite": "./firmware/community/makkuro37-smk37-elite.fwsc",
         "mke": "./firmware/community/makkuro37-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/makkuro37.mp3"
     },
     {
       "id": "vector37",
@@ -1153,7 +1365,8 @@
         "pro": "./firmware/community/vector37-smk37.fwsc",
         "elite": "./firmware/community/vector37-smk37-elite.fwsc",
         "mke": "./firmware/community/vector37-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/vector37.mp3"
     },
     {
       "id": "speak37",
@@ -1179,7 +1392,8 @@
         "pro": "./firmware/community/speak37-smk37.fwsc",
         "elite": "./firmware/community/speak37-smk37-elite.fwsc",
         "mke": "./firmware/community/speak37-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/speak37.mp3"
     },
     {
       "id": "polly",
@@ -1205,7 +1419,8 @@
         "pro": "./firmware/community/polly-smk37.fwsc",
         "elite": "./firmware/community/polly-smk37-elite.fwsc",
         "mke": "./firmware/community/polly-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/polly.mp3"
     },
     {
       "id": "aisling",
@@ -1230,7 +1445,8 @@
       },
       "packages": {
         "elite": "./firmware/community/aisling-smk37-elite.fwsc"
-      }
+      },
+      "audio": "./audio/aisling.mp3"
     },
     {
       "id": "jamesos",
@@ -1260,7 +1476,8 @@
     {
       "id": "klingklang",
       "name": "KLINGKLANG (fm1-dock)",
-      "version": "1.1.1",
+      "version": "1.1.3",
+      "badge": "updated",
       "origin": "community",
       "author": "joakimeriksson",
       "category": "synth",
@@ -1269,7 +1486,7 @@
       "testedOnHardware": true,
       "image": "./img/klingklang.png",
       "upstream": "https://github.com/joakimeriksson/fm1-klingklang",
-      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.1",
+      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.3",
       "summary": "Kraftwerk / The Man-Machine 4-module synth suite on fm1-dock by @joakimeriksson — Minimoog + Synthanorma sequencer, Sennheiser 20-band Vocoder, Polymoog 203a, and Robodrums.",
       "controls": {
         "keys": "37 keys + hold HOME 1.5s to switch between all 4 modules",
@@ -1278,15 +1495,17 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/community/klingklang-smk37.fwsc",
-        "elite": "./firmware/community/klingklang-smk37-elite.fwsc",
-        "mke": "./firmware/community/klingklang-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/community/fm1-dock-1.1.3-klingklang-smk37.fwsc",
+        "elite": "./firmware/community/fm1-dock-1.1.3-klingklang-smk37-elite.fwsc",
+        "mke": "./firmware/community/fm1-dock-1.1.3-klingklang-smk37-mke.fwsc"
+      },
+      "audio": "./audio/klingklang.mp3"
     },
     {
       "id": "fm1dock",
       "name": "fm1-dock",
-      "version": "1.1.1",
+      "version": "1.1.3",
+      "badge": "updated",
       "origin": "community",
       "author": "joakimeriksson",
       "category": "synth",
@@ -1295,7 +1514,7 @@
       "testedOnHardware": true,
       "image": "./img/fm1dock.png",
       "upstream": "https://github.com/joakimeriksson/fm1-dock",
-      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.1",
+      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.3",
       "summary": "Modular multi-synth launcher firmware for SMK-37 by @joakimeriksson — carry multiple standalone synth modules in flash and switch between them live by holding HOME.",
       "controls": {
         "keys": "37 keys + hold HOME 1.5s for module dock switcher",
@@ -1304,10 +1523,11 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/community/fm1dock-smk37.fwsc",
-        "elite": "./firmware/community/fm1dock-smk37-elite.fwsc",
-        "mke": "./firmware/community/fm1dock-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/community/fm1-dock-1.1.3-smk37.fwsc",
+        "elite": "./firmware/community/fm1-dock-1.1.3-smk37-elite.fwsc",
+        "mke": "./firmware/community/fm1-dock-1.1.3-smk37-mke.fwsc"
+      },
+      "audio": "./audio/fm1dock.mp3"
     },
     {
       "id": "esper",
@@ -1333,7 +1553,8 @@
         "pro": "./firmware/community/esper-smk37.fwsc",
         "elite": "./firmware/community/esper-smk37-elite.fwsc",
         "mke": "./firmware/community/esper-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/esper.mp3"
     },
     {
       "id": "fmel1",
@@ -1359,7 +1580,8 @@
         "pro": "./firmware/community/fmel1-smk37.fwsc",
         "elite": "./firmware/community/fmel1-smk37-elite.fwsc",
         "mke": "./firmware/community/fmel1-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/fmel1.mp3"
     },
     {
       "id": "melodee",
@@ -1385,12 +1607,14 @@
         "pro": "./firmware/community/melodee-smk37.fwsc",
         "elite": "./firmware/community/melodee-smk37-elite.fwsc",
         "mke": "./firmware/community/melodee-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/melodee.mp3"
     },
     {
       "id": "fm1dock-digital",
       "name": "fm1-dock Digital",
-      "version": "1.1.1",
+      "version": "1.1.3",
+      "badge": "updated",
       "origin": "community",
       "author": "joakimeriksson",
       "category": "synth",
@@ -1399,7 +1623,7 @@
       "testedOnHardware": true,
       "image": "./img/fm1dock-digital.png",
       "upstream": "https://github.com/joakimeriksson/fm1-dock",
-      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.1",
+      "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.1.3",
       "summary": "Pre-loaded Digital Synth pack for fm1-dock by @joakimeriksson — classic digital & wavetable synth modules (ESQ-1, FM6, SID, Scintilla) switchable live by holding HOME.",
       "controls": {
         "keys": "37 keys + hold HOME 1.5s to switch digital synth modules",
@@ -1408,10 +1632,11 @@
         "wheels": "Pitch Bend & Mod Wheel"
       },
       "packages": {
-        "pro": "./firmware/community/fm1dock-digital-smk37.fwsc",
-        "elite": "./firmware/community/fm1dock-digital-smk37-elite.fwsc",
-        "mke": "./firmware/community/fm1dock-digital-smk37-mke.fwsc"
-      }
+        "pro": "./firmware/community/fm1-dock-1.1.3-digital-smk37.fwsc",
+        "elite": "./firmware/community/fm1-dock-1.1.3-digital-smk37-elite.fwsc",
+        "mke": "./firmware/community/fm1-dock-1.1.3-digital-smk37-mke.fwsc"
+      },
+      "audio": "./audio/fm1dock-digital.mp3"
     },
     {
       "id": "skiff",
@@ -1437,7 +1662,8 @@
         "pro": "./firmware/community/skiff-2.7.2-smk37.fwsc",
         "elite": "./firmware/community/skiff-2.7.2-smk37-elite.fwsc",
         "mke": "./firmware/community/skiff-2.7.2-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/skiff.mp3"
     },
     {
       "id": "obervave",
@@ -1463,7 +1689,8 @@
         "pro": "./firmware/community/obervave-3.8-smk37.fwsc",
         "elite": "./firmware/community/obervave-3.8-smk37-elite.fwsc",
         "mke": "./firmware/community/obervave-3.8-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/obervave.mp3"
     },
     {
       "id": "fmini-1",
@@ -1489,7 +1716,8 @@
         "pro": "./firmware/community/fmini-1-2.6.0-smk37.fwsc",
         "elite": "./firmware/community/fmini-1-2.6.0-smk37-elite.fwsc",
         "mke": "./firmware/community/fmini-1-2.6.0-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/fmini-1.mp3"
     },
     {
       "id": "shineon",
@@ -1515,7 +1743,8 @@
         "pro": "./firmware/community/shineon-3.5.2-smk37.fwsc",
         "elite": "./firmware/community/shineon-3.5.2-smk37-elite.fwsc",
         "mke": "./firmware/community/shineon-3.5.2-smk37-mke.fwsc"
-      }
+      },
+      "audio": "./audio/shineon.mp3"
     },
     {
       "id": "orbit",
@@ -1541,7 +1770,8 @@
         "pro": "./firmware/community/orbit-0.7.0.fwsc",
         "elite": "./firmware/community/orbit-0.7.0-elite.fwsc",
         "mke": "./firmware/community/orbit-0.7.0-mke.fwsc"
-      }
+      },
+      "audio": "./audio/orbit.mp3"
     },
     {
       "id": "choralroot",
@@ -1567,7 +1797,8 @@
         "pro": "./firmware/community/choralroot-0.24-beta3.fwsc",
         "elite": "./firmware/community/choralroot-0.24-beta3-elite.fwsc",
         "mke": "./firmware/community/choralroot-0.24-beta3-mke.fwsc"
-      }
+      },
+      "audio": "./audio/choralroot.mp3"
     },
     {
       "id": "frodhes",
@@ -1593,7 +1824,8 @@
         "pro": "./firmware/community/frodhes-1.0.1-smk37-pro.fwsc",
         "elite": "./firmware/community/frodhes-1.0.1-smk37-elite.fwsc",
         "mke": "./firmware/community/frodhes-1.0.1-mke-p37.fwsc"
-      }
+      },
+      "audio": "./audio/frodhes.mp3"
     },
     {
       "id": "amb-1",
@@ -1619,7 +1851,8 @@
         "pro": "./firmware/community/amb-1.1.fwsc",
         "elite": "./firmware/community/amb-1.1-elite.fwsc",
         "mke": "./firmware/community/amb-1.1-mke.fwsc"
-      }
+      },
+      "audio": "./audio/amb-1.mp3"
     },
     {
       "id": "dub-1",
@@ -1645,7 +1878,8 @@
         "pro": "./firmware/community/dub-1.0.0.fwsc",
         "elite": "./firmware/community/dub-1.0.0-elite.fwsc",
         "mke": "./firmware/community/dub-1.0.0-mke.fwsc"
-      }
+      },
+      "audio": "./audio/dub-1.mp3"
     },
     {
       "id": "zen-1",
@@ -1671,7 +1905,8 @@
         "pro": "./firmware/community/zen-1.0.2.fwsc",
         "elite": "./firmware/community/zen-1.0.2-elite.fwsc",
         "mke": "./firmware/community/zen-1.0.2-mke.fwsc"
-      }
+      },
+      "audio": "./audio/zen-1.mp3"
     },
     {
       "id": "x0x37",
@@ -1697,7 +1932,8 @@
         "pro": "./firmware/community/x0x37-0.2.fwsc",
         "elite": "./firmware/community/x0x37-0.2-elite.fwsc",
         "mke": "./firmware/community/x0x37-0.2-mke.fwsc"
-      }
+      },
+      "audio": "./audio/x0x37.mp3"
     },
     {
       "id": "fomni37",
@@ -1723,6 +1959,112 @@
         "pro": "./firmware/community/fomni37-0.2.fwsc",
         "elite": "./firmware/community/fomni37-0.2-elite.fwsc",
         "mke": "./firmware/community/fomni37-0.2-mke.fwsc"
+      },
+      "audio": "./audio/fomni37.mp3"
+    },
+    {
+      "id": "sloop3",
+      "name": "SLOOP 3",
+      "version": "3.4.4",
+      "badge": "new",
+      "origin": "community",
+      "author": "JFUnna-Ruan / isod89",
+      "category": "groovebox",
+      "accent": "#38bdf8",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/sloop3.png",
+      "upstream": "https://github.com/JFUnna-Ruan/sloop3-smk37",
+      "releaseUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.4.4-smk37-2",
+      "summary": "Next-generation SLOOP 3 groovebox written from scratch by @isod89 and ported natively to SMK-37 Pro & Elite by @JFUnna-Ruan — full 37 velocity keys, 16 RGB pads, 8 knobs, 4 faders, pedal & TRS MIDI.",
+      "controls": {
+        "keys": "37 velocity keys across multi-track synth & drum engines",
+        "pads": "16 velocity RGB pads for tracks, steps & scene triggers",
+        "faders": "4 faders + 8 endless encoders for mix & synth sculpting",
+        "wheels": "Pitch Bend & Mod Wheel + sustain pedal"
+      },
+      "packages": {
+        "pro": "./firmware/community/sloop3-3.4.4-smk37.fwsc",
+        "elite": "./firmware/community/sloop3-3.4.4-smk37-elite.fwsc"
+      },
+      "audio": "./audio/sloop3.mp3"
+    },
+    {
+      "id": "stage37",
+      "name": "Stage 37",
+      "version": "1.2.2",
+      "badge": "new",
+      "origin": "community",
+      "author": "williamteclado",
+      "category": "synth",
+      "accent": "#f59e0b",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/stage37.png",
+      "upstream": "https://github.com/williamteclado/stage37",
+      "releaseUrl": "https://github.com/williamteclado/stage37/releases/tag/v1.2.2",
+      "summary": "Live stage-keyboard firmware built specifically for SMK-37 by @williamteclado — 16 instant sounds on top pads (grand/DX/electric pianos, Leslie organ, strings, pads, leads), dual-layer blending on bottom pads, arp/chords & MIDI controller mode.",
+      "controls": {
+        "keys": "37 velocity keys with instant dual-layer splits & blends",
+        "pads": "Top 8 pads select main patches; bottom 8 pads toggle live second layer",
+        "faders": "4 faders for main/layer mix, cutoff, reverb & volume",
+        "wheels": "Pitch Bend, Mod Wheel & dedicated PATCH MIDI controller mode"
+      },
+      "packages": {
+        "pro": "./firmware/community/stage37-1.2.2-smk37-pro.fwsc",
+        "elite": "./firmware/community/stage37-1.2.2-smk37-elite.fwsc"
+      },
+      "audio": "./audio/stage37.mp3"
+    },
+    {
+      "id": "aura",
+      "name": "AURA Keys",
+      "version": "2.6.8",
+      "badge": "new",
+      "origin": "community",
+      "author": "ledixplugins",
+      "category": "synth",
+      "accent": "#a855f7",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/aura.png",
+      "upstream": "https://github.com/ledixplugins/aura-smk37",
+      "releaseUrl": "https://github.com/ledixplugins/aura-smk37/releases/tag/v2.6.8",
+      "summary": "Performance analog synthesizer built for SMK-37 Pro by @ledixplugins (based on FMini-1) — 28 curated gig-ready patches (deep subs, basses, leads, pads & arps), 3 oscillators, 24 dB ladder filter & dual envelopes.",
+      "controls": {
+        "keys": "37 velocity keys across 28 curated live patches",
+        "pads": "16 RGB pads for instant preset recall & FX toggles",
+        "faders": "4 faders for ladder filter cutoff, resonance, envelope & level",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/aura-2.6.8-smk37-pro.fwsc"
+      },
+      "audio": "./audio/aura.mp3"
+    },
+    {
+      "id": "smk37-mpc",
+      "name": "SMK-37 MPC",
+      "version": "1.0",
+      "badge": "new",
+      "origin": "community",
+      "author": "Elpakozaurus",
+      "category": "drums",
+      "accent": "#ef4444",
+      "ready": true,
+      "testedOnHardware": true,
+      "image": "./img/smk37-mpc.png",
+      "upstream": "https://github.com/Elpakozaurus/smk37-mpc",
+      "releaseUrl": "https://github.com/Elpakozaurus/smk37-mpc/releases/tag/setup-1.0",
+      "summary": "Dedicated Akai MPC controller firmware for M-Vave SMK-37 Pro by @Elpakozaurus — turns the 16 RGB pads, encoders, faders & transport into a tight plug-and-play Akai MPC hardware surface.",
+      "controls": {
+        "keys": "37 velocity keys mapped for MPC melodic & chromatic play",
+        "pads": "16 RGB MPC drum pads with bank & transport feedback",
+        "faders": "4 faders & 8 Q-Link style encoders for MPC automation",
+        "wheels": "Pitch Bend & Mod Wheel"
+      },
+      "packages": {
+        "pro": "./firmware/community/smk37-mpc-1.0-pro.fwsc"
       }
     }
   ]

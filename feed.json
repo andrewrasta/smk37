@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-26",
   "items": [
+    {
+      "date": "2026-12-26",
+      "tag": "Firmware",
+      "title": "SMK-37 DOOM, Pocket GammaWave, MONK-1, Bytemania, Glitchbox & REGGAE-OS",
+      "author": "andrewrasta",
+      "url": "https://andrewrasta.github.io/smk37/",
+      "highlight": "Six wild new SMK-37 Rasta Ports (Pro, Elite & MKE-P37) plus major flagship upgrades to SPAMPY v2.0, CoralFlower v8.1, FM1 Quest v0.9, NOIZ DEMONS v666.1, Unholy Union v0.2.4, PurpleMonkey v0.12 & FiMba-1 v0.7.0."
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "Firmware",
+      "title": "SLOOP 3 v3.4.4, Stage 37 v1.2.2, AURA Keys v2.6.8 & SMK-37 MPC v1.0",
+      "author": "JFUnna-Ruan / williamteclado / ledixplugins / Elpakozaurus",
+      "url": "https://andrewrasta.github.io/smk37/",
+      "highlight": "Four native SMK-37 community releases added to Community Picks alongside fm1-dock & KLINGKLANG v1.1.3 — bringing the Hub to 75 verified live firmwares."
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "Feature",
+      "title": "SMK-37 Hub Superpowers — Real WASM MP3 previews, inline live simulator & side-by-side compare",
+      "author": "andrewrasta",
+      "url": "https://andrewrasta.github.io/smk37/",
+      "highlight": "Audition 68 firmwares straight on their cards with real pi32v2 WASM-rendered MP3 audio clips, launch any synth inside an inline simulator modal, and compare up to 3 firmwares side by side."
+    },
     {
       "date": "2026-12-08",
       "tag": "Firmware",
