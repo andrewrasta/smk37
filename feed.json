@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "items": [
+    {
+      "date": "2026-12-27",
+      "tag": "Hub",
+      "featured": true,
+      "title": "SMK-37 Elite WebMIDI OTA Fix, 37-Key Mapping Fix (Elements & LOOM-8) & Self-Hosted Simulator",
+      "author": "andrewrasta",
+      "url": "https://andrewrasta.github.io/smk37/sim/",
+      "fwId": "elements",
+      "highlight": "Fixed false ERROR (mismatch) flashing fm1-base firmwares (LOOM-8 SD, LOOM-8, RemoteFM1) on SMK-37 Elite via extended HS_FULL handshake; fixed the bottom 5 & top 5 SMK-37 keys (C3–E3, G#5–C6) on Elements 1.0.3, LOOM-8 0.44 & LOOM-8 SD 0.44; moved the live WebAssembly Simulator + Remote Play onto /smk37/sim/ with AC791N COPEX CPU support so all 94 firmwares run live in-browser; verified LOOM-8 SD on real SMK-37 Elite hardware + linked Card Samples microSD installer."
+    },
     {
       "date": "2026-12-26",
       "tag": "Hub",
@@ -60,14 +70,6 @@
       "highlight": "Launch instant .tar RAM apps (Wii-style picker, mp3, slots, share, tone) straight from an m-bootloader SD card or M-Flasher run-ram without rewriting flash. Featured with direct downloads in Tools & Ecosystem."
     },
     {
-      "date": "2026-12-25",
-      "tag": "Firmware",
-      "title": "H\u00fcgelton Fune v0.0.4-alpha \u2014 Early Experimental Release (Stock Bootloader Only)",
-      "author": "hugelton",
-      "url": "https://github.com/hugelton/Fune/releases/latest",
-      "highlight": "Early alpha from the creators of Felucca. Note: v0.0.4-alpha currently requires M-VAVE's original stock bootloader and refuses custom bootloaders or WASM emulation, so keep an eye on future builds before flashing over m-bootloader."
-    },
-    {
       "date": "2026-12-26",
       "tag": "Hub",
       "featured": false,
@@ -76,6 +78,14 @@
       "url": "https://github.com/andrewrasta/smk37",
       "fwId": "fm1doom",
       "highlight": "Now 80 verified live firmwares (44 Rasta Ports + 36 Community Picks) with 73 real WASM stereo MP3 previews, inline live simulator modal, side-by-side compare, live WebMIDI Hardware Tester, shareable deep-links, nightly upstream radar, and offline PWA support."
+    },
+    {
+      "date": "2026-12-25",
+      "tag": "Firmware",
+      "title": "H\u00fcgelton Fune v0.0.4-alpha \u2014 Early Experimental Release (Stock Bootloader Only)",
+      "author": "hugelton",
+      "url": "https://github.com/hugelton/Fune/releases/latest",
+      "highlight": "Early alpha from the creators of Felucca. Note: v0.0.4-alpha currently requires M-VAVE's original stock bootloader and refuses custom bootloaders or WASM emulation, so keep an eye on future builds before flashing over m-bootloader."
     },
     {
       "date": "2026-12-25",

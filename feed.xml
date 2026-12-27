@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>SMK-37 Firmware Hub — Updates &amp; Radar</title>
+  <subtitle>New FM-1 to SMK-37 firmware ports, WebMIDI flasher upgrades, simulator milestones, and M-Vave SMK-37 ecosystem news by Andrew Rasta.</subtitle>
+  <id>https://andrewrasta.github.io/smk37/feed.xml</id>
+  <link href="https://andrewrasta.github.io/smk37/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://andrewrasta.github.io/smk37/#feed" rel="alternate" type="text/html"/>
+  <updated>2026-12-27T12:00:00Z</updated>
+  <author><name>Andrew Rasta (@andrewrasta)</name><uri>https://github.com/andrewrasta</uri></author>
+  <entry>
+    <id>urn:smk37-hub:2026-12-27:smk-37-elite-webmidi-ota-fix-37-key-mapping-fix-</id>
+    <title>[Hub] SMK-37 Elite WebMIDI OTA Fix, 37-Key Mapping Fix (Elements &amp; LOOM-8) &amp; Self-Hosted Simulator</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=elements" rel="alternate" type="text/html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Fixed false ERROR (mismatch) flashing fm1-base firmwares (LOOM-8 SD, LOOM-8, RemoteFM1) on SMK-37 Elite via extended HS_FULL handshake; fixed the bottom 5 &amp; top 5 SMK-37 keys (C3–E3, G#5–C6) on Elements 1.0.3, LOOM-8 0.44 &amp; LOOM-8 SD 0.44; moved the live WebAssembly Simulator + Remote Play onto /smk37/sim/ with AC791N COPEX CPU support so all 94 firmwares run live in-browser; verified LOOM-8 SD on real SMK-37 Elite hardware + linked Card Samples microSD installer.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:community-requests-mega-drop-94-firmwares-remote</id>
+    <title>[Hub] Community Requests Mega-Drop (94 Firmwares!): Remote Play (No-Flash), Hardware TRS MIDI OUT, LOOM-8 SD, Elements DUO, BIGORNA &amp; Contagion!</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=remotefm1" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Built straight from r/MVaveFM1 community requests: 5 brand-new SMK-37 builds (RemoteFM1 0.4.1 + Hub Remote Play No-Flash bridge, LOOM-8 SD 0.44 with m-card microSD support, Elements 1.0.3 with wireless BLE DUO, BIGORNA BUILD 125 Digitone-II style 6-track groovebox, Contagion 1.2 8-voice dual-core Virus wavetable synth), LOOM-8 upgraded v0.25 -&gt; v0.44, Hardware 3.5mm TRS MIDI OUT (PC7 @ 31,250 baud) added to CoralFlower, FM1Chord, OXIDE &amp; new ports, plus 36-block .fwsc Web Flasher fix &amp; Windows Stall Guard!</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:hardware-3-5mm-trs-midi-out-pc7-for-mpc-standalo</id>
+    <title>[Feature] Hardware 3.5mm TRS MIDI OUT (PC7) for MPC Standalone + Remote Play (No-Flash) Bridge</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=coralflower" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>andrewrasta / Quixotic7</name></author>
+    <category term="Feature"/>
+    <summary>Play CoralFlower 8.1, FM1Chord 1.0, OXIDE 1.4, Elements 1.0.3, LOOM-8 0.44, BIGORNA 125 &amp; Contagion 1.2 directly into Akai MPC or hardware synths over the SMK-37's 3.5mm TRS MIDI OUT jack (no computer needed!). Or flash RemoteFM1 0.4.1 once and hot-swap all 94 Hub firmwares live on your real SMK-37 screen &amp; controls with zero flashing.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:loom-8-0-44-loom-8-sd-m-card-elements-1-0-3-duo-</id>
+    <title>[Firmware] LOOM-8 0.44 &amp; LOOM-8 SD (m-card), Elements 1.0.3 DUO, BIGORNA 125 &amp; Contagion 1.2 Arrive on SMK-37</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=loom-card" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>andrewrasta / charlesvestal / benwager / nzimas / Kayman18</name></author>
+    <category term="Firmware"/>
+    <summary>Full Pro / Elite / MKE-P37 ports: LOOM-8 jumps from v0.25 to v0.44 alongside LOOM-8 SD with native SMK-37 m-card SPI1 microSD support, Elements 1.0.3 brings wireless BLE DUO + 16 RGB pad FX, BIGORNA brings 6-track dual-core FM/DRUM/WAVY/HIVE synthesis, and Contagion brings 1,525 Virus A/B/C wavetable presets with 37-key velocity.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:89-verified-firmwares-wave-fm1-gm-oxide-winampfm</id>
+    <title>[Hub] 89 Verified Firmwares Wave: FM1-GM, OXIDE, winampFM + 6 Native Picks + DX7 .syx Sender &amp; Gig Pack .zip!</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=winampfm" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>3 brand-new Rasta Ports (FM1-GM 1.2.0 128-patch GM ROMpler, OXIDE 1.4 self-playing piano &amp; aging tape loops, winampFM 0.12 dual-core Winamp 2.x groovebox), 3 port upgrades (OPN-1 2.0.1, SID-1 1.0.1, FuMi-1 1.1.1), 6 native community drops (OrganVave, SQ-80, SLOOP Pro, Clipper Pro, Amber 37, Telegram 101), plus built-in DX7 .syx Bank Sender, Velocity Heatmap, and One-Click Gig Pack .zip!</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:native-smk-37-wave-organvave-1-1-0-sq-80-sloop-p</id>
+    <title>[Firmware] Native SMK-37 Wave: OrganVave 1.1.0, SQ-80, SLOOP Pro, Clipper Pro, Amber 37 &amp; Telegram 101</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=organvave" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>ruppert / leonardolopezchavira / isod89 / TexasRADIO</name></author>
+    <category term="Firmware"/>
+    <summary>Six freshly audited native community firmwares join the Hub: setBfree Hammond B3 drawbar organ (OrganVave), Ensoniq SQ-80 wavetable synth, SLOOP Pro 2.8.4, Clipper Pro 1.3, Amber 37, and TexasRADIO's Telegram 101.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:m-apps-instant-rust-ram-apps-for-m-bootloader-la</id>
+    <title>[Bootloader] m-apps (Instant Rust RAM Apps for m-bootloader) — Launcher, MP3 Player &amp; Slot Switcher</title>
+    <link href="https://github.com/jvitkauskas/m-apps/releases/latest" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>jvitkauskas</name></author>
+    <category term="Bootloader"/>
+    <summary>Launch instant .tar RAM apps (Wii-style picker, mp3, slots, share, tone) straight from an m-bootloader SD card or M-Flasher run-ram without rewriting flash. Featured with direct downloads in Tools &amp; Ecosystem.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-26:smk-37-hub-mega-release-80-live-firmwares-73-was</id>
+    <title>[Hub] SMK-37 Hub Mega-Release: 80 Live Firmwares, 73 WASM Audio Previews, Inline Sim, MIDI Tester &amp; Offline PWA</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=fm1doom" rel="alternate" type="text/html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Now 80 verified live firmwares (44 Rasta Ports + 36 Community Picks) with 73 real WASM stereo MP3 previews, inline live simulator modal, side-by-side compare, live WebMIDI Hardware Tester, shareable deep-links, nightly upstream radar, and offline PWA support.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-25:h-gelton-fune-v0-0-4-alpha-early-experimental-re</id>
+    <title>[Firmware] Hügelton Fune v0.0.4-alpha — Early Experimental Release (Stock Bootloader Only)</title>
+    <link href="https://github.com/hugelton/Fune/releases/latest" rel="alternate" type="text/html"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <author><name>hugelton</name></author>
+    <category term="Firmware"/>
+    <summary>Early alpha from the creators of Felucca. Note: v0.0.4-alpha currently requires M-VAVE's original stock bootloader and refuses custom bootloaders or WASM emulation, so keep an eye on future builds before flashing over m-bootloader.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-25:fm1-dock-v1-2-0-klingklang-zero-crackle-audio-en</id>
+    <title>[Feature] fm1-dock v1.2.0 &amp; KLINGKLANG — Zero-crackle audio engine + community modules</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=fm1dock" rel="alternate" type="text/html"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <author><name>joakimeriksson</name></author>
+    <category term="Feature"/>
+    <summary>Major Christmas update to the hot-swappable synth dock eliminates audio crackle and opens flash-slot module support to community-built synths alongside updated KLINGKLANG packs.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-25:stage-37-v1-2-2-native-live-stage-workstation-fo</id>
+    <title>[Firmware] Stage 37 v1.2.2 — Native live-stage workstation for SMK-37 Pro &amp; Elite</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=stage37" rel="alternate" type="text/html"/>
+    <updated>2026-12-25T12:00:00Z</updated>
+    <author><name>williamteclado</name></author>
+    <category term="Firmware"/>
+    <summary>Open-source performance firmware designed specifically for gigging keyboardists on SMK-37 Pro &amp; Elite with fast patch recall, splits/layers, and stage controls — now installable directly on this Hub.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-24:rainfm-v1-22-loupe-v0-9-fresh-open-smk-37-synth-</id>
+    <title>[Firmware] RainFM v1.22 &amp; Loupe v0.9 — Fresh open SMK-37 synth &amp; standalone looper now on Hub</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=loupe" rel="alternate" type="text/html"/>
+    <updated>2026-12-24T12:00:00Z</updated>
+    <author><name>hericdk / marius-tarceatu</name></author>
+    <category term="Firmware"/>
+    <summary>RainFM brings a bilingual (English/Portuguese) open synth to SMK-37 Pro, while Loupe introduces a dedicated multi-track looper firmware for Pro, Elite &amp; MKE-P37 — both verified and installable in Community Picks.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-24:aura-keys-v2-6-8-sloop-3-v3-4-4-daw-mode-native-</id>
+    <title>[Firmware] AURA Keys v2.6.8 &amp; SLOOP 3 v3.4.4 (DAW Mode) — Native SMK-37 wave</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=sloop3" rel="alternate" type="text/html"/>
+    <updated>2026-12-24T12:00:00Z</updated>
+    <author><name>ledixplugins / JFUnna-Ruan</name></author>
+    <category term="Firmware"/>
+    <summary>SLOOP 3 arrives natively on SMK-37 Pro &amp; Elite with a brand-new DAW mode, alongside AURA Keys v2.6.8 for lush polyphonic keys — both verified and ready to flash in Community Picks.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-22:smk-37-mpc-v1-0-turn-your-smk-37-pro-into-an-aka</id>
+    <title>[Firmware] SMK-37 MPC v1.0 — Turn your SMK-37 Pro into an Akai MPC controller</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=smk37-mpc" rel="alternate" type="text/html"/>
+    <updated>2026-12-22T12:00:00Z</updated>
+    <author><name>Elpakozaurus</name></author>
+    <category term="Firmware"/>
+    <summary>Dedicated SMK-37 Pro controller firmware paired with a matching Akai MPC profile and setup bundle for tactile pad/knob/fader beatmaking — now in Community Picks.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-22:felucca-v1-8-6-core-engine-milestone-powering-do</id>
+    <title>[Feature] Felucca v1.8.6 — Core engine milestone powering dozens of SMK-37 forks</title>
+    <link href="https://github.com/hugelton/Felucca/releases/tag/v1.8.6" rel="alternate" type="text/html"/>
+    <updated>2026-12-22T12:00:00Z</updated>
+    <author><name>hugelton</name></author>
+    <category term="Feature"/>
+    <summary>Upstream Felucca reaches v1.8.6 (860+ GitHub stars), bringing stability, DSP, and platform refinements across the open-source AC791N synth ecosystem.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-21:experimental-midi-2-0-firmware-for-m-vave-smk-37</id>
+    <title>[Feature] Experimental MIDI 2.0 firmware for M-VAVE SMK-37</title>
+    <link href="https://github.com/Psychlist1972/smk37-midi2" rel="alternate" type="text/html"/>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <author><name>Psychlist1972</name></author>
+    <category term="Feature"/>
+    <summary>Windows MIDI Services lead Pete Brown opens an experimental MIDI 2.0 firmware repo for the M-VAVE SMK-37 exploring high-resolution MIDI 2.0 UMP messaging on AC791N hardware.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-21:fm1-emu-v0-6-1-smk37-live-updated-daw-plugin-liv</id>
+    <title>[Tool] fm1-emu v0.6.1 &amp; smk37-live — Updated DAW plugin + live SMK-37 MIDI visualizer</title>
+    <link href="https://github.com/joakimeriksson/fm1-emu/releases/tag/v0.6.1" rel="alternate" type="text/html"/>
+    <updated>2026-12-21T12:00:00Z</updated>
+    <author><name>joakimeriksson / carlos-burelo</name></author>
+    <category term="Tool"/>
+    <summary>fm1-emu v0.6.1 sharpens AU/VST3/CLAP and WASM emulation (430+ stars), while smk37-live debuts a browser live visualizer showing SMK-37 keys, pads, knobs, and note flow in real time.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-20:m-flasher-v0-13-0-faster-1-mib-backups-m-bootloa</id>
+    <title>[Tool] M-Flasher v0.13.0 — Faster 1 MiB backups &amp; m-bootloader installs</title>
+    <link href="https://github.com/jvitkauskas/m-flasher/releases/tag/v0.13.0" rel="alternate" type="text/html"/>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <author><name>jvitkauskas</name></author>
+    <category term="Tool"/>
+    <summary>Updated cross-platform backup and restore utility (420+ stars) for saving full 1 MiB SMK-37 flash dumps, restoring factory calibration, and installing m-bootloader.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-20:frodhes-v1-0-1-physical-model-rhodes-vibraphone-</id>
+    <title>[Firmware] Frodhes v1.0.1 — Physical-model Rhodes, Vibraphone &amp; Marimba updated</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=frodhes" rel="alternate" type="text/html"/>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <author><name>leonardoMirabal</name></author>
+    <category term="Firmware"/>
+    <summary>Fresh update to the expressive physically-modeled electric piano, vibraphone, and marimba supporting SMK-37 Pro, Elite, and MKE-P37.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-19:tlbx-1-wave-2-tape-deck-syndrm-hexr-master-stage</id>
+    <title>[Firmware] TLBX-1 Wave 2 (Tape-Deck, SynDrm, HexR) &amp; Master Stage for SMK-37 Pro</title>
+    <link href="https://github.com/MMI-Studios/tlbx1-tapedeck-smk37" rel="alternate" type="text/html"/>
+    <updated>2026-12-19T12:00:00Z</updated>
+    <author><name>MMI-Studios / claudiocluz-creator</name></author>
+    <category term="Firmware"/>
+    <summary>MMI-Studios releases three more standalone TLBX-1 engines for SMK-37 Pro (Tape-Deck, SynDrm, HexR), while Master Stage adds another live-gigging firmware with a companion WebMIDI editor.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-15:fm1buddy-v0-1-51-updates-for-the-15-no-solder-es</id>
+    <title>[Hardware] fm1buddy v0.1.51 — Updates for the $15 no-solder ESP32-S3 touchscreen box</title>
+    <link href="https://github.com/konsumer/fm1buddy/releases/tag/v0.1.51" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <author><name>konsumer</name></author>
+    <category term="Hardware"/>
+    <summary>New firmware release for the Freenove 2.8" ESP32-S3 pocket companion controller, patch manager, and standalone flasher for SMK-37 and FM-1.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-10:classic-tabby-v1-7-5-linux-buildable-fork-of-m-v</id>
+    <title>[Firmware] Classic Tabby v1.7.5 — Linux-buildable fork of M-VAVE smk37_open (BT Audio &amp; BLE MIDI)</title>
+    <link href="https://github.com/SeattleUser0/classic-tabby" rel="alternate" type="text/html"/>
+    <updated>2026-12-10T12:00:00Z</updated>
+    <author><name>SeattleUser0</name></author>
+    <category term="Firmware"/>
+    <summary>Performance-oriented fork of M-VAVE's official SMK37 OPEN V01 firmware (keeping Bluetooth Audio, BLE MIDI, and Pad Aftertouch) with clean Linux builds.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-07:openvalive-v0-3-7-smk-37-native-live-first-va-sy</id>
+    <title>[Firmware] OpenVALive v0.3.7 SMK-37 — Native live-first VA synth &amp; drum machine</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=openvalive" rel="alternate" type="text/html"/>
+    <updated>2026-12-07T12:00:00Z</updated>
+    <author><name>Tom-Rfid</name></author>
+    <category term="Firmware"/>
+    <summary>Open-source virtual analog synth and drum machine designed specifically for live performance on SMK-37 Pro and Elite — now verified and flashable right from Community Picks.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-06:smksynth-v1-4-3-obervave-analog-polysynth-jiant-</id>
+    <title>[Firmware] SMKSYNTH v1.4.3 — OberVave analog polysynth + JIANT DRUM-X hybrid</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=smksynth" rel="alternate" type="text/html"/>
+    <updated>2026-12-06T12:00:00Z</updated>
+    <author><name>4t59m4f784-creator</name></author>
+    <category term="Firmware"/>
+    <summary>Performance-focused SMK-37 Pro &amp; Elite firmware combining OberVave's 8-voice analog polysynth with JIANT's DRUM-X percussion engine and Wireless MIDI — now live in Community Picks.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-06:fmini-1-auto-sustain-pedal-polarity-open-source-</id>
+    <title>[Feature] FMini-1 — Auto sustain-pedal polarity + open-source BLE MIDI branch</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=fmini-1" rel="alternate" type="text/html"/>
+    <updated>2026-12-06T12:00:00Z</updated>
+    <author><name>ruppert</name></author>
+    <category term="Feature"/>
+    <summary>Detects sustain pedal polarity automatically at power-on on SMK-37, plus an active pure open-source BLE MIDI branch (feat/ble-midi).</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-06:hv-303-telegram-101-acid-basslines-sh-101-808-on</id>
+    <title>[Firmware] HV-303 &amp; Telegram 101 — Acid basslines &amp; SH-101/808 on SMK-37</title>
+    <link href="https://github.com/TexasRADIO/smk37-elite-firmware" rel="alternate" type="text/html"/>
+    <updated>2026-12-06T12:00:00Z</updated>
+    <author><name>HanzVolt / TexasRADIO</name></author>
+    <category term="Firmware"/>
+    <summary>Two dedicated analog/acid builds: HV-303 (circuit-modeled standalone TB-303) and Telegram 101 (SH-101 lead + Dillo acid bass + 808 for Pro, Elite &amp; MKE-P37).</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-05:m-bootloader-v3-1-unbrickable-recovery-menu-midi</id>
+    <title>[Bootloader] m-bootloader v3.1 — Unbrickable recovery menu, MIDI mode &amp; trimdat guard</title>
+    <link href="https://github.com/jvitkauskas/m-bootloader" rel="alternate" type="text/html"/>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <author><name>jvitkauskas</name></author>
+    <category term="Bootloader"/>
+    <summary>MIT Rust replacement bootloader for SMK-37 Pro/Elite (110+ stars): hold SEQ PLAY for Recovery/MIDI mode, SEQ REC for Download mode, automatic factory trimdat calibration guard, and optional FAT32 SD card boot.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-05:sanfona-smktron-creative-niche-instruments-built</id>
+    <title>[Firmware] Sanfona &amp; SMKTRON — Creative niche instruments built for 37 keys + 16 pads</title>
+    <link href="https://github.com/saulofilho/sanfona-firmware" rel="alternate" type="text/html"/>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <author><name>saulofilho / 4t59m4f784-creator</name></author>
+    <category term="Firmware"/>
+    <summary>Sanfona turns the SMK-37 Pro into a Brazilian Forró accordion (37 melody keys + 16 bass/chord pads), while SMKTRON brings lo-fi Mellotron tape sounds to the SMK-37.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-12-04:smk37-firmware-manager-android-companion-app-for</id>
+    <title>[Tool] smk37-firmware-manager — Android companion app for SMK-37</title>
+    <link href="https://github.com/gybe808-dotcom/smk37-firmware-manager" rel="alternate" type="text/html"/>
+    <updated>2026-12-04T12:00:00Z</updated>
+    <author><name>gybe808-dotcom</name></author>
+    <category term="Tool"/>
+    <summary>Manage and flash SMK-37 firmwares straight from an Android phone over USB OTG.</summary>
+  </entry>
+  <entry>
+    <id>urn:smk37-hub:2026-11-27:smk37-calibration-inspector-visualize-your-0xc10</id>
+    <title>[Tool] smk37-calibration-inspector — Visualize your 0xC1000 trimdat curves in Chrome</title>
+    <link href="https://github.com/FartyPants/smk37-calibration-inspector" rel="alternate" type="text/html"/>
+    <updated>2026-11-27T12:00:00Z</updated>
+    <author><name>FartyPants</name></author>
+    <category term="Tool"/>
+    <summary>Browser WebMIDI &amp; 1 MiB backup inspector that reads and plots your physical SMK-37's factory key, pad, and wheel calibration curves.</summary>
+  </entry>
+</feed>

@@ -25,6 +25,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./img/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="./img/logo-smk37.svg">
+<link rel="alternate" type="application/atom+xml" title="SMK-37 Firmware Hub Updates" href="./feed.xml">
 <script>
   try {
     const t = localStorage.getItem("smk37_theme");
@@ -495,13 +496,18 @@
     margin-bottom: 14px;
   }
   .radar-strip-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     margin-bottom: 10px; font-size: 13px; font-weight: 700;
   }
-  .radar-strip-head button {
+  .radar-strip-acts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .radar-strip-head button, .radar-strip-head a.rs-rss {
     background: none; border: none; color: var(--cyan); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0;
   }
-  .radar-strip-head button:hover { text-decoration: underline; }
+  .radar-strip-head button:hover, .radar-strip-head a.rs-rss:hover { text-decoration: underline; }
+  .radar-mini.is-hub {
+    border-color: rgba(66, 245, 245, 0.35);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface2) 90%, #42f5f5), color-mix(in srgb, var(--surface2) 92%, #a855f7));
+  }
   .radar-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
@@ -1907,7 +1913,7 @@
       🎹 Firmwares <span id="tabFwCount" class="tcount">94</span>
     </button>
     <button class="tab" data-tab="feed" role="tab" aria-selected="false" type="button">
-      📰 SMK-37 Radar <span id="tabFeedCount" class="tcount">29</span>
+      📰 Updates &amp; Radar <span id="tabFeedCount" class="tcount">30</span>
     </button>
     <button class="tab" data-tab="tools" role="tab" aria-selected="false" type="button">
       🛠 Tools &amp; Ecosystem <span id="tabToolsCount" class="tcount">28</span>
@@ -1933,8 +1939,12 @@
   <section id="panel-firmwares" class="tab-panel active">
     <div id="radarStrip" class="radar-strip" style="display:none">
       <div class="radar-strip-head">
-        <span>📡 Latest on SMK-37 Radar</span>
-        <button id="radarViewAll" type="button">View all updates →</button>
+        <span>📡 Latest Hub &amp; SMK-37 Updates</span>
+        <div class="radar-strip-acts">
+          <button id="radarHubOnly" type="button" title="Filter to Andrew Rasta's Hub updates &amp; port drops">⚡ Hub Changelog</button>
+          <a class="rs-rss" href="./feed.xml" target="_blank" rel="noopener" title="Subscribe via Atom/RSS feed">RSS</a>
+          <button id="radarViewAll" type="button">View all updates →</button>
+        </div>
       </div>
       <div id="radarMiniGrid" class="radar-cards"></div>
     </div>
@@ -2191,9 +2201,10 @@
   <!-- TAB 2: SMK-37 RADAR / FEED -->
   <section id="panel-feed" class="tab-panel">
     <div class="section-bar">
-      <h2>SMK-37 Community Radar <span id="feedUpdated" class="badge hw">Updated</span></h2>
+      <h2>Hub Updates &amp; SMK-37 Radar <span id="feedUpdated" class="badge hw">Updated</span></h2>
       <div class="toolbar-right">
-        <input id="feedSearch" class="search-box" type="search" placeholder="Search radar news..." aria-label="Search radar news">
+        <a class="pill-link" href="./feed.xml" target="_blank" rel="noopener" title="Atom / RSS feed of Hub updates">📡 RSS / Atom</a>
+        <input id="feedSearch" class="search-box" type="search" placeholder="Search updates &amp; radar..." aria-label="Search radar news">
       </div>
     </div>
     <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px">Live pulse &amp; curated highlights of the newest SMK-37 firmwares, updates, bootloaders, tools, and hardware mods across GitHub.</p>
@@ -2561,6 +2572,7 @@ const $faqJump = document.getElementById("faqJump");
 const $radarStrip = document.getElementById("radarStrip");
 const $radarMiniGrid = document.getElementById("radarMiniGrid");
 const $radarViewAll = document.getElementById("radarViewAll");
+const $radarHubOnly = document.getElementById("radarHubOnly");
 const $feedList = document.getElementById("feedList");
 const $feedFilters = document.getElementById("feedFilters");
 const $feedUpdated = document.getElementById("feedUpdated");
@@ -3127,7 +3139,18 @@ applyViewMode(viewMode);
 $viewGrid.addEventListener("click", () => applyViewMode("grid"));
 $viewCompact.addEventListener("click", () => applyViewMode("compact"));
 $fwSort.addEventListener("change", (e) => { sortBy = e.target.value; renderFirmwares(); });
-$radarViewAll.addEventListener("click", () => switchTab("feed"));
+$radarViewAll.addEventListener("click", () => {
+  activeFeedTag = "all";
+  renderFeed();
+  switchTab("feed");
+});
+if ($radarHubOnly) {
+  $radarHubOnly.addEventListener("click", () => {
+    activeFeedTag = "Hub";
+    renderFeed();
+    switchTab("feed");
+  });
+}
 $faqJump.addEventListener("click", (e) => {
   e.preventDefault();
   switchTab("firmwares", false);
@@ -3801,14 +3824,15 @@ function renderRadarStrip(items) {
   $radarMiniGrid.innerHTML = "";
   top.forEach((it) => {
     const a = document.createElement("a");
-    a.className = "radar-mini";
+    a.className = "radar-mini" + (it.tag === "Hub" ? " is-hub" : "");
     a.href = it.url;
     a.target = "_blank";
     a.rel = "noopener";
     const cls = TAG_CLASS[it.tag] || "";
+    const tagLbl = it.tag === "Hub" ? "⚡ Hub Update" : it.tag;
     a.innerHTML = `
       <div class="radar-mini-top">
-        <span class="badge ${cls}">${it.tag}</span>
+        <span class="badge ${cls}">${tagLbl}</span>
         <span>${it.date}</span>
       </div>
       <strong>${it.title} ↗</strong>
@@ -3955,7 +3979,7 @@ function renderFeed() {
     b.type = "button";
     b.className = "chip" + (activeFeedTag === t ? " on" : "");
     const cnt = t === "all" ? items.length : items.filter((i) => i.tag === t).length;
-    b.textContent = t === "all" ? `All (${cnt})` : `${t} (${cnt})`;
+    b.textContent = t === "all" ? `All (${cnt})` : t === "Hub" ? `⚡ Hub Updates (${cnt})` : `${t} (${cnt})`;
     b.onclick = () => { activeFeedTag = t; renderFeed(); };
     $feedFilters.appendChild(b);
   });
