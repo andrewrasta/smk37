@@ -8,6 +8,9 @@
 // asks, we answer": cmd 0x30 read requests on the logical image.
 
 const HS_QUERY = [0xF0, 0x00, 0x32, 0x45, 0x00, 0x00, 0x00, 0x40, 0x7F, 0xF7];
+// Extended handshake (body 0x01): newer fm1-base / felucca-bsp firmwares answer plain HS_QUERY with
+// NAME_ + first 3 digits (for M-UPGRADE 3.11) and answer HS_FULL with their complete product identity.
+const HS_FULL  = [0xF0, 0x00, 0x32, 0x45, 0x08, 0x00, 0x00, 0x40, 0x00, 0x7E, 0x01, 0xF7];
 const UPGRADE = [0xF0, 0x22, 0x24, 0x35, 0x7F, 0xF7];
 const MAXDATA = 512;
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -127,19 +130,37 @@ class Link {
   close() { this.input.onmidimessage = null; }
 }
 
+async function askIdentity(link, query, ms) {
+  if (!link.send(query)) return null;
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const p = await link.read(end - Date.now());
+    if (!p) break;
+    const id = parseIdentity(p);
+    if (id) return id;
+  }
+  return null;
+}
+
 async function handshake(link, tries = 3, ms = 1000) {
   link.drain();
   for (let t = 0; t < tries; t++) {
-    if (!link.send(HS_QUERY)) return null;
-    const end = Date.now() + ms * (1 + t);         // (0.9.11) a little longer each try
-    while (Date.now() < end) {
-      const p = await link.read(end - Date.now());
-      if (!p) break;
-      const id = parseIdentity(p);
-      if (id) return id;
+    const id = await askIdentity(link, HS_QUERY, ms * (1 + t)); // (0.9.11) a little longer each try
+    if (!id) continue;
+    // Follow up with HS_FULL when a non-loader firmware replies with NAME_ + 3 digits (e.g. "SMK-37 Elite_600")
+    if (!IS_OTA(id) && /^[^_]+_\d{3}$/.test(id.text)) {
+      const full = await askIdentity(link, HS_FULL, 600);
+      if (full && full.model === id.model && full.text.startsWith(id.text)) return full;
     }
+    return id;
   }
   return null;
+}
+
+function identityMatches(reported, expected) {
+  if (reported === expected) return true;
+  // Fallback if HS_FULL packet was dropped on a noisy hub: accept exact 3-digit M-UPGRADE prefix match
+  return /^[^_]+_\d{3}$/.test(reported) && expected.startsWith(reported);
 }
 
 
@@ -284,7 +305,7 @@ export class Updater {
     const back = await this.waitFor((id) => !IS_OTA(id), this.t.back);
     if (!back) throw fail("noreturn", "the device did not come back: power-cycle it");
     back.link.close();
-    if (back.id.text !== product) throw fail("mismatch", `installed, but the device reports ${back.id.text}`, back.id.text);
+    if (!identityMatches(back.id.text, product)) throw fail("mismatch", `installed, but the device reports ${back.id.text}`, back.id.text);
     step("done", back.id.text);
     return back.id.text;
   }
@@ -319,7 +340,7 @@ export class Updater {
       const back = await this.waitFor((id) => !IS_OTA(id) && sameModel(id.model, model), this.t.back);
       if (!back) throw fail("noreturn", "The FM-1 did not return after resuming the write.");
       back.link.close();
-      if (back.id.text !== product) throw fail("mismatch", "The FM-1 reports a different firmware after resuming.", back.id.text);
+      if (!identityMatches(back.id.text, product)) throw fail("mismatch", "The FM-1 reports a different firmware after resuming.", back.id.text);
       step("done", back.id.text);
     }
     return true;
