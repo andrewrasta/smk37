@@ -10,7 +10,7 @@ import { Package, productOf } from "./fm1pkg.js";
 const FWSC_MAX_BYTES = 800000;
 const SRAM_BASE = 0x01C00000;
 const SRAM_TOP = 0x01C80000;
-const EMU_BASE = "https://andrewrasta.github.io/fm1-emu/smk37/";
+const EMU_BASE = "./sim/";
 
 let cachedWasmBytes = null;
 let cachedJitImports = null;
@@ -31,11 +31,17 @@ export async function auditFwscBytes(u8, fileName = "firmware.fwsc") {
     return { status: "FAIL", meta, checks };
   }
 
-  // 1. Parse UFW / JLFS via fm1pkg.js (verifies UFW header CRC, entry CRC, JLFS CRCs)
+  // 1. Parse UFW / JLFS via fm1pkg.js (verifies UFW header CRC, entry CRC, JLFS CRCs & AC791N chip key)
   let pkg = null;
   try {
     pkg = new Package(u8);
+    const keyHex = "0x" + pkg.chipKey.toString(16).toUpperCase().padStart(4, "0");
     checks.push({ sev: "ok", title: "FWSC / UFW & JLFS CRCs", detail: `Valid container (${pkg.entries ? pkg.entries.length : "?"} UFW entries, flash image ${(pkg.flash ? pkg.flash.length / 1024 : 0).toFixed(1)} KiB).` });
+    if (pkg.chipKey === 0x980F) {
+      checks.push({ sev: "ok", title: "AC791N Chip Key", detail: `Chip key ${keyHex} matches real M-Vave SMK-37 hardware.` });
+    } else {
+      checks.push({ sev: "err", title: "WRONG Chip Key!", detail: `Package is encrypted with chip key ${keyHex} instead of 0x980F — M-Flasher and SMK-37 OTA will refuse to decrypt/flash this file!` });
+    }
   } catch (e) {
     checks.push({ sev: "err", title: "FWSC / UFW CRC", detail: `Corrupt or unsupported .fwsc package: ${e.message}` });
   }

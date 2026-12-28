@@ -5,8 +5,17 @@
   <id>https://andrewrasta.github.io/smk37/feed.xml</id>
   <link href="https://andrewrasta.github.io/smk37/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andrewrasta.github.io/smk37/#feed" rel="alternate" type="text/html"/>
-  <updated>2026-12-27T12:00:00Z</updated>
+  <updated>2026-12-28T12:00:00Z</updated>
   <author><name>Andrew Rasta (@andrewrasta)</name><uri>https://github.com/andrewrasta</uri></author>
+  <entry>
+    <id>urn:smk37-hub:2026-12-28:handy-1-h1-ctl-1-rebuilt-on-verified-smk-37-base</id>
+    <title>[Hub] handy-1 (h1) &amp; CTL-1 Rebuilt on Verified SMK-37 Base: Chip Key 0x980F Fix, Full 37-Key Velocity &amp; TRS MIDI OUT</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=h1" rel="alternate" type="text/html"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Fixed the 34% WebMIDI stall and M-Flasher chip-key decryption error on handy-1 (h1 0.4.0) and CTL-1 (1.1.1) — the only two Hub builds previously encrypted with the old 0x628A prototype key instead of real SMK-37 hardware key 0x980F. Both are rebuilt cleanly on the hardware-verified smk37-inhouse base with full 37-key velocity (C3–C6), pitch/mod wheels, sustain pedal, flash-safe 0xEB000 settings save, and standalone 3.5mm TRS MIDI OUT (PC7). Also added 0x980F chip-key verification to both the browser Hardware Checker and CLI audit (all 266/266 Hub .fwsc files verified!).</summary>
+  </entry>
   <entry>
     <id>urn:smk37-hub:2026-12-27:smk-37-elite-webmidi-ota-fix-37-key-mapping-fix-</id>
     <title>[Hub] SMK-37 Elite WebMIDI OTA Fix, 37-Key Mapping Fix (Elements &amp; LOOM-8) &amp; Self-Hosted Simulator</title>

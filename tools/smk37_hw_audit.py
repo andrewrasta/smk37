@@ -30,11 +30,17 @@ MODEL_EXPECTED_PRODUCT = {
     "mke":   "MKE-P37",
 }
 
+_CRC16_TBL = []
+for _i in range(256):
+    _c = _i << 8
+    for _ in range(8):
+        _c = ((_c << 1) ^ 0x1021) & 0xFFFF if (_c & 0x8000) else (_c << 1) & 0xFFFF
+    _CRC16_TBL.append(_c)
+
 def crc16_ccitt(data: bytes, crc: int = 0) -> int:
+    tbl = _CRC16_TBL
     for b in data:
-        crc ^= b << 8
-        for _ in range(8):
-            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if (crc & 0x8000) else (crc << 1) & 0xFFFF
+        crc = ((crc << 8) & 0xFFFF) ^ tbl[((crc >> 8) ^ b) & 0xFF]
     return crc
 
 def fwsc_enc(buf: bytearray, off: int, size: int, key: int = 0xFFFF):
@@ -81,6 +87,46 @@ def fwsc_detect_blocks(raw: bytes) -> int:
         if n != 36 and fwsc_files_ok(fwsc_deinterleave(raw, n)):
             return n
     return 0
+
+def fwsc_chipkey_decode(d: bytes) -> int:
+    s = sum(d[:16]) & 0xFF
+    s = 0xAA if s >= 0xE0 else 0x55 if s <= 0x10 else s
+    return sum((1 << i) for i in range(16) if (d[16 + i] ^ d[15 - i]) < s)
+
+def fwsc_chipkey_of(raw: bytes, blocks: int) -> int | None:
+    img = fwsc_deinterleave(raw, blocks)
+    if len(img) < 0x40:
+        return None
+    h = bytearray(img[:0x40])
+    fwsc_enc(h, 0, 0x40)
+    count, = struct.unpack_from("<H", h, 8)
+    fl_off = fl_sz = None
+    for i in range(count):
+        e = bytearray(img[0x40 + i * 0x50:0x90 + i * 0x50])
+        fwsc_enc(e, 0, 0x50)
+        typ, _, _, _, off, size = struct.unpack_from("<HHHHII", e, 0)
+        if typ == 0:
+            fl_off, fl_sz = off, size
+            break
+    if fl_off is None or fl_off + fl_sz > len(img):
+        return None
+    fl = bytearray(img[fl_off:fl_off + fl_sz])
+    off = 32
+    while off + 32 <= len(fl):
+        fwsc_enc(fl, off, 32)
+        hcrc, _, eoff, _, _, _, idx = struct.unpack_from("<HHIIBBH", fl, off)
+        if crc16_ccitt(bytes(fl[off + 2:off + 32])) != hcrc:
+            break
+        raw_nm = bytes(fl[off + 16:off + 32])
+        nm = raw_nm.split(b"\x00", 1)[0].decode("ascii", "ignore")
+        if nm == "isd_config.ini" and eoff + 34 <= len(fl):
+            blob = bytes(fl[eoff:eoff + 34])
+            if crc16_ccitt(blob[:32]) == struct.unpack_from("<H", blob, 32)[0]:
+                return fwsc_chipkey_decode(blob[:32])
+        if idx:
+            break
+        off += 32
+    return None
 
 def fwsc_product_of(raw: bytes, blocks: int = 20) -> str:
     chars = []
@@ -158,6 +204,12 @@ def check_fwsc(fwsc_path: Path, expected_model: str):
         issues.append(("ERROR", f"{fwsc_path.name}: invalid FWSC/UFW header or payload CRC (checked 20..64 blocks)"))
         blocks = 20
     info["blocks"] = blocks
+
+    # 1b. Verify AC791N chip key is 0x980F (wrong key like 0x628A fails M-Flasher decrypt & hangs OTA at 34%)
+    ckey = fwsc_chipkey_of(raw, blocks)
+    info["chipKey"] = f"0x{ckey:04x}" if ckey is not None else "unknown"
+    if ckey != 0x980F:
+        issues.append(("ERROR", f"{fwsc_path.name}: wrong AC791N chip key {info['chipKey']} (expected 0x980f — M-Flasher/OTA will reject!)"))
 
     # 2. Verify encoded product string matches expected SMK-37 variant
     prod = fwsc_product_of(raw, blocks)
