@@ -3,12 +3,34 @@
  "default": "jiant",
  "firmwares": [
   {
+   "id": "seqtrak-sidecar",
+   "name": "SEQTRAK Sidecar",
+   "version": "0.17.0",
+   "author": "VNAelectro (SMK-37 port: andrewrasta)",
+   "license": "MPL-2.0",
+   "about": "Bi-directional hardware screen & controller for Yamaha SEQTRAK: live 11-track mixer, deep synth/DX/drum/sample/FX editing, 4 morphable snapshots, LFOs, pattern copy/paste, 37 velocity keys & 16 RGB pads over BLE MIDI, USB-C, and 3.5mm TRS MIDI OUT.",
+   "repo": "https://github.com/andrewrasta/seqtrak-sidecar",
+   "package": "https://andrewrasta.github.io/smk37/firmware/sidecar-smk37-0.17.0.fwsc",
+   "installer": "https://andrewrasta.github.io/smk37/"
+  },
+  {
+   "id": "synwav",
+   "name": "SYNWAV",
+   "version": "0.23",
+   "author": "PSW5 (SMK-37 port: andrewrasta)",
+   "license": "GPL-3.0-only",
+   "about": "1–3 player musical synth duel game with Surge XT wavetable synthesis, live ADSR visualizer, direct Wi-Fi MODE JANK multiplayer & 1v1 / 1v2 Solo AI battles, 37 keys + 16 RGB pads with live aim LEDs.",
+   "repo": "https://github.com/andrewrasta/synwav",
+   "package": "https://andrewrasta.github.io/smk37/firmware/synwav-smk37-0.23.fwsc",
+   "installer": "https://andrewrasta.github.io/smk37/"
+  },
+  {
    "id": "remotefm1",
    "name": "RemoteFM1",
    "version": "0.4.1",
    "author": "Quixotic7 (SMK-37 port: andrewrasta)",
    "license": "GPL-3.0",
-   "about": "Flash ONCE → play ALL 94 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
+   "about": "Flash ONCE → play ALL 96 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
    "repo": "https://github.com/Quixotic7/RemoteFM1",
    "package": "https://andrewrasta.github.io/smk37/firmware/remotefm1-smk37-0.4.1.fwsc",
    "installer": "https://andrewrasta.github.io/smk37/"

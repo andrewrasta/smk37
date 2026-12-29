@@ -1,5 +1,5 @@
 // SMK-37 Firmware Hub — Lightweight Offline PWA Service Worker
-const CACHE_NAME = "smk37-hub-v9";
+const CACHE_NAME = "smk37-hub-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -3,9 +3,84 @@
     "title": "SMK-37 Firmware Hub",
     "author": "Andrew Rasta (andrewrasta)",
     "repo": "https://github.com/andrewrasta/smk37",
-    "updated": "2026-12-26"
+    "updated": "2026-12-29"
   },
   "firmwares": [
+    {
+      "id": "seqtrak-sidecar",
+      "name": "SEQTRAK Sidecar",
+      "version": "0.17.0",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#f97316",
+      "ready": true,
+      "testedOnHardware": false,
+      "trsMidi": true,
+      "image": "./img/seqtrak-sidecar.png",
+      "upstream": "https://github.com/VNAelectro/seqtrak-sidecar",
+      "fork": "https://github.com/andrewrasta/seqtrak-sidecar",
+      "releaseUrl": "https://github.com/andrewrasta/seqtrak-sidecar/releases/tag/v0.17.0-smk37",
+      "summary": "Turns your SMK-37 into a dedicated bi-directional hardware screen & controller for the Yamaha SEQTRAK! Live 11-track mixer, deep synth/DX/drum/sample/FX editing, 4 snapshots with morphing, LFOs, pattern copy/paste, and full 37-key + 16-pad velocity playback over Bluetooth MIDI, USB-C, or 3.5mm TRS MIDI OUT.",
+      "note": "Connect wirelessly over Bluetooth MIDI (own BLE central stack) or USB-C (with usb-address.patch applied) or send notes/CCs over the SMK-37's 3.5mm TRS MIDI OUT jack. Pure hardware MIDI controller (no onboard audio engine) — settings safely stored at 0xEB000.",
+      "controls": {
+        "keys": "All 37 velocity-sensitive keys (C3–C6) play active SEQTRAK track + octave shift",
+        "pads": "16 velocity RGB pads mirror the 16 white-key track/mute/snapshot/trigger grid + live RGB LEDs",
+        "faders": "K1–K4 edit 4 live on-screen parameters · K6 Select, K7 Algo/Family, K8 Presets/Sound",
+        "wheels": "Pitch Bend, Mod Wheel (CC1), Sustain Pedal (CC64) · BLE MIDI + USB-C + 3.5mm TRS MIDI OUT"
+      },
+      "packages": {
+        "pro": "./firmware/sidecar-smk37-0.17.0.fwsc",
+        "elite": "./firmware/sidecar-smk37-elite-0.17.0.fwsc",
+        "mke": "./firmware/sidecar-smk37-mke-0.17.0.fwsc"
+      }
+    },
+    {
+      "id": "synwav",
+      "name": "SYNWAV",
+      "version": "0.23",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#a3e635",
+      "ready": true,
+      "testedOnHardware": false,
+      "image": "./img/synwav.png",
+      "upstream": "https://github.com/PSW5/synwav",
+      "fork": "https://github.com/andrewrasta/synwav",
+      "releaseUrl": "https://github.com/andrewrasta/synwav/releases/tag/v0.23-smk37",
+      "summary": "Live 1–3 player musical synth duel game powered by Surge XT wavetable synthesis & custom direct Wi-Fi MODE JANK! Morph between SINE/TRI/SAW/SQR waves, shape live ADSR envelopes, fire harmonic energy columns with keys & RGB pads, and battle 1 or 2 built-in AI machines solo or link 2–3 units over Wi-Fi.",
+      "note": "Press SCALE (FM-1 SEL) before a match to switch between ON THE AIR (direct Wi-Fi MODE JANK multiplayer, no router needed), MACHINE (1v1 AI), or 2 MACHINES (1v2 AI), then press SEQ PLAY to start! Built on verified smk37-inhouse Wi-Fi + Ableton Link stack; FM-1 viral cable/OTA self-flasher disabled on SMK-37 for flash safety.",
+      "controls": {
+        "keys": "All 37 keys fire & detonate energy columns across the sky (center 27 keys 1:1 + outer 10 mirrored)",
+        "pads": "16 RGB pads fire sky columns + blink bright red on live AI target aim & cyan on active shots",
+        "faders": "K1–K4 shape Attack, Decay, Sustain & Release · K6 Wave Morph, K7 Bend Algo, K8 72-Hue Color",
+        "wheels": "SCALE = Air / 1v1 AI / 1v2 AI · SEQ PLAY = Ready · GLOBE = Wi-Fi Group 1–9 · BT = Save"
+      },
+      "packages": {
+        "pro": "./firmware/synwav-smk37-0.23.fwsc",
+        "elite": "./firmware/synwav-smk37-elite-0.23.fwsc",
+        "mke": "./firmware/synwav-smk37-mke-0.23.fwsc"
+      },
+      "audio": "./audio/synwav.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.09,
+          "Wave Morph · Surge XT"
+        ],
+        [
+          3.23,
+          7.16,
+          "Solo AI Duel · Keys & Pads"
+        ],
+        [
+          7.3,
+          10.08,
+          "Dual Burst · Arcade Clash"
+        ]
+      ]
+    },
     {
       "id": "remotefm1",
       "name": "RemoteFM1",
@@ -20,7 +95,7 @@
       "upstream": "https://github.com/Quixotic7/RemoteFM1",
       "fork": "https://github.com/Quixotic7/RemoteFM1",
       "releaseUrl": "https://github.com/Quixotic7/RemoteFM1/releases",
-      "summary": "Flash ONCE → play ALL 94 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
+      "summary": "Flash ONCE → play ALL 96 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
       "note": "Flash RemoteFM1 0.4.1 once, then click '📡 Remote Play' on any firmware card on this Hub to hot-swap synths & grooveboxes live on your hardware screen without rewriting flash. Built with full 2M PHY BLE + USB bulk/MIDI support.",
       "controls": {
         "keys": "37 velocity keys (standalone DX7 & live Remote Play keybed)",
@@ -56,7 +131,7 @@
       "id": "loom-card",
       "name": "LOOM-8 SD (m-card)",
       "version": "0.44",
-      "badge": "new",
+      "badge": "updated",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#f59e0b",
@@ -67,11 +142,11 @@
       "upstream": "https://github.com/charlesvestal/fm1-loom",
       "fork": "https://github.com/andrewrasta/fm1-loom",
       "releaseUrl": "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.44-smk37",
-      "summary": "MicroSD-powered edition of LOOM-8 v0.44 built for SMK-37 units with the m-card SD mod! Streams & records WAV samples and unlimited projects directly from microSD (SPI1 PB5/PB6/PB7 + inverted PC8 CS) alongside Jacquard, Bass303, 909, Drumline & BLE MIDI+audio.",
-      "note": "Confirmed on SMK-37 Elite m-card (SPI1 Group A). All 37 velocity keys mapped C3-C6. To copy LOOM-8's factory sounds or your own WAV/SFZ samples onto your FAT32 m-card (via card reader or USB), use Charles's Card Samples page: https://charlesvestal.github.io/fm1-loom/samples/card/ (note: the separate Sampler BOOT.APP is FM-1 only).",
+      "summary": "MicroSD-powered edition of LOOM-8 v0.44 built for SMK-37 units with the m-card SD mod! Streams & records WAV samples and unlimited projects directly from microSD (SPI1 PB5/PB6/PB7 + inverted PC8 CS) alongside Jacquard, Bass303, 909, Drumline & BLE MIDI+audio. Now with all 16 RGB Pads wired to steps, p-locks, velocity drums & live RGB LEDs!",
+      "note": "Updated 2026-12-29: All 16 SMK-37 RGB Pads now wired directly into LOOM-8's 16-step sequencer (toggle steps & hold for p-locks), velocity drum triggers, scenes/patterns & live RGB Pad LEDs! Confirmed on SMK-37 Elite m-card (SPI1 Group A) with all 37 velocity keys C3-C6. To copy LOOM-8's factory sounds or your own WAV/SFZ samples onto your FAT32 m-card, use Charles's Card Samples page: https://charlesvestal.github.io/fm1-loom/samples/card/ (note: the separate Sampler BOOT.APP is FM-1 only).",
       "controls": {
-        "keys": "All 37 velocity keys play active synth/sampler track",
-        "pads": "16 RGB pads show track colors, 16-step grid & m-card sample pads",
+        "keys": "All 37 velocity keys (C3–C6) play active synth/sampler track",
+        "pads": "All 16 velocity RGB pads wired to 16-step sequencer, p-locks, drums, scenes & live RGB LEDs",
         "faders": "4 Faders & K1–K8 encoders (K1 Master, K2–K4 Nav, K5–K8 Macros)",
         "wheels": "Pitch bend & Mod wheel + BLE MIDI/audio + USB Host + TRS MIDI OUT"
       },
@@ -521,10 +596,11 @@
       "version": "0.44",
       "category": "groovebox",
       "ready": true,
+      "testedOnHardware": true,
       "accent": "#a855f7",
       "upstream": "https://github.com/charlesvestal/fm1-loom",
-      "summary": "Major v0.44 upgrade! 8-track polyphonic workstation & groovebox (Jacquard wavetable, Digisophie, Bass303, 909, Drumline & user sampler), Bluetooth MIDI + audio, USB MIDI host, 16 RGB pad track coloring, screen reader & hardware 3.5mm TRS MIDI OUT.",
-      "releaseTag": "v0.14-smk37.1",
+      "summary": "Major v0.44 upgrade! 8-track polyphonic workstation & groovebox (Jacquard wavetable, Digisophie, Bass303, 909, Drumline & user sampler), Bluetooth MIDI + audio, USB MIDI host, all 16 RGB Pads wired to steps/drums/scenes + live RGB LEDs, screen reader & hardware 3.5mm TRS MIDI OUT.",
+      "releaseTag": "v0.44-smk37",
       "fork": "https://github.com/andrewrasta/fm1-loom",
       "docs": "https://github.com/andrewrasta/fm1-loom/blob/smk37/SMK37.md",
       "releaseUrl": "https://github.com/andrewrasta/fm1-loom/releases/tag/v0.44-smk37",
@@ -534,10 +610,10 @@
         "mke": "./firmware/loom-smk37-mke-0.44.fwsc"
       },
       "controls": {
-        "keys": "37 velocity keys (F3-G5 main + 10 outer keys extend range)",
-        "pads": "16 velocity RGB pads in screen-palette colors",
+        "keys": "All 37 velocity keys (C3–C6) mapped across full 3-octave range",
+        "pads": "All 16 velocity RGB pads wired to 16-step sequencer, p-locks, drums, scenes & live RGB LEDs",
         "faders": "4 faders x 4 banks w/ soft takeover (Levels, Macros, Reverb, Delay)",
-        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1)"
+        "wheels": "Self-calibrating Pitch Bend + Mod Wheel (vibrato / CC1) + TRS MIDI OUT"
       },
       "image": "./img/loom.png",
       "origin": "rasta",
@@ -556,7 +632,7 @@
       ],
       "badge": "updated",
       "trsMidi": true,
-      "note": "Upgraded v0.25 → v0.44 (2026-12-26): 19 upstream releases packed in with LZMA boot_pack, embedded res.bin in safe flash, RGB pad track colors, and 116 KiB user sample bank. Have an m-card microSD mod? Check out LOOM-8 SD 0.44!"
+      "note": "Updated 2026-12-29: All 16 SMK-37 RGB Pads are now wired directly into LOOM-8's 16-step sequencer (toggle steps & hold for p-locks), velocity drum triggers, scenes/patterns & live RGB Pad LEDs! Includes LZMA boot_pack, embedded res.bin in safe flash, all 37 keys C3-C6, and 116 KiB user sample bank. Have an m-card microSD mod? Check out LOOM-8 SD 0.44!"
     },
     {
       "id": "grimm",
@@ -1520,7 +1596,7 @@
       "category": "synth",
       "accent": "#38bdf8",
       "ready": true,
-      "testedOnHardware": false,
+      "testedOnHardware": true,
       "trsMidi": true,
       "image": "./img/h1.png",
       "upstream": "https://github.com/jakehandy/h1",
@@ -2714,7 +2790,7 @@
       "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.2.0",
       "summary": "Kraftwerk / The Man-Machine 4-module synth suite on fm1-dock by @joakimeriksson — Minimoog + Synthanorma sequencer, Sennheiser 20-band Vocoder, Polymoog 203a, and Robodrums.",
       "controls": {
-        "keys": "37 keys + hold HOME 1.5s to switch between all 4 modules",
+        "keys": "37 keys + hold PATCH (FM-1 HOME) 1.5s to switch between all 4 modules",
         "pads": "16 RGB pads mirror steps & module triggers",
         "faders": "Master volume & synth parameters",
         "wheels": "Pitch Bend & Mod Wheel"
@@ -2757,9 +2833,9 @@
       "image": "./img/fm1dock.png",
       "upstream": "https://github.com/joakimeriksson/fm1-dock",
       "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.2.0",
-      "summary": "Modular multi-synth launcher firmware for SMK-37 by @joakimeriksson — carry multiple standalone synth modules in flash and switch between them live by holding HOME.",
+      "summary": "Modular multi-synth launcher firmware for SMK-37 by @joakimeriksson — carry multiple standalone synth modules in flash and switch between them live by holding PATCH (FM-1 HOME).",
       "controls": {
-        "keys": "37 keys + hold HOME 1.5s for module dock switcher",
+        "keys": "37 keys + hold PATCH (FM-1 HOME) 1.5s for module dock switcher",
         "pads": "16 RGB pads mirror active module LEDs",
         "faders": "Master volume & module controls",
         "wheels": "Pitch Bend & Mod Wheel"
@@ -2934,9 +3010,9 @@
       "image": "./img/fm1dock-digital.png",
       "upstream": "https://github.com/joakimeriksson/fm1-dock",
       "releaseUrl": "https://github.com/joakimeriksson/fm1-dock/releases/tag/v1.2.0",
-      "summary": "Pre-loaded Digital Synth pack for fm1-dock by @joakimeriksson — classic digital & wavetable synth modules (ESQ-1, FM6, SID, Scintilla) switchable live by holding HOME.",
+      "summary": "Pre-loaded Digital Synth pack for fm1-dock by @joakimeriksson — classic digital & wavetable synth modules (ESQ-1, FM6, SID, Scintilla) switchable live by holding PATCH (FM-1 HOME).",
       "controls": {
-        "keys": "37 keys + hold HOME 1.5s to switch digital synth modules",
+        "keys": "37 keys + hold PATCH (FM-1 HOME) 1.5s to switch digital synth modules",
         "pads": "16 RGB pads mirror active module LEDs",
         "faders": "Master volume & module controls",
         "wheels": "Pitch Bend & Mod Wheel"

@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
+    {
+      "date": "2026-12-29",
+      "tag": "Hub",
+      "featured": true,
+      "title": "96 Firmwares (54 Ports!): LOOM-8 16 RGB Pads Fix, SEQTRAK Sidecar 0.17.0 & SYNWAV 0.23 Join the Hub!",
+      "author": "andrewrasta",
+      "url": "https://andrewrasta.github.io/smk37/?fw=seqtrak-sidecar",
+      "fwId": "seqtrak-sidecar",
+      "highlight": "Fresh community-driven drop from r/MVaveFM1: (1) Wired all 16 SMK-37 velocity RGB Pads + live RGB Pad LEDs directly into LOOM-8 0.44 & LOOM-8 SD 0.44 (toggle steps, hold for p-locks, velocity drum triggers & scenes); (2) Ported SEQTRAK Sidecar 0.17.0 — bi-directional Yamaha SEQTRAK hardware controller & 11-track mixer over BLE MIDI, USB-C & 3.5mm TRS MIDI OUT; (3) Ported SYNWAV 0.23 — Surge XT wavetable musical duel game with direct Wi-Fi MODE JANK & 1v1/1v2 Solo AI; (4) Marked handy-1 (h1) hardware-verified and updated fm1-dock / KLINGKLANG controls (Hold PATCH 1.5s to switch modules)."
+    },
     {
       "date": "2026-12-28",
       "tag": "Hub",

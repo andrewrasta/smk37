@@ -5,8 +5,17 @@
   <id>https://andrewrasta.github.io/smk37/feed.xml</id>
   <link href="https://andrewrasta.github.io/smk37/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andrewrasta.github.io/smk37/#feed" rel="alternate" type="text/html"/>
-  <updated>2026-12-28T12:00:00Z</updated>
+  <updated>2026-12-29T12:00:00Z</updated>
   <author><name>Andrew Rasta (@andrewrasta)</name><uri>https://github.com/andrewrasta</uri></author>
+  <entry>
+    <id>urn:smk37-hub:2026-12-29:96-firmwares-54-ports-loom-8-16-rgb-pads-fix-seq</id>
+    <title>[Hub] 96 Firmwares (54 Ports!): LOOM-8 16 RGB Pads Fix, SEQTRAK Sidecar 0.17.0 &amp; SYNWAV 0.23 Join the Hub!</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=seqtrak-sidecar" rel="alternate" type="text/html"/>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Fresh community-driven drop from r/MVaveFM1: (1) Wired all 16 SMK-37 velocity RGB Pads + live RGB Pad LEDs directly into LOOM-8 0.44 &amp; LOOM-8 SD 0.44 (toggle steps, hold for p-locks, velocity drum triggers &amp; scenes); (2) Ported SEQTRAK Sidecar 0.17.0 — bi-directional Yamaha SEQTRAK hardware controller &amp; 11-track mixer over BLE MIDI, USB-C &amp; 3.5mm TRS MIDI OUT; (3) Ported SYNWAV 0.23 — Surge XT wavetable musical duel game with direct Wi-Fi MODE JANK &amp; 1v1/1v2 Solo AI; (4) Marked handy-1 (h1) hardware-verified and updated fm1-dock / KLINGKLANG controls (Hold PATCH 1.5s to switch modules).</summary>
+  </entry>
   <entry>
     <id>urn:smk37-hub:2026-12-28:handy-1-h1-ctl-1-rebuilt-on-verified-smk-37-base</id>
     <title>[Hub] handy-1 (h1) &amp; CTL-1 Rebuilt on Verified SMK-37 Base: Chip Key 0x980F Fix, Full 37-Key Velocity &amp; TRS MIDI OUT</title>
