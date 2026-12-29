@@ -1,12 +1,32 @@
 {
-  "updated": "2026-12-28",
-  "generatedAt": "2026-12-28T15:20:47Z",
-  "checkedRepos": 85,
-  "updatesAvailable": 7,
+  "updated": "2026-12-29",
+  "generatedAt": "2026-12-29T14:24:12Z",
+  "checkedRepos": 87,
+  "updatesAvailable": 8,
   "firmwares": {
+    "seqtrak-sidecar": {
+      "repo": "VNAelectro/seqtrak-sidecar",
+      "stars": 5,
+      "pushedAt": "2026-12-28",
+      "currentVersion": "0.17.0",
+      "latestTag": "v0.17.0",
+      "latestDate": "2026-12-28",
+      "latestUrl": "https://github.com/VNAelectro/seqtrak-sidecar/releases/tag/v0.17.0",
+      "hasUpdate": false
+    },
+    "synwav": {
+      "repo": "PSW5/synwav",
+      "stars": 0,
+      "pushedAt": "2026-12-28",
+      "currentVersion": "0.23",
+      "latestTag": "",
+      "latestDate": "",
+      "latestUrl": "https://github.com/PSW5/synwav",
+      "hasUpdate": false
+    },
     "remotefm1": {
       "repo": "Quixotic7/RemoteFM1",
-      "stars": 83,
+      "stars": 84,
       "pushedAt": "2026-12-28",
       "currentVersion": "0.4.1",
       "latestTag": "v0.4.1",
@@ -16,8 +36,8 @@
     },
     "loom-card": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 195,
-      "pushedAt": "2026-12-28",
+      "stars": 199,
+      "pushedAt": "2026-12-29",
       "currentVersion": "0.44",
       "latestTag": "v0.45",
       "latestDate": "2026-12-28",
@@ -26,7 +46,7 @@
     },
     "elements": {
       "repo": "benwager/fm1-elements",
-      "stars": 5,
+      "stars": 6,
       "pushedAt": "2026-12-25",
       "currentVersion": "1.0.3",
       "latestTag": "v1.0.3",
@@ -37,7 +57,7 @@
     "bigorna": {
       "repo": "nzimas/bigorna",
       "stars": 21,
-      "pushedAt": "2026-12-17",
+      "pushedAt": "2026-12-29",
       "currentVersion": "BUILD 125",
       "latestTag": "",
       "latestDate": "",
@@ -86,8 +106,8 @@
     },
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
-      "stars": 327,
-      "pushedAt": "2026-12-28",
+      "stars": 328,
+      "pushedAt": "2026-12-29",
       "currentVersion": "v0.9.18",
       "latestTag": "",
       "latestDate": "",
@@ -96,8 +116,8 @@
     },
     "jiant-v10": {
       "repo": "juanjiant-bit/JIANT",
-      "stars": 327,
-      "pushedAt": "2026-12-28",
+      "stars": 328,
+      "pushedAt": "2026-12-29",
       "currentVersion": "V10.8.96",
       "latestTag": "",
       "latestDate": "",
@@ -116,8 +136,8 @@
     },
     "loom": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 195,
-      "pushedAt": "2026-12-28",
+      "stars": 199,
+      "pushedAt": "2026-12-29",
       "currentVersion": "0.44",
       "latestTag": "v0.45",
       "latestDate": "2026-12-28",
@@ -126,7 +146,7 @@
     },
     "grimm": {
       "repo": "GRiMMBIENT/grimm",
-      "stars": 77,
+      "stars": 78,
       "pushedAt": "2026-11-30",
       "currentVersion": "3.0",
       "latestTag": "v3.0",
@@ -136,7 +156,7 @@
     },
     "hortator": {
       "repo": "DeadActive/hortator",
-      "stars": 89,
+      "stars": 91,
       "pushedAt": "2026-11-11",
       "currentVersion": "1.0.1",
       "latestTag": "drum-v1.0.1",
@@ -146,7 +166,7 @@
     },
     "sloopdx": {
       "repo": "zvenson/dxsloop",
-      "stars": 31,
+      "stars": 32,
       "pushedAt": "2026-12-22",
       "currentVersion": "4.0.2",
       "latestTag": "v4.0.2",
@@ -247,7 +267,7 @@
     "pigeon": {
       "repo": "TheShrimpBlimp/pigeon",
       "stars": 10,
-      "pushedAt": "2026-10-29",
+      "pushedAt": "2026-12-28",
       "currentVersion": "0.5.0",
       "latestTag": "v0.5.0-beta.1",
       "latestDate": "2026-10-21",
@@ -346,7 +366,7 @@
     },
     "h1": {
       "repo": "jakehandy/h1",
-      "stars": 79,
+      "stars": 80,
       "pushedAt": "2026-11-27",
       "currentVersion": "0.4.0",
       "latestTag": "v0.4.0",
@@ -386,7 +406,7 @@
     },
     "coralflower": {
       "repo": "FicusFicusov/CoralFlower",
-      "stars": 50,
+      "stars": 52,
       "pushedAt": "2026-12-21",
       "currentVersion": "8.1",
       "latestTag": "v8.1",
@@ -597,12 +617,12 @@
     "aisling": {
       "repo": "stephencummins/smk37-aisling",
       "stars": 0,
-      "pushedAt": "2026-12-24",
+      "pushedAt": "2026-12-28",
       "currentVersion": "1.12",
-      "latestTag": "v1.12",
-      "latestDate": "2026-12-23",
-      "latestUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.12",
-      "hasUpdate": false
+      "latestTag": "v1.13",
+      "latestDate": "2026-12-28",
+      "latestUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.13",
+      "hasUpdate": true
     },
     "jamesos": {
       "repo": "aarongrando/JamesOS",
@@ -676,7 +696,7 @@
     },
     "skiff": {
       "repo": "illuminus5/skiff",
-      "stars": 276,
+      "stars": 277,
       "pushedAt": "2026-12-12",
       "currentVersion": "2.8",
       "latestTag": "v2.8",
@@ -737,7 +757,7 @@
     "frodhes": {
       "repo": "leonardoMirabal/frodhes",
       "stars": 22,
-      "pushedAt": "2026-12-26",
+      "pushedAt": "2026-12-29",
       "currentVersion": "1.0.1",
       "latestTag": "v1.0.1",
       "latestDate": "2026-12-25",
@@ -797,7 +817,7 @@
     "sloop3": {
       "repo": "JFUnna-Ruan/sloop3-smk37",
       "stars": 1,
-      "pushedAt": "2026-12-27",
+      "pushedAt": "2026-12-29",
       "currentVersion": "3.5.2",
       "latestTag": "v3.5.4-smk37",
       "latestDate": "2026-12-27",
@@ -806,8 +826,8 @@
     },
     "stage37": {
       "repo": "williamteclado/stage37",
-      "stars": 10,
-      "pushedAt": "2026-12-28",
+      "stars": 11,
+      "pushedAt": "2026-12-29",
       "currentVersion": "1.2.2",
       "latestTag": "v1.2.2",
       "latestDate": "2026-12-25",
@@ -817,11 +837,11 @@
     "aura": {
       "repo": "ledixplugins/aura-smk37",
       "stars": 0,
-      "pushedAt": "2026-12-28",
+      "pushedAt": "2026-12-29",
       "currentVersion": "2.6.8",
-      "latestTag": "v2.6.9",
+      "latestTag": "v3.0.0",
       "latestDate": "2026-12-28",
-      "latestUrl": "https://github.com/ledixplugins/aura-smk37/releases/tag/v2.6.9",
+      "latestUrl": "https://github.com/ledixplugins/aura-smk37/releases/tag/v3.0.0",
       "hasUpdate": true
     },
     "smk37-mpc": {
