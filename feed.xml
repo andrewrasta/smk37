@@ -8,6 +8,15 @@
   <updated>2026-12-29T12:00:00Z</updated>
   <author><name>Andrew Rasta (@andrewrasta)</name><uri>https://github.com/andrewrasta</uri></author>
   <entry>
+    <id>urn:smk37-hub:2026-12-29:loom-8-0-44-full-smk-37-hardware-overhaul-37-fre</id>
+    <title>[Hub] LOOM-8 0.44 Full SMK-37 Hardware Overhaul: 37 Free-Play Keys + 16 Step Pads, 4×4 Fader Banks, Wheels, Pedal &amp; Button-Hold Crash Fix!</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=loom" rel="alternate" type="text/html"/>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Big SMK-37 native upgrade for both LOOM-8 0.44 and LOOM-8 SD 0.44 (Pro, Elite &amp; MKE-P37) from r/MVaveFM1 hardware feedback: (1) Fixed hard crash when holding KBANK, FBANK, &lt; or &gt; (NULL BTN_LABEL[14..17]) and wired all 4 buttons (&lt; / &gt; switch tracks/scenes, FBANK cycles 4 Fader Banks, KBANK toggles Knob Bank B Quick Flt/FX strip); (2) Wired all 4 Faders × 4 Banks (T1–4 Vol, T5–8 Vol, Page K1–4, Cutoff/Res/FX1/FX2) with anti-jump re-arm; (3) Wired Pitch Bend wheel, Mod Wheel (LFO depth / CC1) &amp; Sustain Pedal (CC64); (4) Separated keys vs pads in default SEQ mode — all 37 velocity piano keys now always free-play (and holding any RGB step pad + pressing keys writes exact notes/chords onto that step!) while the 16 RGB Pads own the 16-step sequencer.</summary>
+  </entry>
+  <entry>
     <id>urn:smk37-hub:2026-12-29:96-firmwares-54-ports-loom-8-16-rgb-pads-fix-seq</id>
     <title>[Hub] 96 Firmwares (54 Ports!): LOOM-8 16 RGB Pads Fix, SEQTRAK Sidecar 0.17.0 &amp; SYNWAV 0.23 Join the Hub!</title>
     <link href="https://andrewrasta.github.io/smk37/?fw=seqtrak-sidecar" rel="alternate" type="text/html"/>
