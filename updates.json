@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-29",
-  "generatedAt": "2026-12-29T14:24:12Z",
+  "updated": "2026-12-30",
+  "generatedAt": "2026-12-30T13:31:10Z",
   "checkedRepos": 87,
-  "updatesAvailable": 8,
+  "updatesAvailable": 12,
   "firmwares": {
     "seqtrak-sidecar": {
       "repo": "VNAelectro/seqtrak-sidecar",
-      "stars": 5,
-      "pushedAt": "2026-12-28",
+      "stars": 6,
+      "pushedAt": "2026-12-29",
       "currentVersion": "0.17.0",
-      "latestTag": "v0.17.0",
-      "latestDate": "2026-12-28",
-      "latestUrl": "https://github.com/VNAelectro/seqtrak-sidecar/releases/tag/v0.17.0",
-      "hasUpdate": false
+      "latestTag": "v0.18.0",
+      "latestDate": "2026-12-29",
+      "latestUrl": "https://github.com/VNAelectro/seqtrak-sidecar/releases/tag/v0.18.0",
+      "hasUpdate": true
     },
     "synwav": {
       "repo": "PSW5/synwav",
@@ -26,7 +26,7 @@
     },
     "remotefm1": {
       "repo": "Quixotic7/RemoteFM1",
-      "stars": 84,
+      "stars": 85,
       "pushedAt": "2026-12-28",
       "currentVersion": "0.4.1",
       "latestTag": "v0.4.1",
@@ -36,12 +36,12 @@
     },
     "loom-card": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 199,
+      "stars": 201,
       "pushedAt": "2026-12-29",
       "currentVersion": "0.44",
-      "latestTag": "v0.45",
-      "latestDate": "2026-12-28",
-      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.45",
+      "latestTag": "v0.46",
+      "latestDate": "2026-12-29",
+      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.46",
       "hasUpdate": true
     },
     "elements": {
@@ -56,7 +56,7 @@
     },
     "bigorna": {
       "repo": "nzimas/bigorna",
-      "stars": 21,
+      "stars": 22,
       "pushedAt": "2026-12-29",
       "currentVersion": "BUILD 125",
       "latestTag": "",
@@ -87,12 +87,12 @@
     "oxide": {
       "repo": "toonvank/fm1-oxide",
       "stars": 7,
-      "pushedAt": "2026-12-21",
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.4",
-      "latestTag": "v1.4",
-      "latestDate": "2026-12-20",
-      "latestUrl": "https://github.com/toonvank/fm1-oxide/releases/tag/v1.4",
-      "hasUpdate": false
+      "latestTag": "v1.5",
+      "latestDate": "2026-12-30",
+      "latestUrl": "https://github.com/toonvank/fm1-oxide/releases/tag/v1.5",
+      "hasUpdate": true
     },
     "fm1gm": {
       "repo": "jartificer/fm1-gm",
@@ -106,8 +106,8 @@
     },
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
-      "stars": 328,
-      "pushedAt": "2026-12-29",
+      "stars": 332,
+      "pushedAt": "2026-12-30",
       "currentVersion": "v0.9.18",
       "latestTag": "",
       "latestDate": "",
@@ -116,8 +116,8 @@
     },
     "jiant-v10": {
       "repo": "juanjiant-bit/JIANT",
-      "stars": 328,
-      "pushedAt": "2026-12-29",
+      "stars": 332,
+      "pushedAt": "2026-12-30",
       "currentVersion": "V10.8.96",
       "latestTag": "",
       "latestDate": "",
@@ -136,12 +136,12 @@
     },
     "loom": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 199,
+      "stars": 201,
       "pushedAt": "2026-12-29",
       "currentVersion": "0.44",
-      "latestTag": "v0.45",
-      "latestDate": "2026-12-28",
-      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.45",
+      "latestTag": "v0.46",
+      "latestDate": "2026-12-29",
+      "latestUrl": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.46",
       "hasUpdate": true
     },
     "grimm": {
@@ -186,12 +186,12 @@
     },
     "fm106": {
       "repo": "patttf/fm-106",
-      "stars": 28,
-      "pushedAt": "2026-12-04",
+      "stars": 29,
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.02",
-      "latestTag": "1.02",
-      "latestDate": "2026-11-14",
-      "latestUrl": "https://github.com/PatttF/fm-106/releases/tag/1.02",
+      "latestTag": "1.1",
+      "latestDate": "2026-12-30",
+      "latestUrl": "https://github.com/PatttF/fm-106/releases/tag/1.1",
       "hasUpdate": false
     },
     "golana": {
@@ -246,7 +246,7 @@
     },
     "x0x-rmx": {
       "repo": "Mr-Roboto/fm1-x0x-rmx",
-      "stars": 8,
+      "stars": 9,
       "pushedAt": "2026-12-05",
       "currentVersion": "1.1.0",
       "latestTag": "v1.1.0",
@@ -337,7 +337,7 @@
     "gnomad": {
       "repo": "kpalaniuk/gnomad-firmware",
       "stars": 6,
-      "pushedAt": "2026-11-23",
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.0.0-r12",
       "latestTag": "v1.0.0-r12",
       "latestDate": "2026-10-20",
@@ -366,7 +366,7 @@
     },
     "h1": {
       "repo": "jakehandy/h1",
-      "stars": 80,
+      "stars": 81,
       "pushedAt": "2026-11-27",
       "currentVersion": "0.4.0",
       "latestTag": "v0.4.0",
@@ -406,7 +406,7 @@
     },
     "coralflower": {
       "repo": "FicusFicusov/CoralFlower",
-      "stars": 52,
+      "stars": 53,
       "pushedAt": "2026-12-21",
       "currentVersion": "8.1",
       "latestTag": "v8.1",
@@ -427,12 +427,12 @@
     "ctl1": {
       "repo": "charlesvestal/fm1-ctl",
       "stars": 38,
-      "pushedAt": "2026-11-29",
+      "pushedAt": "2026-12-29",
       "currentVersion": "1.1.1",
-      "latestTag": "v1.1.1",
-      "latestDate": "2026-11-29",
-      "latestUrl": "https://github.com/charlesvestal/fm1-ctl/releases/tag/v1.1.1",
-      "hasUpdate": false
+      "latestTag": "v1.2",
+      "latestDate": "2026-12-29",
+      "latestUrl": "https://github.com/charlesvestal/fm1-ctl/releases/tag/v1.2",
+      "hasUpdate": true
     },
     "fm1-move": {
       "repo": "Nicodesy06/FM1-MOVE",
@@ -546,7 +546,7 @@
     },
     "erik37": {
       "repo": "genkigenki/erik37",
-      "stars": 33,
+      "stars": 34,
       "pushedAt": "2026-11-13",
       "currentVersion": "1.3",
       "latestTag": "v1.3",
@@ -617,11 +617,11 @@
     "aisling": {
       "repo": "stephencummins/smk37-aisling",
       "stars": 0,
-      "pushedAt": "2026-12-28",
+      "pushedAt": "2026-12-29",
       "currentVersion": "1.12",
-      "latestTag": "v1.13",
-      "latestDate": "2026-12-28",
-      "latestUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.13",
+      "latestTag": "v1.13.1",
+      "latestDate": "2026-12-29",
+      "latestUrl": "https://github.com/stephencummins/smk37-aisling/releases/tag/v1.13.1",
       "hasUpdate": true
     },
     "jamesos": {
@@ -637,7 +637,7 @@
     "klingklang": {
       "repo": "joakimeriksson/fm1-klingklang",
       "stars": 3,
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-29",
       "currentVersion": "1.2.0",
       "latestTag": "v0.3.4",
       "latestDate": "2026-12-25",
@@ -646,8 +646,8 @@
     },
     "fm1dock": {
       "repo": "joakimeriksson/fm1-dock",
-      "stars": 99,
-      "pushedAt": "2026-12-28",
+      "stars": 102,
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.2.0",
       "latestTag": "v1.2.0",
       "latestDate": "2026-12-25",
@@ -686,8 +686,8 @@
     },
     "fm1dock-digital": {
       "repo": "joakimeriksson/fm1-dock",
-      "stars": 99,
-      "pushedAt": "2026-12-28",
+      "stars": 102,
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.2.0",
       "latestTag": "v1.2.0",
       "latestDate": "2026-12-25",
@@ -696,7 +696,7 @@
     },
     "skiff": {
       "repo": "illuminus5/skiff",
-      "stars": 277,
+      "stars": 279,
       "pushedAt": "2026-12-12",
       "currentVersion": "2.8",
       "latestTag": "v2.8",
@@ -757,12 +757,12 @@
     "frodhes": {
       "repo": "leonardoMirabal/frodhes",
       "stars": 22,
-      "pushedAt": "2026-12-29",
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.0.1",
-      "latestTag": "v1.0.1",
-      "latestDate": "2026-12-25",
-      "latestUrl": "https://github.com/leonardoMirabal/frodhes/releases/tag/v1.0.1",
-      "hasUpdate": false
+      "latestTag": "v1.0.2",
+      "latestDate": "2026-12-29",
+      "latestUrl": "https://github.com/leonardoMirabal/frodhes/releases/tag/v1.0.2",
+      "hasUpdate": true
     },
     "amb-1": {
       "repo": "genkigenki/smk37",
@@ -816,18 +816,18 @@
     },
     "sloop3": {
       "repo": "JFUnna-Ruan/sloop3-smk37",
-      "stars": 1,
-      "pushedAt": "2026-12-29",
+      "stars": 2,
+      "pushedAt": "2026-12-30",
       "currentVersion": "3.5.2",
-      "latestTag": "v3.5.4-smk37",
-      "latestDate": "2026-12-27",
-      "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.4-smk37",
+      "latestTag": "v3.5.8-smk37",
+      "latestDate": "2026-12-30",
+      "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.8-smk37",
       "hasUpdate": true
     },
     "stage37": {
       "repo": "williamteclado/stage37",
       "stars": 11,
-      "pushedAt": "2026-12-29",
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.2.2",
       "latestTag": "v1.2.2",
       "latestDate": "2026-12-25",
@@ -866,7 +866,7 @@
     },
     "loupe": {
       "repo": "marius-tarceatu/loupe",
-      "stars": 4,
+      "stars": 5,
       "pushedAt": "2026-12-28",
       "currentVersion": "0.9-beta",
       "latestTag": "",
@@ -947,7 +947,7 @@
     "amber37": {
       "repo": "4t59m4f784-creator/AMBER37",
       "stars": 7,
-      "pushedAt": "2026-12-28",
+      "pushedAt": "2026-12-30",
       "currentVersion": "1.0.0-beta.1",
       "latestTag": "",
       "latestDate": "",

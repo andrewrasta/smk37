@@ -1,46 +1,62 @@
 {
-  "updated": "2026-12-29",
-  "generatedAt": "2026-12-29T14:24:12Z",
+  "updated": "2026-12-30",
+  "generatedAt": "2026-12-30T13:31:10Z",
   "items": [
+    {
+      "full_name": "4t59m4f784-creator/AMBER37",
+      "html_url": "https://github.com/4t59m4f784-creator/AMBER37",
+      "description": "Amber 37 · Virtual analog synthesizer for SMK-37 Pro, SMK-37 Elite and FM-1 · Beta 1",
+      "stargazers_count": 7,
+      "language": "C",
+      "pushed_at": "2026-12-30T13:03:16Z"
+    },
+    {
+      "full_name": "JFUnna-Ruan/sloop3-smk37",
+      "html_url": "https://github.com/JFUnna-Ruan/sloop3-smk37",
+      "description": "Sloop 3 port to SMK-37",
+      "stargazers_count": 2,
+      "language": "HTML",
+      "pushed_at": "2026-12-30T12:55:32Z"
+    },
+    {
+      "full_name": "leonardoMirabal/frodhes",
+      "html_url": "https://github.com/leonardoMirabal/frodhes",
+      "description": "Physically modelled electric piano, vibraphone and marimba for the M-VAVE FM-1, SMK-37 and MKE-P37 keyboards, plus Ableton Move, and a CLAP/VST3/AU plugin for macOS, Windows and Linux. No samples. Eff",
+      "stargazers_count": 22,
+      "language": "C",
+      "pushed_at": "2026-12-30T12:05:29Z"
+    },
     {
       "full_name": "williamteclado/stage37",
       "html_url": "https://github.com/williamteclado/stage37",
       "description": "Stage 37: firmware de palco, gratuito e aberto, para o M-VAVE SMK-37 Pro",
       "stargazers_count": 11,
       "language": "C",
-      "pushed_at": "2026-12-29T14:22:24Z"
-    },
-    {
-      "full_name": "andrewrasta/andrewrasta",
-      "html_url": "https://github.com/andrewrasta/andrewrasta",
-      "description": "GitHub profile README for @andrewrasta — M-Vave SMK-37 custom firmware ports",
-      "stargazers_count": 1,
-      "language": "",
-      "pushed_at": "2026-12-29T14:15:58Z"
+      "pushed_at": "2026-12-30T11:34:52Z"
     },
     {
       "full_name": "benny-sparra/fm1-dx7-patch-importer",
       "html_url": "https://github.com/benny-sparra/fm1-dx7-patch-importer",
       "description": "M-VAVE FM1 editor and librarian",
-      "stargazers_count": 83,
+      "stargazers_count": 84,
       "language": "TypeScript",
-      "pushed_at": "2026-12-29T12:26:33Z"
+      "pushed_at": "2026-12-30T10:50:47Z"
     },
     {
-      "full_name": "nzimas/tonitor-smk37",
-      "html_url": "https://github.com/nzimas/tonitor-smk37",
-      "description": "Tonitor for the M-VAVE SMK-37 Pro: an alternative firmware for electroacoustic experimentation, live ambient music and sound exploration",
-      "stargazers_count": 0,
+      "full_name": "joakimeriksson/fm1-dock",
+      "html_url": "https://github.com/joakimeriksson/fm1-dock",
+      "description": "One FM-1 firmware, installed once: synths as modules in flash slots, deployed over MIDI (based on Dinghy, GPL-3.0)",
+      "stargazers_count": 102,
       "language": "C",
-      "pushed_at": "2026-12-29T12:08:00Z"
+      "pushed_at": "2026-12-30T08:11:09Z"
     },
     {
-      "full_name": "samuelwiechmann/coral37",
-      "html_url": "https://github.com/samuelwiechmann/coral37",
-      "description": "Free firmware for the M-VAVE SMK-37 Pro: chords with one finger, drum pads, a sequencer. Based on CoralFlower.",
+      "full_name": "marerubrum/smk37-live-layers",
+      "html_url": "https://github.com/marerubrum/smk37-live-layers",
+      "description": "",
       "stargazers_count": 0,
       "language": "C",
-      "pushed_at": "2026-12-29T11:17:18Z"
+      "pushed_at": "2026-12-30T04:10:22Z"
     },
     {
       "full_name": "gaskb/cozy-fm1-games",
@@ -48,31 +64,15 @@
       "description": "16-in-1 retro arcade and synth firmware for the M-VAVE FM-1 and SMK-37 family (built on Dinghy)",
       "stargazers_count": 0,
       "language": "C",
-      "pushed_at": "2026-12-29T08:04:18Z"
-    },
-    {
-      "full_name": "aarongrando/jamesos-plaits",
-      "html_url": "https://github.com/aarongrando/jamesos-plaits",
-      "description": "The Plaits sound engines as JamesOS runs them on the FM-1 and the SMK-37 Pro",
-      "stargazers_count": 4,
-      "language": "C++",
-      "pushed_at": "2026-12-29T06:39:57Z"
-    },
-    {
-      "full_name": "JFUnna-Ruan/sloop3-smk37",
-      "html_url": "https://github.com/JFUnna-Ruan/sloop3-smk37",
-      "description": "Sloop 3 port to SMK-37",
-      "stargazers_count": 1,
-      "language": "HTML",
-      "pushed_at": "2026-12-29T06:11:04Z"
+      "pushed_at": "2026-12-30T00:45:50Z"
     },
     {
       "full_name": "ledixplugins/aura-smk37",
       "html_url": "https://github.com/ledixplugins/aura-smk37",
-      "description": "AURA Keys: a stage synth firmware for the M-Vave SMK-37 Pro. 28 sounds, endless pads, drum kits, arpeggiator and sequencer. Install from the browser.",
+      "description": "AURA Synth for the M-Vave SMK-37 Pro",
       "stargazers_count": 0,
       "language": "C",
-      "pushed_at": "2026-12-29T01:07:03Z"
+      "pushed_at": "2026-12-29T23:04:01Z"
     }
   ]
 }
