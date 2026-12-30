@@ -940,7 +940,6 @@
       "id": "fimba",
       "name": "FiMba-1",
       "version": "0.7.0",
-      "badge": "updated",
       "category": "synth",
       "ready": true,
       "accent": "#10b981",
@@ -1414,7 +1413,6 @@
       "id": "noizdemons",
       "name": "NOIZ DEMONS",
       "version": "v666.1",
-      "badge": "updated",
       "category": "groovebox",
       "accent": "#ef4444",
       "ready": true,
@@ -1594,7 +1592,6 @@
       "id": "spampy",
       "name": "SPAMPY",
       "version": "2.0",
-      "badge": "updated",
       "category": "groovebox",
       "accent": "#ec4899",
       "ready": true,
@@ -1679,7 +1676,8 @@
           10.29,
           "Engine · Lead"
         ]
-      ]
+      ],
+      "note": "Want B-SIDE backing band, MOCHI Rhodes/Wurlitzer & 8 save slots? Also check out handy-1 (h1) · joecrop fork (0.9.1) on this Hub."
     },
     {
       "id": "mc-1",
@@ -1729,7 +1727,6 @@
       "id": "fm1-quest",
       "name": "FM1 Quest",
       "version": "0.9",
-      "badge": "updated",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#eab308",
@@ -1774,7 +1771,6 @@
       "id": "purplemonkey",
       "name": "PurpleMonkey",
       "version": "0.12",
-      "badge": "updated",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#c084fc",
@@ -2045,7 +2041,6 @@
       "id": "unholy-union",
       "name": "Unholy Union",
       "version": "0.2.4",
-      "badge": "updated",
       "origin": "rasta",
       "category": "ambient",
       "accent": "#c084fc",
@@ -2178,7 +2173,6 @@
       "id": "fm1doom",
       "name": "SMK-37 DOOM",
       "version": "1.0",
-      "badge": "new",
       "origin": "rasta",
       "category": "chiptune",
       "accent": "#ef4444",
@@ -2223,7 +2217,6 @@
       "id": "bytemania",
       "name": "Bytemania",
       "version": "1.3.3",
-      "badge": "new",
       "origin": "rasta",
       "category": "chiptune",
       "accent": "#22d3ee",
@@ -2268,7 +2261,6 @@
       "id": "monk1",
       "name": "MONK-1",
       "version": "1.0",
-      "badge": "new",
       "origin": "rasta",
       "category": "synth",
       "accent": "#f59e0b",
@@ -2313,7 +2305,6 @@
       "id": "gammawave",
       "name": "Pocket GammaWave",
       "version": "1.2.1",
-      "badge": "new",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#f97316",
@@ -2358,7 +2349,6 @@
       "id": "glitchbox",
       "name": "Glitchbox",
       "version": "1.5.1",
-      "badge": "new",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#a855f7",
@@ -2403,7 +2393,6 @@
       "id": "reggae-os",
       "name": "REGGAE-OS",
       "version": "1.6.1",
-      "badge": "new",
       "origin": "rasta",
       "category": "groovebox",
       "accent": "#22c55e",
@@ -2793,8 +2782,7 @@
           10.29,
           "Engine · Lead"
         ]
-      ],
-      "badge": "updated"
+      ]
     },
     {
       "id": "jamesos",
@@ -2825,7 +2813,6 @@
       "id": "klingklang",
       "name": "KLINGKLANG (fm1-dock)",
       "version": "1.2.0",
-      "badge": "updated",
       "origin": "community",
       "author": "joakimeriksson",
       "category": "synth",
@@ -2870,7 +2857,6 @@
       "id": "fm1dock",
       "name": "fm1-dock",
       "version": "1.2.0",
-      "badge": "updated",
       "origin": "community",
       "author": "joakimeriksson",
       "category": "synth",
@@ -3047,7 +3033,6 @@
       "id": "fm1dock-digital",
       "name": "fm1-dock Digital",
       "version": "1.2.0",
-      "badge": "updated",
       "origin": "community",
       "author": "joakimeriksson",
       "category": "synth",
@@ -3130,8 +3115,7 @@
           10.29,
           "Engine · Lead"
         ]
-      ],
-      "badge": "updated"
+      ]
     },
     {
       "id": "obervave",
@@ -3175,8 +3159,7 @@
           10.29,
           "Engine · Lead"
         ]
-      ],
-      "badge": "updated"
+      ]
     },
     {
       "id": "fmini-1",
@@ -3622,7 +3605,6 @@
       "id": "sloop3",
       "name": "SLOOP 3",
       "version": "3.5.2",
-      "badge": "new",
       "origin": "community",
       "author": "JFUnna-Ruan / isod89",
       "category": "groovebox",
@@ -3666,7 +3648,6 @@
       "id": "stage37",
       "name": "Stage 37",
       "version": "1.2.2",
-      "badge": "new",
       "origin": "community",
       "author": "williamteclado",
       "category": "synth",
@@ -3710,7 +3691,6 @@
       "id": "aura",
       "name": "AURA Keys",
       "version": "2.6.8",
-      "badge": "new",
       "origin": "community",
       "author": "ledixplugins",
       "category": "synth",
@@ -3753,7 +3733,6 @@
       "id": "smk37-mpc",
       "name": "SMK-37 MPC",
       "version": "1.0",
-      "badge": "new",
       "origin": "community",
       "author": "Elpakozaurus",
       "category": "drums",
@@ -3779,7 +3758,6 @@
       "name": "RainFM",
       "version": "1.22",
       "origin": "community",
-      "badge": "new",
       "category": "synth",
       "ready": true,
       "testedOnHardware": false,
@@ -3821,7 +3799,6 @@
       "name": "Loupe",
       "version": "0.9-beta",
       "origin": "community",
-      "badge": "new",
       "category": "groovebox",
       "ready": true,
       "testedOnHardware": false,
@@ -3865,7 +3842,6 @@
       "name": "LIVEnPERF Yei",
       "version": "0.6.7",
       "origin": "community",
-      "badge": "new",
       "category": "groovebox",
       "ready": true,
       "testedOnHardware": false,
@@ -3908,7 +3884,6 @@
       "name": "OpenVALive",
       "version": "0.3.7",
       "origin": "community",
-      "badge": "new",
       "category": "synth",
       "ready": true,
       "testedOnHardware": false,
@@ -3951,7 +3926,6 @@
       "name": "SMKSYNTH",
       "version": "1.4.3",
       "origin": "community",
-      "badge": "new",
       "category": "synth",
       "ready": true,
       "testedOnHardware": false,
@@ -3994,7 +3968,6 @@
       "name": "OrganVave",
       "version": "1.1.0",
       "origin": "community",
-      "badge": "new",
       "category": "synth",
       "ready": true,
       "testedOnHardware": false,
@@ -4020,7 +3993,6 @@
       "name": "SQ-80",
       "version": "0.14.0",
       "origin": "community",
-      "badge": "new",
       "category": "synth",
       "ready": true,
       "testedOnHardware": false,
@@ -4064,7 +4036,6 @@
       "name": "SLOOP Pro",
       "version": "2.8.4",
       "origin": "community",
-      "badge": "new",
       "category": "groovebox",
       "ready": true,
       "testedOnHardware": false,
@@ -4108,7 +4079,6 @@
       "name": "Clipper Pro",
       "version": "1.3",
       "origin": "community",
-      "badge": "new",
       "category": "groovebox",
       "ready": true,
       "testedOnHardware": false,
@@ -4152,7 +4122,6 @@
       "name": "Amber 37",
       "version": "1.0.0-beta.1",
       "origin": "community",
-      "badge": "new",
       "category": "synth",
       "ready": true,
       "testedOnHardware": false,
@@ -4195,7 +4164,6 @@
       "name": "Telegram 101",
       "version": "872",
       "origin": "community",
-      "badge": "new",
       "category": "groovebox",
       "ready": true,
       "testedOnHardware": false,
@@ -4235,5 +4203,5 @@
       ]
     }
   ],
-  "updated": "2026-12-26"
+  "updated": "2026-12-31"
 }

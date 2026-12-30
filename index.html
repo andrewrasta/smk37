@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://andrewrasta.github.io/smk37/">
 <meta property="og:title" content="SMK-37 Firmware Hub — 97 Open-Source Synths, Grooveboxes, Remote Play &amp; DOOM for M-Vave SMK-37">
 <meta property="og:description" content="55 FM-1 ports + 42 top community builds for M-Vave SMK-37 Pro, Elite &amp; MKE-P37. 1-click WebMIDI flashing, Remote Play (No-Flash), TRS MIDI OUT, 270+ real audio demos, DX7 .syx sender, Gig Pack .zip builder, live browser simulator &amp; WebMIDI tester.">
-<meta property="og:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
+<meta property="og:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png?v=97">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="M-Vave SMK-37 Firmware Hub showcasing 12 real 240x240 hardware LCD screens including DOOM, SPAMPY 2.0, GammaWave, FM1 Quest, CoralFlower, REGGAE-OS, MONK-1, and JIANT BIO">
+<meta property="og:image:alt" content="M-Vave SMK-37 Firmware Hub showcasing 12 real 240x240 hardware LCD screens including DOOM, SPAMPY 2.0, Elements DUO, handy-1 joecrop B-SIDE, BIGORNA 125, LOOM-8 SD 0.44, winampFM, GammaWave, FM1 Quest, CoralFlower, REGGAE-OS, and MONK-1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SMK-37 Firmware Hub — 97 Free Open-Source Firmwares &amp; Remote Play for M-Vave SMK-37">
 <meta name="twitter:description" content="55 FM-1 ports + 42 community builds, 1-click WebMIDI flasher, Remote Play (No-Flash), TRS MIDI OUT, 270+ real audio previews, DX7 .syx bank sender, Gig Pack .zip builder &amp; WebMIDI hardware tester.">
-<meta name="twitter:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png">
+<meta name="twitter:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png?v=97">
 <meta name="theme-color" content="#121014">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./img/icon-192.png">
@@ -280,6 +280,11 @@
   .pill-link.kofi-pill {
     border-color: rgba(255, 94, 91, 0.48);
     background: linear-gradient(135deg, rgba(255, 94, 91, 0.14), rgba(244, 114, 182, 0.10));
+  }
+  :root[data-theme="light"] .pill-link.kofi-pill {
+    border-color: rgba(220, 38, 38, 0.42);
+    background: linear-gradient(135deg, rgba(255, 94, 91, 0.16), rgba(244, 114, 182, 0.12));
+    color: #9f1239;
   }
   .pill-link.kofi-pill:hover {
     border-color: #ff5e5b;
@@ -2194,7 +2199,7 @@
         <details class="faq-item">
           <summary>Does the SMK-37's 3.5mm TRS MIDI OUT jack work with Akai MPC &amp; hardware synths?</summary>
           <div class="faq-body">
-            <p>Yes! Firmwares badged <strong>🔌 TRS MIDI OUT</strong> (including <strong>CoralFlower 8.1</strong>, <strong>FM1Chord 1.0</strong>, <strong>OXIDE 1.4</strong>, <strong>Elements 1.0.3</strong>, <strong>LOOM-8 0.44</strong>, <strong>LOOM-8 SD 0.44</strong>, <strong>BIGORNA 125</strong>, and <strong>Contagion 1.2</strong>) drive the SMK-37's hardware 3.5mm TRS MIDI OUT jack (<code>PC7</code> UART1 TX @ 31,250 baud) alongside USB-MIDI — even when running standalone on battery with no computer connected.</p>
+            <p>Yes! All <strong>12 firmwares</strong> badged <strong>🔌 TRS MIDI OUT</strong> (including <strong>handy-1 · joecrop 0.9.1</strong>, <strong>SEQTRAK Sidecar 0.17.0</strong>, <strong>LOOM-8 / LOOM-8 SD 0.44</strong>, <strong>Elements 1.0.3</strong>, <strong>BIGORNA 125</strong>, <strong>Contagion 1.2</strong>, <strong>CoralFlower 8.1</strong>, <strong>FM1Chord 1.0</strong>, <strong>OXIDE 1.4</strong>, <strong>handy-1 0.4.0</strong>, and <strong>CTL-1 1.1.1</strong>) drive the SMK-37's hardware 3.5mm TRS MIDI OUT jack (<code>PC7</code> UART1 TX @ 31,250 baud) alongside USB-MIDI — even when running standalone on battery with no computer connected.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -4989,7 +4994,9 @@ Promise.all([
     populateCheckerPresets();
     if (feedData) renderFeed();
     const fwParam = new URLSearchParams(location.search).get("fw");
+    const hashId = location.hash ? location.hash.slice(1) : "";
     if (fwParam) jumpToFirmware(fwParam);
+    else if (hashId && d.firmwares.some((f) => f.id === hashId)) jumpToFirmware(hashId);
   }),
   fetch("./feed.json").then((r) => r.json()).then((d) => { feedData = d; renderFeed(); }),
   fetch("./tools.json").then((r) => r.json()).then((d) => { toolsData = d; renderTools(); }),

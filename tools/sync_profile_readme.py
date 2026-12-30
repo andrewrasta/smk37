@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Sync SMK-37 Hub updates & firmware catalog to:
   1. smk37/feed.xml (Atom 1.0 feed for RSS readers)
-  2. ../andrewrasta/README.md (GitHub profile frontpage with Updates Feed above Firmwares list)
+  2. smk37/README.md (SMK-37 Hub repository frontpage)
+  3. ../andrewrasta/README.md (GitHub profile frontpage with Updates Feed above Firmwares list)
 
 Usage:
   python tools/sync_profile_readme.py
@@ -66,9 +67,15 @@ def build_updates_md(feed: dict, max_items: int = 6) -> str:
         fw_id = (it.get("fwId") or "").strip()
 
         link_parts: list[str] = []
+        fw_url = f"{HUB_URL}?fw={fw_id}" if fw_id else ""
         if fw_id:
-            link_parts.append(f"[View on Hub]({HUB_URL}?fw={fw_id})")
-        if url and url != HUB_URL and not url.endswith("/smk37"):
+            link_parts.append(f"[View on Hub]({fw_url})")
+        if (
+            url
+            and url != HUB_URL
+            and url != fw_url
+            and not url.endswith("/smk37")
+        ):
             lbl = "Open Simulator" if "/sim/" in url else "Details"
             link_parts.append(f"[{lbl}]({url})")
         if not link_parts:
@@ -215,8 +222,74 @@ Open-source **M-Vave FM-1** custom firmwares ported to the **M-Vave SMK-37 Pro, 
 """
 
 
+def render_hub_readme(catalog: dict, feed: dict) -> str:
+    ready = [f for f in catalog.get("firmwares", []) if f.get("ready")]
+    rasta = [f for f in ready if f.get("origin", "rasta") != "community"]
+    comm = [f for f in ready if f.get("origin") == "community"]
+    total = len(ready)
+    rasta_n = len(rasta)
+    comm_n = len(comm)
+    fwsc_n = sum(
+        sum(1 for v in (f.get("packages") or {}).values() if v)
+        for f in ready
+    )
+    audio_takes = sum(len(f.get("audioTakes") or ([1] if f.get("audio") else [])) for f in ready)
+    trs_n = sum(1 for f in ready if f.get("trsMidi"))
+
+    updates_md = build_updates_md(feed, max_items=6)
+    ports_md = build_ports_table(rasta)
+    comm_md = build_ports_table(comm)
+
+    return f"""# SMK-37 Firmware Hub
+
+One-click WebMIDI browser installer, live WebAssembly simulator, and **Remote Play (No-Flash)** hub for **{total} verified open-source firmwares** (**{rasta_n} FM-1 → SMK-37 ports + {comm_n} community picks**, **{fwsc_n} `.fwsc` packages**) for the **M-Vave SMK-37 Pro, SMK-37 Elite, and MKE-P37**.
+
+[![SMK-37 Firmware Hub](./img/og-smk37.png)]({HUB_URL})
+
+[![Open SMK-37 Hub](https://img.shields.io/badge/Live%20Hub-andrewrasta.github.io%2Fsmk37-42f5f5?style=flat-square)]({HUB_URL})
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20SMK--37%20ports-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/andriitsyhanok)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-a855f7?style=flat-square)](./LICENSE)
+
+## Live Web Tools
+- **🎹 [SMK-37 Firmware Hub]({HUB_URL})** — One-click Chrome/Edge WebMIDI flasher for all **{total} live firmwares**, **{audio_takes}+ real WASM audio previews**, **{trs_n} hardware 3.5mm TRS MIDI OUT builds**, DX7 `.syx` bank sender, offline Gig Pack `.zip` builder & interactive panel map
+- **📡 [Remote Play (No-Flash)]({SIM_URL}?remote=1)** — Flash `RemoteFM1 0.4.1` once and run any of the **{total}** Hub firmwares live on your real SMK-37 screen & controls over USB/BLE with zero flash wear
+- **▶ [SMK-37 Browser Simulator]({SIM_URL})** — Try all **{total}** firmwares right in your browser (AC791N COPEX WebAssembly CPU, stereo audio, 37 velocity keys, 16 RGB pads, faders, knobs & WebMIDI input)
+- **🛡 [In-Browser Hardware Checker]({HUB_URL}#checker)** & **🎛 [Live WebMIDI Tester]({HUB_URL}#tester)** — Verify `.fwsc` CRCs, `0x980F` chip keys, calibration safety, live WASM CPU boot & `.elf` 4-byte SRAM alignment, plus test all keys/pads with a live velocity heatmap
+
+## Safety First
+Every `.fwsc` package hosted here is checked for `0x980F` SMK-37 chip-key encryption and preserves your unit's factory calibration (`trimdat`), Bluetooth pairings (`BTIF`), stock `USR` resources, and `key_mac`. Back up your full 1 MiB flash with [M-Flasher](https://github.com/jvitkauskas/m-flasher) and install [m-bootloader](https://github.com/jvitkauskas/m-bootloader) for effortless hardware recovery.
+
+## Latest Hub Updates
+
+{updates_md}
+
+## My FM-1 → SMK-37 Ports ({rasta_n} Live)
+
+{ports_md}
+
+## Community Picks on the Hub ({comm_n} Live)
+
+<details>
+<summary>Show all <strong>{comm_n} verified native &amp; community SMK-37 firmwares</strong> installable on the Hub</summary>
+
+<br>
+
+{comm_md}
+
+</details>
+
+## Built On
+- [Felucca](https://github.com/hugelton/Felucca) WebMIDI updater (`fm1pkg.js`, `fm1ota.js`)
+- [fm1-to-smk37](https://github.com/genkigenki/fm1-to-smk37) hardware map & porting kit
+- [fm1-emu](https://github.com/joakimeriksson/fm1-emu) WebAssembly AC791N hardware emulator
+- [m-bootloader](https://github.com/jvitkauskas/m-bootloader) & [M-Flasher](https://github.com/jvitkauskas/m-flasher)
+
+Licensed under **GPL-3.0-only**. Every firmware credits its original upstream author under its own open-source license.
+"""
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync Hub feed.xml and GitHub profile README.")
+    parser = argparse.ArgumentParser(description="Sync Hub feed.xml, Hub README.md, and GitHub profile README.")
     root = Path(__file__).resolve().parent.parent
     parser.add_argument("--hub-dir", type=Path, default=root)
     parser.add_argument(
@@ -232,6 +305,11 @@ def main() -> None:
     feed_xml_path = args.hub_dir / "feed.xml"
     feed_xml_path.write_text(build_atom_xml(feed), encoding="utf-8", newline="\n")
     print(f"Wrote {feed_xml_path} ({len(feed.get('items', []))} entries)")
+
+    hub_readme_path = args.hub_dir / "README.md"
+    hub_readme_text = render_hub_readme(catalog, feed)
+    hub_readme_path.write_text(hub_readme_text, encoding="utf-8", newline="\n")
+    print(f"Wrote {hub_readme_path} ({len(hub_readme_text.splitlines())} lines)")
 
     if args.profile_readme.parent.exists():
         readme_text = render_profile_readme(catalog, feed)

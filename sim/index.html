@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SMK-37 Simulator — SMK-37 Firmware Hub</title>
-<meta name="description" content="Try M-VAVE SMK-37 custom firmware ports live in your browser: real 37-key, 16-RGB-pad, 4-fader, 8-knob hardware emulation in WebAssembly.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Try 97 M-VAVE SMK-37 custom firmwares live in your browser: real 37-key, 16-RGB-pad, 4-fader, 8-knob hardware emulation in WebAssembly + Remote Play (No-Flash).">
+<link rel="canonical" href="https://andrewrasta.github.io/smk37/sim/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrewrasta.github.io/smk37/sim/">
+<meta property="og:title" content="SMK-37 Browser Simulator &amp; Remote Play — 97 Live Firmwares">
+<meta property="og:description" content="Run 97 real M-VAVE SMK-37 custom firmwares in WebAssembly with stereo audio, 37 velocity keys, 16 RGB pads, WebMIDI input, and no-flash Remote Play.">
+<meta property="og:image" content="https://andrewrasta.github.io/smk37/img/og-smk37.png?v=97">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/logo-smk37.svg">
 <link rel="stylesheet" href="style.css?v=93fda6c">
 <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.setAttribute("data-embed", "");</script>
 </head>
@@ -25,8 +32,8 @@
 <!-- Hidden hooks expected by upstream main.js / release.mjs -->
 <div hidden aria-hidden="true">
   <!-- release:pill --><a class="ver" href="https://github.com/joakimeriksson/fm1-emu/releases/tag/v0.5.1" title="Release notes and downloads for 0.5.1">v0.5.1</a><!-- /release:pill -->
-  <span id="hero-count">18</span>
-  <span id="hero-community">18</span>
+  <span id="hero-count">97</span>
+  <span id="hero-community">97</span>
   <a id="hero-play" href="#play"></a>
   <div id="wall"></div>
   <input id="fwsearch" type="search">
@@ -107,7 +114,7 @@
 
       <section class="box" aria-labelledby="h-remote" id="remote-box">
         <h2 class="eyebrow" id="h-remote">📡 Remote Play (No-Flash)</h2>
-        <p style="font-size:12px;margin:0 0 8px;opacity:.85">Drive your real SMK-37 screen, keys, buttons &amp; knobs over USB/BLE while running <b>any</b> Hub firmware here — zero flashing. Requires <a href="https://andrewrasta.github.io/smk37/#remotefm1" target="_blank" rel="noopener">RemoteFM1 0.4.1</a> on your unit.</p>
+        <p style="font-size:12px;margin:0 0 8px;opacity:.85">Drive your real SMK-37 screen, keys, buttons &amp; knobs over USB/BLE while running <b>any</b> Hub firmware here — zero flashing. Requires <a href="https://andrewrasta.github.io/smk37/?fw=remotefm1" target="_blank" rel="noopener">RemoteFM1 0.4.1</a> on your unit.</p>
         <div class="row" style="gap:8px;align-items:center">
           <button type="button" id="remote-connect" class="primary">Connect SMK-37 Hardware</button>
         </div>
@@ -192,6 +199,7 @@
       <a href="https://andrewrasta.github.io/smk37/">SMK-37 Firmware Hub</a>
       <a href="https://github.com/andrewrasta/smk37">Hub Source on GitHub ↗</a>
       <a href="https://github.com/andrewrasta/fm1-emu">Simulator Fork on GitHub ↗</a>
+      <a href="https://ko-fi.com/andriitsyhanok" target="_blank" rel="noopener">Support on Ko-fi ↗</a>
     </div>
   </div>
 </footer>
