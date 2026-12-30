@@ -3,6 +3,17 @@
  "default": "jiant",
  "firmwares": [
   {
+   "id": "h1-joecrop",
+   "name": "handy-1 (h1) · joecrop fork",
+   "version": "0.9.1",
+   "author": "joecrop / Robert-K / Jake Handy (SMK-37 port: andrewrasta)",
+   "license": "MIT",
+   "about": "Supercharged 0.9.1 fork of handy-1 (h1) with B-SIDE backing band (13 styles, solo over live progressions), MOCHI Rhodes/Wurlitzer electric pianos, CHORDS + 17 auto-progressions, full layer Mixer, TRACKS, MOVES knob automation, MASTER FX, 8 Save Slots, 37 velocity keys, 16 RGB pads, 4 faders, wheels & TRS MIDI OUT.",
+   "repo": "https://github.com/andrewrasta/h1-joecrop",
+   "package": "https://andrewrasta.github.io/smk37/firmware/h1-joecrop-smk37-0.9.1.fwsc",
+   "installer": "https://andrewrasta.github.io/smk37/"
+  },
+  {
    "id": "seqtrak-sidecar",
    "name": "SEQTRAK Sidecar",
    "version": "0.17.0",
@@ -30,7 +41,7 @@
    "version": "0.4.1",
    "author": "Quixotic7 (SMK-37 port: andrewrasta)",
    "license": "GPL-3.0",
-   "about": "Flash ONCE → play ALL 96 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
+   "about": "Flash ONCE → play ALL 97 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
    "repo": "https://github.com/Quixotic7/RemoteFM1",
    "package": "https://andrewrasta.github.io/smk37/firmware/remotefm1-smk37-0.4.1.fwsc",
    "installer": "https://andrewrasta.github.io/smk37/"

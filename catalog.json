@@ -3,9 +3,56 @@
     "title": "SMK-37 Firmware Hub",
     "author": "Andrew Rasta (andrewrasta)",
     "repo": "https://github.com/andrewrasta/smk37",
-    "updated": "2026-12-29"
+    "updated": "2026-12-30"
   },
   "firmwares": [
+    {
+      "id": "h1-joecrop",
+      "name": "handy-1 (h1) · joecrop fork",
+      "version": "0.9.1",
+      "badge": "new",
+      "origin": "rasta",
+      "category": "synth",
+      "accent": "#2dd4bf",
+      "ready": true,
+      "testedOnHardware": false,
+      "trsMidi": true,
+      "image": "./img/h1-joecrop.png",
+      "upstream": "https://github.com/joecrop/h1",
+      "fork": "https://github.com/andrewrasta/h1-joecrop",
+      "releaseUrl": "https://github.com/andrewrasta/h1-joecrop/releases/tag/v0.9.1-smk37",
+      "summary": "Supercharged 0.9.1 fork of handy-1 (h1) by joecrop (building on Robert-K & Jake Handy): adds B-SIDE backing band (13 styles, twin turntables, solo over live chords!), MOCHI Rhodes/Wurlitzer electric pianos, CHORDS + 17 auto-progressions, full per-layer Mixer, TRACKS, MOVES knob automation, MASTER FX, MIDI Clock IN/OUT & 8 flash Save Slots!",
+      "note": "Ported to SMK-37 Pro, Elite & MKE-P37 on hardware-verified smk37-inhouse base (chip key 0x980F, isolated H1JOE flash owner tag). Includes ALL 8 Save Slots + double-buffered live loop ring safely mapped inside SMK-37 writable flash, all 37 velocity keys (C3–C6), 16 velocity RGB pads + live RGB LEDs, 4 physical faders (live sound knobs + MOVES recording), pitch/mod wheels, sustain pedal, and standalone 3.5mm TRS MIDI OUT!",
+      "controls": {
+        "keys": "All 37 velocity keys (C3–C6) — full 3-octave MOCHI/solo range + CHORDS, B-SIDE, Mixer & 8 Save Slots",
+        "pads": "16 velocity RGB pads mirror white-key chords/drums/mixer/slots + live RGB LEDs · < / > switch instrument",
+        "faders": "4 Physical Faders control the 4 live sound knobs (CC 20–23, records into MOVES!) · KBANK / FBANK switch algo/style",
+        "wheels": "Pitch Bend, Mod Wheel (CC1), Sustain Pedal (MOCHI piano sustain!) + USB Audio (10-ch stems) + TRS MIDI OUT"
+      },
+      "packages": {
+        "pro": "./firmware/h1-joecrop-smk37-0.9.1.fwsc",
+        "elite": "./firmware/h1-joecrop-smk37-elite-0.9.1.fwsc",
+        "mke": "./firmware/h1-joecrop-smk37-mke-0.9.1.fwsc"
+      },
+      "audio": "./audio/h1-joecrop.mp3",
+      "audioTakes": [
+        [
+          0,
+          3.07,
+          "MOCHI · Electric Piano"
+        ],
+        [
+          3.21,
+          7.22,
+          "B-SIDE · Backing Band"
+        ],
+        [
+          7.36,
+          10.73,
+          "CHORDS · River & Keys"
+        ]
+      ]
+    },
     {
       "id": "seqtrak-sidecar",
       "name": "SEQTRAK Sidecar",
@@ -95,7 +142,7 @@
       "upstream": "https://github.com/Quixotic7/RemoteFM1",
       "fork": "https://github.com/Quixotic7/RemoteFM1",
       "releaseUrl": "https://github.com/Quixotic7/RemoteFM1/releases",
-      "summary": "Flash ONCE → play ALL 96 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
+      "summary": "Flash ONCE → play ALL 97 Hub firmwares on your real SMK-37 screen, keys, buttons & knobs with ZERO flashing via Remote Play (USB or 2M BLE MIDI)! Standalone mode also includes a full 6-op DX7 synth + 4-track MIDI looper.",
       "note": "Flash RemoteFM1 0.4.1 once, then click '📡 Remote Play' on any firmware card on this Hub to hot-swap synths & grooveboxes live on your hardware screen without rewriting flash. Built with full 2M PHY BLE + USB bulk/MIDI support.",
       "controls": {
         "keys": "37 velocity keys (standalone DX7 & live Remote Play keybed)",

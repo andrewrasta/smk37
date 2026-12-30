@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": [
+    {
+      "date": "2026-12-30",
+      "tag": "Hub",
+      "featured": true,
+      "title": "97 Firmwares (55 Ports!): handy-1 (h1) joecrop fork 0.9.1 — B-SIDE Backing Band, MOCHI Rhodes/Wurlitzer, 17 Progressions & 8 Safe Flash Slots!",
+      "author": "andrewrasta",
+      "url": "https://andrewrasta.github.io/smk37/?fw=h1-joecrop",
+      "fwId": "h1-joecrop",
+      "highlight": "Ported by community request: joecrop's brand-new h1 v0.9.1 fork (building on Robert-K & Jake Handy) arrives for SMK-37 Pro, Elite & MKE-P37! Adds B-SIDE (13-style twin-turntable backing band that keeps playing while you solo!), MOCHI animated-cat Rhodes & Wurlitzer electric pianos, CHORDS with 17 auto-progressions, full Layer Mixer, TRACKS, MOVES recorded knob automation, MASTER FX, MIDI Clock IN/OUT, and all 8 Save Slots + live loop ring mapped safely inside SMK-37 flash — wired with 37 velocity keys, 16 velocity RGB pads + RGB LEDs, 4 physical faders, pitch/mod wheels, sustain pedal & 3.5mm TRS MIDI OUT!"
+    },
     {
       "date": "2026-12-29",
       "tag": "Hub",

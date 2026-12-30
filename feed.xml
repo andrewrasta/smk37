@@ -5,8 +5,17 @@
   <id>https://andrewrasta.github.io/smk37/feed.xml</id>
   <link href="https://andrewrasta.github.io/smk37/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andrewrasta.github.io/smk37/#feed" rel="alternate" type="text/html"/>
-  <updated>2026-12-29T12:00:00Z</updated>
+  <updated>2026-12-30T12:00:00Z</updated>
   <author><name>Andrew Rasta (@andrewrasta)</name><uri>https://github.com/andrewrasta</uri></author>
+  <entry>
+    <id>urn:smk37-hub:2026-12-30:97-firmwares-55-ports-handy-1-h1-joecrop-fork-0-</id>
+    <title>[Hub] 97 Firmwares (55 Ports!): handy-1 (h1) joecrop fork 0.9.1 — B-SIDE Backing Band, MOCHI Rhodes/Wurlitzer, 17 Progressions &amp; 8 Safe Flash Slots!</title>
+    <link href="https://andrewrasta.github.io/smk37/?fw=h1-joecrop" rel="alternate" type="text/html"/>
+    <updated>2026-12-30T12:00:00Z</updated>
+    <author><name>andrewrasta</name></author>
+    <category term="Hub"/>
+    <summary>Ported by community request: joecrop's brand-new h1 v0.9.1 fork (building on Robert-K &amp; Jake Handy) arrives for SMK-37 Pro, Elite &amp; MKE-P37! Adds B-SIDE (13-style twin-turntable backing band that keeps playing while you solo!), MOCHI animated-cat Rhodes &amp; Wurlitzer electric pianos, CHORDS with 17 auto-progressions, full Layer Mixer, TRACKS, MOVES recorded knob automation, MASTER FX, MIDI Clock IN/OUT, and all 8 Save Slots + live loop ring mapped safely inside SMK-37 flash — wired with 37 velocity keys, 16 velocity RGB pads + RGB LEDs, 4 physical faders, pitch/mod wheels, sustain pedal &amp; 3.5mm TRS MIDI OUT!</summary>
+  </entry>
   <entry>
     <id>urn:smk37-hub:2026-12-29:loom-8-0-44-full-smk-37-hardware-overhaul-37-fre</id>
     <title>[Hub] LOOM-8 0.44 Full SMK-37 Hardware Overhaul: 37 Free-Play Keys + 16 Step Pads, 4×4 Fader Banks, Wheels, Pedal &amp; Button-Hold Crash Fix!</title>
