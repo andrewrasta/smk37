@@ -277,6 +277,14 @@
     transform: translateY(-1.5px);
     box-shadow: 0 4px 14px rgba(66, 245, 245, 0.16);
   }
+  .pill-link.kofi-pill {
+    border-color: rgba(255, 94, 91, 0.48);
+    background: linear-gradient(135deg, rgba(255, 94, 91, 0.14), rgba(244, 114, 182, 0.10));
+  }
+  .pill-link.kofi-pill:hover {
+    border-color: #ff5e5b;
+    box-shadow: 0 4px 16px rgba(255, 94, 91, 0.28);
+  }
 
   /* Sticky Hardware Connection Bar */
   .conn-bar {
@@ -1875,6 +1883,7 @@
       <a class="pill-link" href="#panelMap" id="panelMapJump">🎛 Panel Map</a>
       <a class="pill-link" href="#faq" id="faqJump">❓ FAQ &amp; Rescue</a>
       <a class="pill-link" href="https://github.com/andrewrasta/smk37" target="_blank" rel="noopener">Hub Source</a>
+      <a class="pill-link kofi-pill" href="https://ko-fi.com/andriitsyhanok" target="_blank" rel="noopener" title="Support free SMK-37 firmware ports &amp; Hub hosting on Ko-fi">☕ Support on Ko-fi</a>
       <button id="btnInstallApp" class="theme-btn" type="button" hidden title="Install SMK-37 Hub as an offline app">📲 Install App</button>
       <button id="btnTheme" class="theme-btn" type="button" title="Toggle light/dark theme">☀ Light</button>
     </div>
@@ -2426,7 +2435,7 @@ node   tools/smk37_emu_audit.mjs     # Headless WASM pi32v2 CPU boot &amp; crash
   </section>
 
   <footer>
-    <span>Maintained by <strong>Andrew Rasta (<a href="https://github.com/andrewrasta">@andrewrasta</a>)</strong> · GPL-3.0-only</span>
+    <span>Maintained by <strong>Andrew Rasta (<a href="https://github.com/andrewrasta">@andrewrasta</a>)</strong> · GPL-3.0-only · <a href="https://ko-fi.com/andriitsyhanok" target="_blank" rel="noopener">☕ Support on Ko-fi</a></span>
     <span>Built on <a href="https://github.com/hugelton/Felucca">Felucca</a>, <a href="https://github.com/genkigenki/fm1-to-smk37">fm1-to-smk37</a> &amp; <a href="https://github.com/joakimeriksson/fm1-emu">fm1-emu</a></span>
   </footer>
 </div>

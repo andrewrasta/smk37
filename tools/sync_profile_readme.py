@@ -168,6 +168,8 @@ def render_profile_readme(catalog: dict, feed: dict) -> str:
 
 Open-source **M-Vave FM-1** custom firmwares ported to the **M-Vave SMK-37 Pro, SMK-37 Elite & MKE-P37** with full flash-guard protection (`trimdat`, BTIF, stock USR, `key_mac`), velocity keybed, 16 RGB pads, faders, encoders, pitch/mod wheels, and hardware 3.5mm TRS MIDI OUT (`PC7`).
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20my%20SMK--37%20ports-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/andriitsyhanok)
+
 ### Live Web Tools
 <!-- HUB-STATS:START -->
 - **🎹 [SMK-37 Firmware Hub]({HUB_URL})** — One-click WebMIDI installer for all **{total} live firmwares** (**{rasta_n} Rasta FM-1 ports + {comm_n} community picks**), **{audio_takes}+ real WASM audio previews**, **{trs_n} TRS MIDI OUT builds**, DX7 `.syx` sender, offline Gig Pack `.zip` builder & FAQ
