@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31",
-  "generatedAt": "2026-12-31T13:46:05Z",
+  "updated": "2027-01-01",
+  "generatedAt": "2027-01-01T14:21:29Z",
   "checkedRepos": 88,
   "updatesAvailable": 17,
   "firmwares": {
@@ -9,14 +9,14 @@
       "stars": 6,
       "pushedAt": "2026-12-31",
       "currentVersion": "0.9.1",
-      "latestTag": "v0.11.0",
+      "latestTag": "v0.13.0",
       "latestDate": "2026-12-31",
-      "latestUrl": "https://github.com/joecrop/h1/releases/tag/v0.11.0",
+      "latestUrl": "https://github.com/joecrop/h1/releases/tag/v0.13.0",
       "hasUpdate": true
     },
     "seqtrak-sidecar": {
       "repo": "VNAelectro/seqtrak-sidecar",
-      "stars": 7,
+      "stars": 8,
       "pushedAt": "2026-12-29",
       "currentVersion": "0.17.0",
       "latestTag": "v0.18.0",
@@ -46,8 +46,8 @@
     },
     "loom-card": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 207,
-      "pushedAt": "2026-12-31",
+      "stars": 208,
+      "pushedAt": "2027-01-01",
       "currentVersion": "0.44",
       "latestTag": "v0.47",
       "latestDate": "2026-12-31",
@@ -117,7 +117,7 @@
     "jiant": {
       "repo": "juanjiant-bit/JIANT",
       "stars": 333,
-      "pushedAt": "2026-12-31",
+      "pushedAt": "2027-01-01",
       "currentVersion": "v0.9.18",
       "latestTag": "",
       "latestDate": "",
@@ -127,7 +127,7 @@
     "jiant-v10": {
       "repo": "juanjiant-bit/JIANT",
       "stars": 333,
-      "pushedAt": "2026-12-31",
+      "pushedAt": "2027-01-01",
       "currentVersion": "V10.8.96",
       "latestTag": "",
       "latestDate": "",
@@ -146,8 +146,8 @@
     },
     "loom": {
       "repo": "charlesvestal/fm1-loom",
-      "stars": 207,
-      "pushedAt": "2026-12-31",
+      "stars": 208,
+      "pushedAt": "2027-01-01",
       "currentVersion": "0.44",
       "latestTag": "v0.47",
       "latestDate": "2026-12-31",
@@ -166,7 +166,7 @@
     },
     "hortator": {
       "repo": "DeadActive/hortator",
-      "stars": 91,
+      "stars": 92,
       "pushedAt": "2026-11-11",
       "currentVersion": "1.0.1",
       "latestTag": "drum-v1.0.1",
@@ -376,8 +376,8 @@
     },
     "h1": {
       "repo": "jakehandy/h1",
-      "stars": 83,
-      "pushedAt": "2026-12-30",
+      "stars": 84,
+      "pushedAt": "2027-01-01",
       "currentVersion": "0.4.0",
       "latestTag": "v0.4.0",
       "latestDate": "2026-11-27",
@@ -636,7 +636,7 @@
     },
     "jamesos": {
       "repo": "aarongrando/JamesOS",
-      "stars": 23,
+      "stars": 24,
       "pushedAt": "2026-12-26",
       "currentVersion": "1.0.1",
       "latestTag": "v1.0.1",
@@ -647,7 +647,7 @@
     "klingklang": {
       "repo": "joakimeriksson/fm1-klingklang",
       "stars": 3,
-      "pushedAt": "2026-12-29",
+      "pushedAt": "2027-01-01",
       "currentVersion": "1.2.0",
       "latestTag": "v0.3.4",
       "latestDate": "2026-12-25",
@@ -656,8 +656,8 @@
     },
     "fm1dock": {
       "repo": "joakimeriksson/fm1-dock",
-      "stars": 105,
-      "pushedAt": "2026-12-30",
+      "stars": 107,
+      "pushedAt": "2027-01-01",
       "currentVersion": "1.2.0",
       "latestTag": "v1.2.0",
       "latestDate": "2026-12-25",
@@ -696,8 +696,8 @@
     },
     "fm1dock-digital": {
       "repo": "joakimeriksson/fm1-dock",
-      "stars": 105,
-      "pushedAt": "2026-12-30",
+      "stars": 107,
+      "pushedAt": "2027-01-01",
       "currentVersion": "1.2.0",
       "latestTag": "v1.2.0",
       "latestDate": "2026-12-25",
@@ -706,7 +706,7 @@
     },
     "skiff": {
       "repo": "illuminus5/skiff",
-      "stars": 281,
+      "stars": 283,
       "pushedAt": "2026-12-12",
       "currentVersion": "2.8",
       "latestTag": "v2.8",
@@ -726,7 +726,7 @@
     },
     "fmini-1": {
       "repo": "ruppert/fmini-1",
-      "stars": 73,
+      "stars": 74,
       "pushedAt": "2026-12-28",
       "currentVersion": "2.6.0",
       "latestTag": "v2.6.9",
@@ -767,11 +767,11 @@
     "frodhes": {
       "repo": "leonardoMirabal/frodhes",
       "stars": 22,
-      "pushedAt": "2026-12-31",
+      "pushedAt": "2027-01-01",
       "currentVersion": "1.0.1",
-      "latestTag": "v1.0.3",
-      "latestDate": "2026-12-31",
-      "latestUrl": "https://github.com/leonardoMirabal/frodhes/releases/tag/v1.0.3",
+      "latestTag": "v1.0.4",
+      "latestDate": "2027-01-01",
+      "latestUrl": "https://github.com/leonardoMirabal/frodhes/releases/tag/v1.0.4",
       "hasUpdate": true
     },
     "amb-1": {
@@ -826,18 +826,18 @@
     },
     "sloop3": {
       "repo": "JFUnna-Ruan/sloop3-smk37",
-      "stars": 3,
-      "pushedAt": "2026-12-31",
+      "stars": 4,
+      "pushedAt": "2027-01-01",
       "currentVersion": "3.5.2",
-      "latestTag": "v3.5.8-smk37",
-      "latestDate": "2026-12-30",
-      "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.8-smk37",
+      "latestTag": "v3.5.10-smk37",
+      "latestDate": "2027-01-01",
+      "latestUrl": "https://github.com/JFUnna-Ruan/sloop3-smk37/releases/tag/v3.5.10-smk37",
       "hasUpdate": true
     },
     "stage37": {
       "repo": "williamteclado/stage37",
       "stars": 11,
-      "pushedAt": "2026-12-31",
+      "pushedAt": "2027-01-01",
       "currentVersion": "1.2.2",
       "latestTag": "v1.2.2",
       "latestDate": "2026-12-25",
@@ -909,9 +909,9 @@
       "stars": 20,
       "pushedAt": "2026-12-31",
       "currentVersion": "1.4.3",
-      "latestTag": "v1.5.0",
+      "latestTag": "v1.5.1",
       "latestDate": "2026-12-31",
-      "latestUrl": "https://github.com/4t59m4f784-creator/SMKSYNTH/releases/tag/v1.5.0",
+      "latestUrl": "https://github.com/4t59m4f784-creator/SMKSYNTH/releases/tag/v1.5.1",
       "hasUpdate": true
     },
     "organvave": {
@@ -926,7 +926,7 @@
     },
     "sq80": {
       "repo": "leonardolopezchavira/sq80-fm1",
-      "stars": 4,
+      "stars": 6,
       "pushedAt": "2026-11-24",
       "currentVersion": "0.14.0",
       "latestTag": "v0.14.0",
@@ -956,7 +956,7 @@
     },
     "amber37": {
       "repo": "4t59m4f784-creator/AMBER37",
-      "stars": 8,
+      "stars": 9,
       "pushedAt": "2026-12-30",
       "currentVersion": "1.0.0-beta.1",
       "latestTag": "",
